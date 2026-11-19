@@ -1,0 +1,69 @@
+
+=== A. Variable-speed fan (report fan 1.75 W at 45 m3/h; 8 h budget = 14 Wh) ===
+speed 1: K=5.54 W/K (100% of full), mornings 120/120/39/120/120, shortages 0/0/0/71/0
+   exponent 2: fan 1.75 W, run 3.8 h/night avg, fan energy 6.7 Wh/night (vs 14 Wh budget)
+   exponent 3: fan 1.75 W, run 3.8 h/night avg, fan energy 6.7 Wh/night (vs 14 Wh budget)
+speed 0.7: K=5.02 W/K (91% of full), mornings 120/120/36/120/120, shortages 0/0/0/74/0
+   exponent 2: fan 0.86 W, run 4.1 h/night avg, fan energy 3.5 Wh/night (vs 14 Wh budget)
+   exponent 3: fan 0.6 W, run 4.1 h/night avg, fan energy 2.4 Wh/night (vs 14 Wh budget)
+speed 0.5: K=4.43 W/K (80% of full), mornings 120/120/32/120/120, shortages 0/0/0/78/0
+   exponent 2: fan 0.44 W, run 4.4 h/night avg, fan energy 1.9 Wh/night (vs 14 Wh budget)
+   exponent 3: fan 0.22 W, run 4.4 h/night avg, fan energy 1 Wh/night (vs 14 Wh budget)
+speed 0.4: K=3.99 W/K (72% of full), mornings 120/120/29/120/120, shortages 0/0/0/81/0
+   exponent 2: fan 0.28 W, run 4.6 h/night avg, fan energy 1.3 Wh/night (vs 14 Wh budget)
+   exponent 3: fan 0.11 W, run 4.6 h/night avg, fan energy 0.5 Wh/night (vs 14 Wh budget)
+speed 0.3: K=3.39 W/K (61% of full), mornings 120/120/26/120/120, shortages 0/0/0/84/0
+   exponent 2: fan 0.16 W, run 5 h/night avg, fan energy 0.8 Wh/night (vs 14 Wh budget)
+   exponent 3: fan 0.05 W, run 5 h/night avg, fan energy 0.2 Wh/night (vs 14 Wh budget)
+adaptive 40%/100%: fan 1.9 Wh/night, mornings 120/120/39/120/120, shortages 0/0/0/71/0, full-speed nights 23
+   report 8 h: geothermal 700 kWh/event, data center 36.6 kWh/event  (tank 252/12.6, dry cooler 132/6.64, evap 144/7.24)
+   full speed stop-when-full: geothermal 352 kWh/event, data center 18.3 kWh/event  (tank 252/12.6, dry cooler 132/6.64, evap 144/7.24)
+   adaptive (n=2): geothermal 120 kWh/event, data center 6.3 kWh/event  (tank 252/12.6, dry cooler 132/6.64, evap 144/7.24)
+   adaptive (n=3): geothermal 66 kWh/event, data center 3.4 kWh/event  (tank 252/12.6, dry cooler 132/6.64, evap 144/7.24)
+
+=== B. Recharge through the water plates with night water from the existing dry cooler ===
+UA_water=20.65 W/K, K_water=11.64 W/K  vs air K=5.54 W/K
+approach 4 K WMC: 21: avail 644 Wh, morning 120 Wh, short 0 | 22: avail 325 Wh, morning 120 Wh, short 0 | 23: avail 0 Wh, morning 10 Wh, short 0 | 24: avail 402 Wh, morning 120 Wh, short 100 | 25: avail 464 Wh, morning 120 Wh, short 0
+approach 4 K PHX: 21: avail 0 Wh, morning 10 Wh, short 0 | 22: avail 0 Wh, morning 0 Wh, short 100 | 23: avail 0 Wh, morning 0 Wh, short 110 | 24: avail 0 Wh, morning 0 Wh, short 110 | 25: avail 0 Wh, morning 0 Wh, short 110
+approach 2 K WMC: 21: avail 830 Wh, morning 120 Wh, short 0 | 22: avail 461 Wh, morning 120 Wh, short 0 | 23: avail 20 Wh, morning 30 Wh, short 0 | 24: avail 565 Wh, morning 120 Wh, short 80 | 25: avail 618 Wh, morning 120 Wh, short 0
+approach 2 K PHX: 21: avail 0 Wh, morning 10 Wh, short 0 | 22: avail 0 Wh, morning 0 Wh, short 100 | 23: avail 0 Wh, morning 0 Wh, short 110 | 24: avail 0 Wh, morning 0 Wh, short 110 | 25: avail 0 Wh, morning 0 Wh, short 110
+electricity (tank's charging assumptions 1.10 x (0.04 fan + 0.01 pump)): geothermal 250 kWh, data center 12.6 kWh  (was 700 / 36.6)
+water path recovers more than air path only below 18.5 degC air (4 K approach)
+desk stack 184 mm -> 130 mm (29% shorter); field rack 100 x 22 mm = 2.2 m -> 100 x 16 mm = 1.6 m
+
+=== C. Existing dry-cooler fans pull night air through the module ===
+desk: air power 0.44 W; dedicated blower @25% = 1.75 W; host fan @60% = 0.73 W
+field: air power 50.3 kW; report already assumes 60% -> 83.75 kW. Host fans at 60% -> same. Saving 0 kWh/event.
+
+=== D. Evaporative pre-cooling pad ahead of the air inlet (85% effectiveness [NEW A]) ===
+flow 45 WMC: wet-bulb 4-14.3 degC; 21: avail 891 Wh, morning 120 Wh, short 0 | 22: avail 755 Wh, morning 120 Wh, short 0 | 23: avail 561 Wh, morning 120 Wh, short 0 | 24: avail 887 Wh, morning 120 Wh, short 0 | 25: avail 918 Wh, morning 120 Wh, short 0; water 3 L over 5 nights; 5.5 L per kWh delivered (evap cooler 1.875)
+flow 45 PHX: wet-bulb 20.8-23.2 degC; 21: avail 74 Wh, morning 84 Wh, short 0 | 22: avail 77 Wh, morning 76 Wh, short 26 | 23: avail 69 Wh, morning 69 Wh, short 34 | 24: avail 91 Wh, morning 91 Wh, short 41 | 25: avail 63 Wh, morning 63 Wh, short 19; water 15.7 L over 5 nights; 36.4 L per kWh delivered (evap cooler 1.875)
+flow 22.5 WMC: wet-bulb 4-14.3 degC; 21: avail 708 Wh, morning 120 Wh, short 0 | 22: avail 600 Wh, morning 120 Wh, short 0 | 23: avail 444 Wh, morning 120 Wh, short 0 | 24: avail 706 Wh, morning 120 Wh, short 0 | 25: avail 731 Wh, morning 120 Wh, short 0; water 1.9 L over 5 nights; 3.4 L per kWh delivered (evap cooler 1.875)
+flow 22.5 PHX: wet-bulb 20.8-23.2 degC; 21: avail 55 Wh, morning 65 Wh, short 0 | 22: avail 58 Wh, morning 58 Wh, short 45 | 23: avail 51 Wh, morning 51 Wh, short 52 | 24: avail 69 Wh, morning 69 Wh, short 59 | 25: avail 47 Wh, morning 47 Wh, short 41; water 7.8 L over 5 nights; 22.2 L per kWh delivered (evap cooler 1.875)
+pad only when needed WMC: pad nights 23; mornings 120/120/120/120/120; shortages 0/0/0/0/0; water 0.74 L total
+pad only when needed PHX: pad nights 21,22,23,24,25; mornings 84/76/69/91/63; shortages 0/26/34/41/19; water 15.66 L total
+
+=== E. Melt temperature (peak) m: discharge boundary m+1, recharge endpoint m-2 ===
+m=25: 8-plate min power 100 W, plates needed 5.75 (reversing), or wax at 8 plates 3 kg; WMC avail 338/177/2/219/245 mornings 120/120/12/120/120 short 98; PHX avail 0/0/0/0/0
+m=26: 8-plate min power 100 W, plates needed 6.25 (reversing), or wax at 8 plates 3 kg; WMC avail 382/210/8/258/281 mornings 120/120/18/120/120 short 92; PHX avail 0/0/0/0/0
+m=27: 8-plate min power 100 W, plates needed 7 (reversing), or wax at 8 plates 3 kg; WMC avail 427/243/18/297/334 mornings 120/120/28/120/120 short 82; PHX avail 0/0/0/0/0
+m=28: 8-plate min power 100 W, plates needed 8 (reversing), or wax at 8 plates 3 kg; WMC avail 475/276/29/339/389 mornings 120/120/39/120/120 short 71; PHX avail 0/0/0/0/0
+m=29: 8-plate min power 91.7 W, plates needed 11 (one-way), or wax at 8 plates null kg; WMC avail 524/313/43/383/444 mornings 120/120/53/120/120 short 57; PHX avail 0/0/0/0/0
+m=30: 8-plate min power 84 W, plates needed 14.75 (one-way), or wax at 8 plates null kg; WMC avail 574/359/67/438/500 mornings 120/120/77/120/120 short 33; PHX avail 0/0/0/0/0
+warm-water +8 K (melt 36, endpoint 34, inlet 46, supply 39.8): PHX avail 0/7/0/0/0 mornings 10/7/0/0/0
+
+=== F. June-September 2023 and 2024, hourly airport data (IEM), desk-unit model ===
+2023 WMC: nights recovering >=110 Wh 110/121 (91%); hot afternoons 76; hot afternoons fully served 74 (97%)
+2023 RNO: nights recovering >=110 Wh 116/121 (96%); hot afternoons 80; hot afternoons fully served 75 (94%)
+2023 PHX: nights recovering >=110 Wh 0/121 (0%); hot afternoons 121; hot afternoons fully served 1 (1%)
+2023 RDM: nights recovering >=110 Wh 120/121 (99%); hot afternoons 77; hot afternoons fully served 76 (99%)
+2023 ELY: nights recovering >=110 Wh 107/121 (88%); hot afternoons 38; hot afternoons fully served 38 (100%)
+2023 BOI: nights recovering >=110 Wh 100/121 (83%); hot afternoons 85; hot afternoons fully served 66 (78%)
+2023 SLC: nights recovering >=110 Wh 83/121 (69%); hot afternoons 90; hot afternoons fully served 54 (60%)
+2024 WMC: nights recovering >=110 Wh 108/121 (89%); hot afternoons 92; hot afternoons fully served 87 (95%)
+2024 RNO: nights recovering >=110 Wh 102/121 (84%); hot afternoons 103; hot afternoons fully served 85 (83%)
+2024 PHX: nights recovering >=110 Wh 0/121 (0%); hot afternoons 121; hot afternoons fully served 1 (1%)
+2024 RDM: nights recovering >=110 Wh 120/121 (99%); hot afternoons 77; hot afternoons fully served 76 (99%)
+2024 ELY: nights recovering >=110 Wh 120/121 (99%); hot afternoons 95; hot afternoons fully served 94 (99%)
+2024 BOI: nights recovering >=110 Wh 86/121 (71%); hot afternoons 92; hot afternoons fully served 60 (65%)
+2024 SLC: nights recovering >=110 Wh 69/121 (57%); hot afternoons 98; hot afternoons fully served 47 (48%)

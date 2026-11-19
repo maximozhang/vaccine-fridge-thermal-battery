@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night-Air Cooling Battery</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav id="sidebar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="34" height="34"><circle cx="14" cy="14" r="9" fill="#d93a3a"/><path d="M30 6a11 11 0 1 0 6 18 9 9 0 0 1-6-18z" fill="#14a3a3"/><rect x="6" y="26" width="28" height="9" rx="2" fill="#f2a516" stroke="#8b3fd9" stroke-width="2"/></svg>
+    </div>
+    <div><div class="brand-title">Night-air cooling battery</div><div class="brand-sub">Visual guide + idea lab</div></div>
+  </div>
+  <ol class="nav">
+    <li><a href="#what" data-screen="what"><span class="n">1</span>What are we adding?</a></li>
+    <li><a href="#day" data-screen="day"><span class="n">2</span>How it works (24 h)</a></li>
+    <li><a href="#inside" data-screen="inside"><span class="n">3</span>Inside the box</a></li>
+    <li><a href="#works" data-screen="works"><span class="n">4</span>Does it work?</a></li>
+    <li><a href="#alts" data-screen="alts"><span class="n">5</span>Versus the alternatives</a></li>
+    <li><a href="#novel" data-screen="novel"><span class="n">6</span>What's actually new</a></li>
+    <li><a href="#risks" data-screen="risks"><span class="n">7</span>Risks</a></li>
+    <li><a href="#ideas" data-screen="ideas"><span class="n">8</span>Ideas</a></li>
+  </ol>
+  <div class="colorkey">
+    <div class="ck-title">One color code, everywhere</div>
+    <div class="ck"><i style="background:var(--warm)"></i>Warm water</div>
+    <div class="ck"><i style="background:var(--cool)"></i>Cooled water</div>
+    <div class="ck"><i style="background:var(--air)"></i>Night air</div>
+    <div class="ck"><i class="wax-solid-chip"></i>Solid wax</div>
+    <div class="ck"><i style="background:var(--wax)"></i>Melted wax</div>
+    <div class="ck"><i style="background:var(--new)"></i>New equipment (ours)</div>
+    <div class="ck"><i style="background:var(--existing)"></i>Existing equipment</div>
+  </div>
+  <details class="glossary">
+    <summary>Glossary</summary>
+    <dl>
+      <dt>PCM</dt><dd>Phase-change material: here, a paraffin wax (RT28HC) that melts at about 28 °C. Melting absorbs heat; freezing releases it.</dd>
+      <dt>State of charge</dt><dd>How much "cold" is left: 120 Wh usable when all wax is solid, 0 when it is melted.</dd>
+      <dt>Dry cooler</dt><dd>Outdoor radiator plus fans. It cannot cool water below the outdoor air temperature.</dd>
+      <dt>Latent heat</dt><dd>Heat absorbed while melting at constant temperature (180 kJ/kg is the report's design value).</dd>
+      <dt>UA, K</dt><dd>Thermal conductance in W/K: like 1/R in a circuit. Heat flow = conductance × temperature difference.</dd>
+      <dt>Wh / kWh</dt><dd>Watt-hour / kilowatt-hour, units of energy.</dd>
+      <dt>WMC / PHX</dt><dd>Airport codes: Winnemucca, Nevada and Phoenix Sky Harbor, Arizona.</dd>
+      <dt>V1, V2, VB, VR</dt><dd>Valves: inlet isolation, outlet isolation, bypass, and the four-way reversing valve.</dd>
+    </dl>
+  </details>
+</nav>
+
+<main id="main">
+  <!-- 1 ─────────────────────────────────────────────── -->
+  <section id="screen-what" class="screen" data-title="What are we adding?">
+    <header class="screen-head">
+      <div>
+        <h1>What are we adding?</h1>
+        <p class="lede">On the hottest afternoons an outdoor dry cooler can't make water colder than the air, so the plant loses output. Our box stores "cold" from the night air in wax and spends it during those hours.</p>
+      </div>
+      <div class="seg" id="what-site">
+        <button data-v="geo" class="on">Geothermal plant</button>
+        <button data-v="dc">Data center</button>
+      </div>
+    </header>
+    <div class="seg small" id="what-mode">
+      <span class="seg-label">Show flow at:</span>
+      <button data-v="day" class="on">☀ Afternoon (box discharging)</button>
+      <button data-v="night">☾ Night (box recharging)</button>
+    </div>
+    <div class="twin">
+      <figure class="panel"><figcaption>Today</figcaption><div id="what-before" class="diagram"></div></figure>
+      <figure class="panel"><figcaption>With our module <span class="tag new">new parts in purple</span></figcaption><div id="what-after" class="diagram"></div></figure>
+    </div>
+    <div id="what-notes" class="notes-row"></div>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────── -->
+  <section id="screen-day" class="screen" data-title="How it works over 24 hours">
+    <header class="screen-head">
+      <div>
+        <h1>How it works over 24 hours</h1>
+        <p class="lede">Afternoon: hot water melts the wax. Night: a fan pushes cool air past the plates and the wax refreezes. Numbers come from the report's model and real July 2023 airport temperatures.</p>
+      </div>
+      <div class="seg" id="day-night">
+        <button data-v="WMC-21" class="on">Nevada, cool night (Jul 21)</button>
+        <button data-v="WMC-23">Nevada, hot night (Jul 23)</button>
+        <button data-v="PHX-21">Phoenix (Jul 21)</button>
+      </div>
+    </header>
+    <div class="panel timebar">
+      <button id="day-play" class="play" aria-label="Play">▶</button>
+      <div class="time-wrap">
+        <div id="day-strip"></div>
+        <input type="range" id="day-slider" min="0" max="1440" step="1" value="540" aria-label="Time of day">
+      </div>
+      <div class="speed"><label>Speed <select id="day-speed"><option value="2">slow</option><option value="6" selected>normal</option><option value="15">fast</option></select></label></div>
+    </div>
+    <div class="day-grid">
+      <div class="panel"><div id="day-cutaway" class="diagram"></div></div>
+      <div class="panel gauges" id="day-gauges"></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────── -->
+  <section id="screen-inside" class="screen" data-title="Inside the box">
+    <header class="screen-head">
+      <div>
+        <h1>Inside the box</h1>
+        <p class="lede">Eight "cassettes" stand in a row. Each one is a water plate sandwiched between two wax pouches, with finned air gaps between cassettes. Click any part.</p>
+      </div>
+      <div class="seg" id="inside-view">
+        <button data-v="cassette" class="on">One cassette, exploded</button>
+        <button data-v="stack">Plate stack</button>
+        <button data-v="module">Whole module</button>
+      </div>
+    </header>
+    <div class="inside-grid">
+      <div class="panel"><div id="inside-diagram" class="diagram"></div></div>
+      <aside class="panel info" id="inside-info"></aside>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────── -->
+  <section id="screen-works" class="screen" data-title="Does it work?">
+    <header class="screen-head">
+      <div>
+        <h1>Does it work?</h1>
+        <p class="lede">The report's Python model, ported to JavaScript and running live in your browser. Move the sliders and the model re-runs.</p>
+      </div>
+      <div id="works-check" class="checkbadge"></div>
+    </header>
+    <div class="seg" id="works-tab">
+      <button data-v="discharge" class="on">Afternoon discharge (1 hour)</button>
+      <button data-v="recharge">Night recharge (heat wave replay)</button>
+      <button data-v="verify">Model check vs Python</button>
+    </div>
+    <div id="works-discharge" class="works-pane">
+      <div class="works-grid">
+        <div class="panel controls" id="dis-controls"></div>
+        <div class="panel">
+          <div id="dis-verdict" class="verdict"></div>
+          <div id="dis-chart"></div>
+          <div id="dis-heat"></div>
+        </div>
+      </div>
+    </div>
+    <div id="works-recharge" class="works-pane" hidden>
+      <div class="works-grid">
+        <div class="panel controls" id="rec-controls"></div>
+        <div class="panel">
+          <div id="rec-verdict" class="verdict"></div>
+          <div id="rec-chart"></div>
+          <div id="rec-nights"></div>
+        </div>
+      </div>
+    </div>
+    <div id="works-verify" class="works-pane" hidden>
+      <div class="panel" id="verify-table"></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────── -->
+  <section id="screen-alts" class="screen" data-title="Versus the alternatives">
+    <header class="screen-head">
+      <div>
+        <h1>Versus the alternatives</h1>
+        <p class="lede">The same cooling job done five ways. Numbers are the report's, per cooling event: geothermal is 1 MW of heat for 4 h, data center is 100 kW for 2 h.</p>
+      </div>
+      <div class="seg" id="alts-site">
+        <button data-v="geo" class="on">Geothermal</button>
+        <button data-v="dc">Data center</button>
+      </div>
+    </header>
+    <div id="alts-body"></div>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────── -->
+  <section id="screen-novel" class="screen" data-title="What's actually new">
+    <header class="screen-head">
+      <div>
+        <h1>What's actually new</h1>
+        <p class="lede">The basic idea, freezing wax with night air and melting it with day water, is already published. What's ours is a set of refinements, and nobody has checked whether they're patentable.</p>
+      </div>
+    </header>
+    <div id="novel-body"></div>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────── -->
+  <section id="screen-risks" class="screen" data-title="Risks">
+    <header class="screen-head">
+      <div>
+        <h1>Risks</h1>
+        <p class="lede">The twelve failure modes from section 5 of the report. Color = status at this design stage. Each card has the one-line fix.</p>
+      </div>
+      <div class="seg small" id="risk-filter">
+        <button data-v="all" class="on">All</button>
+        <button data-v="mit">Mitigable</button>
+        <button data-v="pot">Potential dealbreaker</button>
+        <button data-v="deal">Dealbreaker</button>
+      </div>
+    </header>
+    <div id="risk-grid" class="risk-grid"></div>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────── -->
+  <section id="screen-ideas" class="screen" data-title="Ideas">
+    <header class="screen-head">
+      <div>
+        <h1>Ideas</h1>
+        <p class="lede">Design changes aimed at the report's verdict: Phoenix nights are too hot, a water tank does as well, and the fans use too much electricity. Every estimate uses the same model.</p>
+      </div>
+      <div class="idea-actions">
+        <button id="idea-add" class="btn primary">+ Add idea</button>
+        <button id="idea-export" class="btn">Export my ideas (JSON)</button>
+        <label class="btn">Import JSON<input type="file" id="idea-import" accept=".json,application/json" hidden></label>
+      </div>
+    </header>
+    <div class="idea-filters">
+      <div class="seg small" id="idea-target">
+        <span class="seg-label">Targets:</span>
+        <button data-v="all" class="on">All</button>
+        <button data-v="hot-nights">Hot nights</button>
+        <button data-v="fan-electricity">Fan electricity</button>
+        <button data-v="tank-comparison">Tank comparison</button>
+        <button data-v="novelty">Novelty</button>
+        <button data-v="cost">Cost</button>
+      </div>
+      <div class="seg small" id="idea-status">
+        <span class="seg-label">Status:</span>
+        <button data-v="all" class="on">All</button>
+        <button data-v="promising">Promising</button>
+        <button data-v="untested">Untested</button>
+        <button data-v="ruled-out">Ruled out</button>
+      </div>
+    </div>
+    <div id="idea-summary" class="idea-summary"></div>
+    <div id="idea-grid" class="idea-grid"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden></div>
+
+<script src="data/weather.js"></script>
+<script src="data/dewpoint.js"></script>
+<script src="data/hourly_ref.js"></script>
+<script src="js/model.js"></script>
+<script src="ideas.js"></script>
+<script src="js/common.js"></script>
+<script src="js/s1-what.js"></script>
+<script src="js/s2-day.js"></script>
+<script src="js/s3-inside.js"></script>
+<script src="js/s4-works.js"></script>
+<script src="js/s5-alts.js"></script>
+<script src="js/s6-novel.js"></script>
+<script src="js/s7-risks.js"></script>
+<script src="js/s8-ideas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

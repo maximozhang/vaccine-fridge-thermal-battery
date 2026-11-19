@@ -1,0 +1,462 @@
+{
+ "A": {
+  "adaptive": {
+   "fanWhPerNight": 1.8818570563086454,
+   "res": [
+    {
+     "day": 21,
+     "fast": false,
+     "morning": 120,
+     "shortage": 0
+    },
+    {
+     "day": 22,
+     "fast": false,
+     "morning": 120,
+     "shortage": 0
+    },
+    {
+     "day": 23,
+     "fast": true,
+     "morning": 38.60237149801992,
+     "shortage": 0
+    },
+    {
+     "day": 24,
+     "fast": false,
+     "morning": 120,
+     "shortage": 71.39762850198008
+    },
+    {
+     "day": 25,
+     "fast": false,
+     "morning": 120,
+     "shortage": 0
+    }
+   ]
+  }
+ },
+ "B": {
+  "Kw": 11.644559670109771,
+  "WMC4": [
+   {
+    "day": 21,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 643.9788959294461,
+    "morning": 120,
+    "runHours": 2.681967877640393,
+    "extra": 0
+   },
+   {
+    "day": 22,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 324.89037545420985,
+    "morning": 120,
+    "runHours": 2.3295547109322325,
+    "extra": 0
+   },
+   {
+    "day": 23,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 0,
+    "morning": 10,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 24,
+    "supplied": 10,
+    "shortage": 100,
+    "avail": 401.84049001755403,
+    "morning": 120,
+    "runHours": 4.398302937212473,
+    "extra": 0
+   },
+   {
+    "day": 25,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 463.7415370922282,
+    "morning": 120,
+    "runHours": 2.6460995372179843,
+    "extra": 0
+   }
+  ],
+  "PHX4": [
+   {
+    "day": 21,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 0,
+    "morning": 10,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 22,
+    "supplied": 10,
+    "shortage": 100,
+    "avail": 0,
+    "morning": 0,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 23,
+    "supplied": 0,
+    "shortage": 110,
+    "avail": 0,
+    "morning": 0,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 24,
+    "supplied": 0,
+    "shortage": 110,
+    "avail": 0,
+    "morning": 0,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 25,
+    "supplied": 0,
+    "shortage": 110,
+    "avail": 0,
+    "morning": 0,
+    "runHours": 0,
+    "extra": 0
+   }
+  ],
+  "WMC2": [
+   {
+    "day": 21,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 830.2918506512024,
+    "morning": 120,
+    "runHours": 1.9931898064398106,
+    "extra": 0
+   },
+   {
+    "day": 22,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 461.063288368103,
+    "morning": 120,
+    "runHours": 2.3534695081374317,
+    "extra": 0
+   },
+   {
+    "day": 23,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 20.008217776507472,
+    "morning": 29.727316212795404,
+    "runHours": 1,
+    "extra": 0
+   },
+   {
+    "day": 24,
+    "supplied": 29.727316212795404,
+    "shortage": 80.2726837872046,
+    "avail": 564.8643253990908,
+    "morning": 120,
+    "runHours": 2.6328353941307667,
+    "extra": 0
+   },
+   {
+    "day": 25,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 617.6417662189167,
+    "morning": 120,
+    "runHours": 3.602152076656086,
+    "extra": 0
+   }
+  ],
+  "PHX2": [
+   {
+    "day": 21,
+    "supplied": 110,
+    "shortage": 0,
+    "avail": 0,
+    "morning": 10,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 22,
+    "supplied": 10,
+    "shortage": 100,
+    "avail": 0,
+    "morning": 0,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 23,
+    "supplied": 0,
+    "shortage": 110,
+    "avail": 0,
+    "morning": 0,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 24,
+    "supplied": 0,
+    "shortage": 110,
+    "avail": 0,
+    "morning": 0,
+    "runHours": 0,
+    "extra": 0
+   },
+   {
+    "day": 25,
+    "supplied": 0,
+    "shortage": 110,
+    "avail": 0,
+    "morning": 0,
+    "runHours": 0,
+    "extra": 0
+   }
+  ],
+  "geo": 250.32000000000005,
+  "dc": 12.552000000000001
+ },
+ "D": {
+  "WMC45": {
+   "water": 3.006278515506305,
+   "delivered": 550,
+   "mornings": [
+    120,
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "PHX45": {
+   "water": 15.65811729312625,
+   "delivered": 430.3279323692079,
+   "mornings": [
+    83.75839608909553,
+    76.49255792436172,
+    68.59782662252051,
+    91.47915173323008,
+    62.505400508308625
+   ]
+  },
+  "WMC22.5": {
+   "water": 1.8600252281927814,
+   "delivered": 550,
+   "mornings": [
+    120,
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "PHX22.5": {
+   "water": 7.829058646563125,
+   "delivered": 352.954609011231,
+   "mornings": [
+    65.3811278240976,
+    57.56769480517937,
+    50.85355365204598,
+    69.15223272990805,
+    46.782427277701544
+   ]
+  },
+  "WMC_needed": {
+   "water": 0.744085983239445,
+   "mornings": [
+    120,
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "PHX_needed": {
+   "water": 15.65811729312625,
+   "mornings": [
+    83.75839608909553,
+    76.49255792436172,
+    68.59782662252051,
+    91.47915173323008,
+    62.505400508308625
+   ]
+  }
+ },
+ "E": [
+  {
+   "m": 25,
+   "minPower": 100.000001365727,
+   "plates": 5.75,
+   "mode": "reversing",
+   "massNeed": 3,
+   "wmcShort": 97.68253823965101
+  },
+  {
+   "m": 26,
+   "minPower": 100.00000269622304,
+   "plates": 6.25,
+   "mode": "reversing",
+   "massNeed": 3,
+   "wmcShort": 92.1473308545882
+  },
+  {
+   "m": 27,
+   "minPower": 100.000000266847,
+   "plates": 7,
+   "mode": "reversing",
+   "massNeed": 3,
+   "wmcShort": 82.46804327210569
+  },
+  {
+   "m": 28,
+   "minPower": 100.0000012375769,
+   "plates": 8,
+   "mode": "reversing",
+   "massNeed": 3,
+   "wmcShort": 71.39762850198008
+  },
+  {
+   "m": 29,
+   "minPower": 91.73951070021742,
+   "plates": 11,
+   "mode": "one-way",
+   "massNeed": null,
+   "wmcShort": 57.40087915914857
+  },
+  {
+   "m": 30,
+   "minPower": 83.9726397332542,
+   "plates": 14.75,
+   "mode": "one-way",
+   "massNeed": null,
+   "wmcShort": 33.115969421477644
+  }
+ ],
+ "F": {
+  "WMC2023": {
+   "hot": 76,
+   "served": 74,
+   "nightsOK": 110,
+   "nights": 121,
+   "deliveredWh": 8234.936131995204,
+   "hotHoursTot": 469
+  },
+  "RNO2023": {
+   "hot": 80,
+   "served": 75,
+   "nightsOK": 116,
+   "nights": 121,
+   "deliveredWh": 8600.659462527938,
+   "hotHoursTot": 531
+  },
+  "PHX2023": {
+   "hot": 121,
+   "served": 1,
+   "nightsOK": 0,
+   "nights": 121,
+   "deliveredWh": 804.4895134261488,
+   "hotHoursTot": 966
+  },
+  "RDM2023": {
+   "hot": 77,
+   "served": 76,
+   "nightsOK": 120,
+   "nights": 121,
+   "deliveredWh": 8419.43347663282,
+   "hotHoursTot": 461
+  },
+  "ELY2023": {
+   "hot": 38,
+   "served": 38,
+   "nightsOK": 107,
+   "nights": 121,
+   "deliveredWh": 4180,
+   "hotHoursTot": 182
+  },
+  "BOI2023": {
+   "hot": 85,
+   "served": 66,
+   "nightsOK": 100,
+   "nights": 121,
+   "deliveredWh": 8286.233217379926,
+   "hotHoursTot": 566
+  },
+  "SLC2023": {
+   "hot": 90,
+   "served": 54,
+   "nightsOK": 83,
+   "nights": 121,
+   "deliveredWh": 7160.024124039138,
+   "hotHoursTot": 578
+  },
+  "WMC2024": {
+   "hot": 92,
+   "served": 87,
+   "nightsOK": 108,
+   "nights": 121,
+   "deliveredWh": 9747.528751521717,
+   "hotHoursTot": 659
+  },
+  "RNO2024": {
+   "hot": 103,
+   "served": 85,
+   "nightsOK": 102,
+   "nights": 121,
+   "deliveredWh": 10623.318373734795,
+   "hotHoursTot": 706
+  },
+  "PHX2024": {
+   "hot": 121,
+   "served": 1,
+   "nightsOK": 0,
+   "nights": 121,
+   "deliveredWh": 250.40705936195155,
+   "hotHoursTot": 966
+  },
+  "RDM2024": {
+   "hot": 77,
+   "served": 76,
+   "nightsOK": 120,
+   "nights": 121,
+   "deliveredWh": 8443.899093274798,
+   "hotHoursTot": 468
+  },
+  "ELY2024": {
+   "hot": 95,
+   "served": 94,
+   "nightsOK": 120,
+   "nights": 121,
+   "deliveredWh": 10350,
+   "hotHoursTot": 508
+  },
+  "BOI2024": {
+   "hot": 92,
+   "served": 60,
+   "nightsOK": 86,
+   "nights": 121,
+   "deliveredWh": 8070.550815493253,
+   "hotHoursTot": 645
+  },
+  "SLC2024": {
+   "hot": 98,
+   "served": 47,
+   "nightsOK": 69,
+   "nights": 121,
+   "deliveredWh": 7045.147691507949,
+   "hotHoursTot": 715
+  }
+ }
+}
