@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Equipment Models</title>
+<style>
+:root {
+  --warm: #d93a3a; --cool: #2563d9; --air: #14a3a3; --wax: #f2a516; --new: #8b3fd9; --new-soft: #efe5fb;
+  --ink: #17212b; --ink-2: #4a5563; --ink-3: #7b8592; --line: #d9dee4; --bg: #f3f4f6; --panel: #ffffff;
+  --good: #1f8a4c; --good-soft: #e3f4ea; --warn: #b26a00; --warn-soft: #fff3dc;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink); background: var(--bg);
+  display: grid; grid-template-columns: 340px 1fr; height: 100vh; overflow: hidden;
+}
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+p { margin: 0; }
+#panel { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.back { font-size: 12.5px; color: var(--new); text-decoration: none; font-weight: 600; }
+.back:hover { text-decoration: underline; }
+h1 { font-size: 18px; }
+.sub { color: var(--ink-3); font-size: 12.5px; margin-top: 4px; }
+.group-title { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 650; margin-bottom: 6px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 8px; cursor: pointer; text-align: left; font-size: 13px; }
+.seg button:hover { border-color: var(--new); }
+.seg button.on { background: var(--new-soft); border-color: var(--new); color: var(--new); font-weight: 650; }
+.toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.toggles label { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.toggles label.disabled { opacity: .4; pointer-events: none; }
+.slider-row { display: flex; align-items: center; gap: 10px; }
+.slider-row input { flex: 1; accent-color: var(--new); }
+.slider-row output { font-variant-numeric: tabular-nums; font-weight: 650; min-width: 40px; text-align: right; }
+.hint { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.views { display: flex; gap: 6px; flex-wrap: wrap; }
+.views button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 12.5px; }
+.views button:hover { border-color: var(--new); color: var(--new); }
+.specs table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.specs td { padding: 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.specs td:first-child { color: var(--ink-2); padding-right: 8px; width: 42%; }
+.specs td:last-child { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; margin-left: 4px; vertical-align: 1px; letter-spacing: .02em; }
+.tag.rfa { background: var(--new-soft); color: var(--new); }
+.tag.sheet { background: #e4ecfb; color: var(--cool); }
+.tag.report { background: var(--warn-soft); color: var(--warn); }
+.tag.calc { background: var(--good-soft); color: var(--good); }
+.tag.approx { background: #eceef1; color: var(--ink-2); }
+.note { font-size: 12.5px; color: var(--ink-2); background: var(--bg); border-radius: 8px; padding: 10px 12px; }
+.note b { color: var(--ink); }
+.preview { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--ink-3); }
+.preview img { width: 72px; height: 72px; border: 1px solid var(--line); border-radius: 6px; background: #fff; image-rendering: auto; }
+.legend { display: grid; gap: 3px; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-block; margin-right: 4px; }
+#drop { border: 1.5px dashed var(--line); border-radius: 8px; padding: 12px; text-align: center; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+#drop.over { border-color: var(--new); background: var(--new-soft); }
+#drop input { display: none; }
+.row { display: flex; gap: 8px; align-items: center; font-size: 12.5px; margin-top: 8px; }
+.row select { border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; background: #fff; }
+#viewport { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+#viewport canvas { display: block; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.lbl { font-size: 11.5px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; color: var(--ink); white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.lbl.big { font-size: 13px; font-weight: 650; padding: 4px 8px; }
+.dim { font-size: 11.5px; font-weight: 650; color: #fff; background: var(--ink); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+#status { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--ink-3); background: rgba(255,255,255,.85); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
+#err { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; color: var(--ink-2); }
+@media (max-width: 820px) {
+  body { grid-template-columns: 1fr; grid-template-rows: 58vh auto; height: auto; overflow: auto; }
+  #viewport { grid-row: 1; height: 58vh; }
+  #panel { grid-row: 2; border-right: 0; border-top: 1px solid var(--line); overflow: visible; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<aside id="panel">
+  <div>
+    <a class="back" href="index.html">← Back to the visual guide</a>
+    <h1 style="margin-top:8px">3D equipment models</h1>
+    <p class="sub">Drag to orbit, scroll to zoom, right-drag to pan.</p>
+  </div>
+
+  <div>
+    <div class="group-title">Model</div>
+    <div class="seg" id="model-seg">
+      <button data-model="icebank" class="on">CALMAC Ice Bank 1082C</button>
+      <button data-model="module">Our desk module</button>
+      <button data-model="scale">Side by side (to scale)</button>
+      <button data-model="file">Open your own file</button>
+    </div>
+  </div>
+
+  <div id="controls">
+    <div class="group-title">Show</div>
+    <div class="toggles">
+      <label data-for="cutaway"><input type="checkbox" id="t-cutaway" checked> Cutaway</label>
+      <label data-for="dims"><input type="checkbox" id="t-dims" checked> Dimensions</label>
+      <label data-for="labels"><input type="checkbox" id="t-labels" checked> Part labels</label>
+      <label data-for="clearance"><input type="checkbox" id="t-clearance"> Service clearance</label>
+      <label data-for="exploded"><input type="checkbox" id="t-exploded"> Exploded</label>
+    </div>
+    <div style="margin-top:12px">
+      <div class="group-title" id="charge-title">Ice built</div>
+      <div class="slider-row"><input type="range" id="charge" min="0" max="100" step="5" value="60"><output id="charge-out">60%</output></div>
+      <p class="hint" id="charge-hint"></p>
+    </div>
+    <div style="margin-top:12px">
+      <div class="group-title">Camera</div>
+      <div class="views">
+        <button data-view="iso">3D</button><button data-view="front">Front</button><button data-view="side">Side</button><button data-view="top">Top</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="file-box" hidden>
+    <div class="group-title">Open a 3D export</div>
+    <label id="drop">
+      <input type="file" id="file-input" accept=".glb,.gltf,.fbx,.obj,.stl">
+      Drop a <b>.glb</b>, <b>.fbx</b>, <b>.obj</b> or <b>.stl</b> here, or click to choose
+    </label>
+    <div class="row">File units
+      <select id="units"><option value="0.001">millimeters</option><option value="0.0254">inches</option><option value="0.3048">feet</option><option value="0.01">centimeters</option><option value="1">meters</option></select>
+      <label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="zup"> Z-up</label>
+    </div>
+    <p class="hint">A browser can't read a Revit <code>.rfa</code> or <code>.rvt</code> directly. In Revit, open a 3D view and use <b>File › Export › FBX</b>, then drop the FBX here. Most Revit FBX exports are in feet and come out right without the Z-up box. If a model shows up on its side, toggle Z-up.</p>
+  </div>
+
+  <div class="specs" id="specs"></div>
+</aside>
+
+<main id="viewport">
+  <div id="status"></div>
+  <div id="err"><div><b>The 3D viewer couldn't start.</b><br>It loads three.js from cdn.jsdelivr.net, so it needs an internet connection the first time.<br><span id="err-msg"></span></div></div>
+</main>
+
+<script type="module" src="js/models3d.js"></script>
+<script>
+  window.addEventListener('error', function (e) { document.getElementById('err-msg').textContent = e.message || ''; });
+  setTimeout(function () { if (!window.__models3dReady) document.getElementById('err').style.display = 'grid'; }, 8000);
+</script>
+</body>
+</html>

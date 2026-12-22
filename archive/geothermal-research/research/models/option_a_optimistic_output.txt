@@ -1,0 +1,42 @@
+=== OPTIMISTIC: C_G=1.2M/(MW/K), pit $25/m3, HX $0.15M/(MW/K), head 10 m, cooler speed 0.5
+ITD 20.0 K. Weather KNFL 2024: hourly coverage 93.8% (rest interpolated); max 41.7 C, mean 13.6 C, hours >35 C: 270
+Prices SP15 DAM 2024: coverage 99.9%; mean $32.7/MWh, p95 $65, max $614, min $-67
+Plant [A]: Q_in 150.0 MW_th, G_full 6.81 MW/K, fan max 2.04 MW_e, gross cap 19.72 MW_e
+  annual gross 157.9 GWh, net 147.5 GWh; Jan mean net 18.78 MW, Jul 13.54 MW; hot-hour slope -244 kW_e/K (1.2% of cap per K; NREL 48765: 198-254 kW/K)
+  baseline revenue: flat $11.06M, SP15 $4.83M; SP15 value factor of hours >30C: 1.51
+
+Supplement                           dMWh_e  capex  ann.$k  $/MWh  net$k/yr net$k/yr capt  MW@top  water
+                                     net/yr  M$     cost    LCOE   flat75  SP15    $/MWh 100p   km3/yr
+DELUGE eff=0.3 <=1000 h                 1072   0.10     76     71       4      -5    66  0.50     69  R=0.030, 65 L/kWh_e (NREL 48765: ~21-29)
+DELUGE eff=0.6 <=1000 h                 2158   0.10    111     52      50      30    66  1.00    140  R=0.030, 65 L/kWh_e (NREL 48765: ~21-29)
+DELUGE eff=0.6 <=2000 h                 3493   0.10    156     45     106      40    56  1.01    229  R=0.029, 65 L/kWh_e (NREL 48765: ~21-29)
+BAYS +1 MW/K on ACC                     3136   1.20    137     44      98     -44    30  0.28      0  
+STORE (price) 10k m3 G_c1                953   2.01    230    242    -159    -178    55  0.30      0  R=0.0302, discharged 39.0 GWh_th, 1820 h
+STORE (temp) 10k m3 G_c1                1027   2.01    230    224    -153    -190    39  0.14      0  R=0.0313, discharged 40.1 GWh_th, 1819 h
+STORE+shared 10k m3 G_c1                2419   2.01    230     95     -49    -154    31  0.35      0  R=0.0314, discharged 36.4 GWh_th, 1655 h
+STORE (price) 25k m3 G_c1               1381   3.23    369    267    -266    -282    63  0.60      0  R=0.0283, discharged 62.7 GWh_th, 1258 h
+STORE (temp) 25k m3 G_c1                1509   3.23    369    245    -256    -309    40  0.19      0  R=0.0296, discharged 64.3 GWh_th, 1258 h
+STORE+shared 25k m3 G_c1                2843   3.23    369    130    -156    -256    40  0.65      0  R=0.0287, discharged 61.9 GWh_th, 1235 h
+STORE (price) 50k m3 G_c1               1046   5.26    601    575    -523    -523    75  0.79      0  R=0.0261, discharged 55.1 GWh_th, 732 h
+STORE (temp) 50k m3 G_c1                1156   5.26    601    520    -515    -560    36  0.10      0  R=0.0274, discharged 56.4 GWh_th, 732 h
+STORE+shared 50k m3 G_c1                2940   5.26    601    205    -381    -480    41  0.85      0  R=0.0268, discharged 54.9 GWh_th, 716 h
+BAYS +2 MW/K on ACC                     5686   2.40    275     48     152    -106    30  0.49      0  
+STORE (price) 10k m3 G_c2                900   3.21    367    408    -300    -319    54  0.29      0  R=0.0300, discharged 37.6 GWh_th, 1819 h
+STORE (temp) 10k m3 G_c2                 972   3.21    367    378    -294    -330    39  0.13      0  R=0.0311, discharged 38.6 GWh_th, 1819 h
+STORE+shared 10k m3 G_c2                3207   3.21    367    115    -127    -272    30  0.34      0  R=0.0311, discharged 29.0 GWh_th, 1369 h
+STORE (price) 25k m3 G_c2               1962   4.43    507    258    -360    -397    56  0.66      0  R=0.0275, discharged 91.9 GWh_th, 1825 h
+STORE (temp) 25k m3 G_c2                2147   4.43    507    236    -346    -423    39  0.30      0  R=0.0289, discharged 93.9 GWh_th, 1822 h
+STORE+shared 25k m3 G_c2                4542   4.43    507    112    -166    -365    31  0.70      0  R=0.0288, discharged 86.9 GWh_th, 1702 h
+STORE (price) 50k m3 G_c2               1936   6.46    739    382    -594    -607    68  1.05      0  R=0.0253, discharged 107.4 GWh_th, 1249 h
+STORE (temp) 50k m3 G_c2                2166   6.46    739    341    -576    -651    41  0.26      0  R=0.0267, discharged 110.2 GWh_th, 1249 h
+STORE+shared 50k m3 G_c2                4712   6.46    739    157    -385    -554    39  1.15      0  R=0.0274, discharged 98.6 GWh_th, 1138 h
+BAYS +4 MW/K on ACC                     9192   4.80    549     60     140    -277    30  0.80      0  
+STORE (price) 10k m3 G_c4                894   5.61    642    718    -575    -597    50  0.26      0  R=0.0301, discharged 37.2 GWh_th, 1820 h
+STORE (temp) 10k m3 G_c4                 929   5.61    642    691    -572    -611    33  0.04      0  R=0.0307, discharged 37.6 GWh_th, 1818 h
+STORE+shared 10k m3 G_c4                3315   5.61    642    194    -393    -546    29  0.29      0  R=0.0295, discharged 30.7 GWh_th, 1472 h
+STORE (price) 25k m3 G_c4               1860   6.83    781    420    -642    -678    56  0.62      0  R=0.0274, discharged 88.6 GWh_th, 1823 h
+STORE (temp) 25k m3 G_c4                2035   6.83    781    384    -629    -702    39  0.28      0  R=0.0287, discharged 90.5 GWh_th, 1819 h
+STORE+shared 25k m3 G_c4                5886   6.83    781    133    -340    -609    29  0.66      0  R=0.0286, discharged 78.2 GWh_th, 1581 h
+STORE (price) 50k m3 G_c4               2757   8.86   1013    368    -807    -851    59  1.10      0  R=0.0250, discharged 155.1 GWh_th, 1793 h
+STORE (temp) 50k m3 G_c4                3072   8.86   1013    330    -783    -891    40  0.51      0  R=0.0264, discharged 158.9 GWh_th, 1793 h
+STORE+shared 50k m3 G_c4                7035   8.86   1013    144    -486    -793    31  1.26      0  R=0.0286, discharged 130.7 GWh_th, 1494 h

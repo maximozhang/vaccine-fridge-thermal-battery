@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>Firmware: five operating states</title><desc>The controller's state machine. Safety rules sit above every state.</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">Firmware: five operating states</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">The controller's state machine. Safety rules sit above every state.</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Firmware design (addon-design.md §5). Set-points are design targets to be tuned on the bench.</text>
+<rect x="120.0" y="230.0" width="420.0" height="210.0" rx="12" fill="#ffffff" fill-opacity="1.0" stroke="#b5b3ab" stroke-width="2.5"/>
+<text x="142.0" y="270.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">1  Cool</text>
+<text x="142.0" y="306.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">grid on</text>
+<text x="142.0" y="331.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">compressor holds vial</text>
+<text x="142.0" y="356.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">probe at 5 °C (3.5–6.5)</text>
+<rect x="620.0" y="230.0" width="420.0" height="210.0" rx="12" fill="#ffffff" fill-opacity="1.0" stroke="#1baf7a" stroke-width="2.5"/>
+<text x="642.0" y="270.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">2  Charge</text>
+<text x="642.0" y="306.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">grid on, spare capacity</text>
+<text x="642.0" y="331.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">charge fan on until</text>
+<text x="642.0" y="356.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">ice core reaches −2 °C</text>
+<rect x="1120.0" y="230.0" width="420.0" height="210.0" rx="12" fill="#ffffff" fill-opacity="1.0" stroke="#1baf7a" stroke-width="2.5"/>
+<text x="1142.0" y="270.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">3  Pre-charge</text>
+<text x="1142.0" y="306.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">4–6 h before a predicted</text>
+<text x="1142.0" y="331.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">cut: top up every cassette</text>
+<text x="1142.0" y="356.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">(learned or entered timetable)</text>
+<rect x="370.0" y="600.0" width="420.0" height="210.0" rx="12" fill="#ffffff" fill-opacity="1.0" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="392.0" y="640.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">4  Outage</text>
+<text x="392.0" y="676.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">grid off, battery on</text>
+<text x="392.0" y="701.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">fan pulses when vial &gt; 6 °C</text>
+<text x="392.0" y="726.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">stops below 4.5 °C</text>
+<rect x="870.0" y="600.0" width="420.0" height="210.0" rx="12" fill="#ffffff" fill-opacity="1.0" stroke="#b5b3ab" stroke-width="2.5"/>
+<text x="892.0" y="640.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">5  Recover</text>
+<text x="892.0" y="676.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">grid back: wait 3 min,</text>
+<text x="892.0" y="701.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">check voltage, cool first,</text>
+<text x="892.0" y="726.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">then recharge</text>
+<line x1="540.0" y1="335.0" x2="612.0" y2="335.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M612.0,335.0 L599.4,341.1 L599.4,328.9 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1040.0" y1="335.0" x2="1112.0" y2="335.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1112.0,335.0 L1099.4,341.1 L1099.4,328.9 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="330.0" y1="440.0" x2="450.0" y2="592.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M450.0,592.0 L437.4,585.9 L447.0,578.3 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="790.0" y1="705.0" x2="862.0" y2="705.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M862.0,705.0 L849.4,711.1 L849.4,698.9 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1080.0" y1="592.0" x2="1160.0" y2="448.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1160.0,448.0 L1159.2,462.0 L1148.6,456.1 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1360.0" y="560.0" width="480.0" height="400.0" rx="12" fill="#fff6f1" fill-opacity="1.0" stroke="#eb6834" stroke-width="2.5"/>
+<text x="1385.0" y="605.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">Always-on safety rules</text>
+<text x="1385.0" y="650.0" font-size="19" fill="#0b0b0b" font-weight="450" text-anchor="start">• Air never below +2.5 °C: compressor off</text>
+<text x="1385.0" y="679.5" font-size="19" fill="#0b0b0b" font-weight="450" text-anchor="start">• Outlet below +2 °C: fan blocked</text>
+<text x="1385.0" y="708.9" font-size="19" fill="#0b0b0b" font-weight="450" text-anchor="start">• Vial above +6 °C: charging paused</text>
+<text x="1385.0" y="738.4" font-size="19" fill="#0b0b0b" font-weight="450" text-anchor="start">• Minimum on 2 min, off 5 min</text>
+<text x="1385.0" y="767.8" font-size="19" fill="#0b0b0b" font-weight="450" text-anchor="start">• Voltage outside 180–260 V: off</text>
+<text x="1385.0" y="797.2" font-size="19" fill="#0b0b0b" font-weight="450" text-anchor="start">• Any fault: fail warm + alarm</text>
+<text x="1385.0" y="826.7" font-size="19" fill="#0b0b0b" font-weight="450" text-anchor="start">• Relay normally closed: fridge's</text>
+<text x="1385.0" y="856.1" font-size="19" fill="#0b0b0b" font-weight="450" text-anchor="start">  own thermostat as fallback</text>
+</svg>

@@ -1,0 +1,22 @@
+== 1. Heat rejected by a 20 MW_e (net) binary plant ==
+Q_rej range: 125 - 176 MW_th  (eta_net 0.10-0.13, parasitics 15-30%)
+central case: 142 MW_th
+
+== 2. Daily storage needed to carry a share of rejection on a hot afternoon ==
+stored cold: 100 - 565 MWh_th  (share 20-40%, 4-8 h)
+central (30%, 6 h): 255 MWh_th
+  chilled water, dT= 5 K: 43,860 m3  (11.6 M gal)
+  chilled water, dT=10 K: 21,930 m3  (5.8 M gal)
+  chilled water, dT=15 K: 14,620 m3  (3.9 M gal)
+  ice (latent only, 100% packing): 2,997 m3  (needs sub-zero charging)
+
+== 3. Radiative sky cooling as the charging source (H3) ==
+  sky panels supplying 100% of 255 MWh_th: 26 - 64 ha
+  sky panels supplying 20% of 255 MWh_th: 5 - 13 ha
+
+== 4. Seasonal storage (H1): energy over a summer ==
+  seasonal cold: 23 - 85 GWh_th
+  central (30%, 1000 h): 43 GWh_th
+  as winter-made ice: 458 kt  = 500 thousand m3 (a 10 m high pile over ~5 ha), before melt losses
+  aquifer (C=2.5 MJ/m3K, dT=8 K, 100% recovery): 7.7 M m3
+  aquifer (C=3.0 MJ/m3K, dT=12 K, 100% recovery): 4.3 M m3

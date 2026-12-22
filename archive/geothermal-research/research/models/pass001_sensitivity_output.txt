@@ -1,0 +1,77 @@
+=== PUMP_SHARE=0.05 N_PUMP=2
+B1 (f=1): net 138.85 GWh_e; hours at turbine cap 2347 (27%); Jul/Jan net 71%
+B2 (turn-down only): net 138.96 GWh_e (+0.08% vs B1), mean f 0.992 (brine left unproduced 0.8%)
+SEASONAL energy      139.95  +0.79%  +0.72%   0.999  0.78-1.10           75                   8
+DIURNAL energy       139.41  +0.40%  +0.32%   0.999  0.88-1.20           34                   5
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.033, capped hours 0.003, all 0.035
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.65M
+=== PUMP_SHARE=0.05 N_PUMP=3
+B1 (f=1): net 138.85 GWh_e; hours at turbine cap 2347 (27%); Jul/Jan net 71%
+B2 (turn-down only): net 139.02 GWh_e (+0.12% vs B1), mean f 0.992 (brine left unproduced 0.8%)
+SEASONAL energy      139.91  +0.76%  +0.64%   1.000  0.78-1.07           67                  12
+DIURNAL energy       139.38  +0.39%  +0.26%   0.999  0.88-1.20           27                   4
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.024, capped hours -0.006, all 0.025
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.58M
+=== PUMP_SHARE=0.10 N_PUMP=2
+B1 (f=1): net 130.19 GWh_e; hours at turbine cap 2347 (27%); Jul/Jan net 69%
+B2 (turn-down only): net 130.46 GWh_e (+0.21% vs B1), mean f 0.987 (brine left unproduced 1.3%)
+SEASONAL energy      131.29  +0.85%  +0.64%   1.000  0.78-1.10           62                  12
+DIURNAL energy       130.75  +0.43%  +0.22%   0.999  0.88-1.20           22                   3
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.016, capped hours -0.014, all 0.017
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.55M
+=== PUMP_SHARE=0.10 N_PUMP=3
+B1 (f=1): net 130.19 GWh_e; hours at turbine cap 2347 (27%); Jul/Jan net 69%
+B2 (turn-down only): net 130.67 GWh_e (+0.37% vs B1), mean f 0.983 (brine left unproduced 1.7%)
+SEASONAL energy      131.17  +0.76%  +0.39%   1.000  0.78-1.07           38                  10
+DIURNAL energy       130.71  +0.40%  +0.03%   0.999  0.88-1.15            3                  -4
+marginal net per extra MWh_th (f 1.00->1.05): hot hours -0.003, capped hours -0.033, all -0.002
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.33M
+=== F_MAX=1.1
+B1 (f=1): net 133.65 GWh_e; hours at turbine cap 2347 (27%); Jul/Jan net 70%
+B2 (turn-down only): net 133.91 GWh_e (+0.20% vs B1), mean f 0.987 (brine left unproduced 1.3%)
+SEASONAL energy      134.71  +0.79%  +0.60%   1.000  0.78-1.07           60                  13
+DIURNAL energy       134.19  +0.40%  +0.21%   0.999  0.88-1.10           21                   2
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.015, capped hours -0.015, all 0.017
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.52M
+=== PUMP_SHARE=0.05 N_PUMP=2 K_OD=0.2 NTU_B=4 F_MAX=1.2
+B1 (f=1): net 138.85 GWh_e; hours at turbine cap 2347 (27%); Jul/Jan net 71%
+B2 (turn-down only): net 138.93 GWh_e (+0.06% vs B1), mean f 0.994 (brine left unproduced 0.6%)
+SEASONAL energy      140.30  +1.04%  +0.98%   1.000  0.75-1.15          103                   1
+DIURNAL energy       139.55  +0.51%  +0.45%   0.999  0.80-1.20           47                   5
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.038, capped hours 0.007, all 0.039
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.90M
+=== ITD=25
+B1 (f=1): net 126.03 GWh_e; hours at turbine cap 2335 (27%); Jul/Jan net 69%
+B2 (turn-down only): net 126.41 GWh_e (+0.30% vs B1), mean f 0.982 (brine left unproduced 1.8%)
+SEASONAL energy      127.14  +0.88%  +0.58%   1.000  0.78-1.10           55                  14
+DIURNAL energy       126.56  +0.42%  +0.12%   0.999  0.88-1.20           12                  -2
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.007, capped hours -0.022, all 0.007
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.48M
+=== ITD=15
+B1 (f=1): net 141.78 GWh_e; hours at turbine cap 1633 (19%); Jul/Jan net 70%
+B2 (turn-down only): net 141.97 GWh_e (+0.13% vs B1), mean f 0.991 (brine left unproduced 0.9%)
+SEASONAL energy      142.80  +0.72%  +0.59%   1.000  0.80-1.07           63                  10
+DIURNAL energy       142.31  +0.37%  +0.24%   0.999  0.88-1.20           26                   5
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.025, capped hours -0.017, all 0.027
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.55M
+=== PUMP_SHARE=0.05 N_PUMP=2 K_OD=0.2 NTU_B=4 ITD=25
+B1 (f=1): net 130.92 GWh_e; hours at turbine cap 2335 (27%); Jul/Jan net 70%
+B2 (turn-down only): net 131.04 GWh_e (+0.09% vs B1), mean f 0.991 (brine left unproduced 0.9%)
+SEASONAL energy      132.41  +1.14%  +1.04%   0.999  0.75-1.15          103                  13
+DIURNAL energy       131.62  +0.53%  +0.44%   0.999  0.82-1.20           43                   5
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.029, capped hours -0.000, all 0.028
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.90M
+=== DESIGN_AIR=0
+B1 (f=1): net 134.74 GWh_e; hours at turbine cap 263 (3%); Jul/Jan net 66%
+B2 (turn-down only): net 134.76 GWh_e (+0.01% vs B1), mean f 0.999 (brine left unproduced 0.1%)
+SEASONAL energy      135.22  +0.36%  +0.34%   1.000  0.80-1.07           35                  10
+DIURNAL energy       134.93  +0.14%  +0.13%   1.000  0.90-1.12           13                  10
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.011, capped hours -0.005, all 0.037
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.30M
+=== DESIGN_AIR=20
+B1 (f=1): net 127.32 GWh_e; hours at turbine cap 4685 (53%); Jul/Jan net 78%
+B2 (turn-down only): net 128.41 GWh_e (+0.86% vs B1), mean f 0.944 (brine left unproduced 5.6%)
+SEASONAL energy      129.17  +1.46%  +0.60%   1.000  0.72-1.18           57                  21
+DIURNAL energy       127.95  +0.50%  -0.36%   0.997  0.85-1.20          -35                 -26
+marginal net per extra MWh_th (f 1.00->1.05): hot hours 0.019, capped hours -0.024, all -0.004
+break-even capex for pump/well upgrades enabling SEASONAL (flat $75): $0.50M

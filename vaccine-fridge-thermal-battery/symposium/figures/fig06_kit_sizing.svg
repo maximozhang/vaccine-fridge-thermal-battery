@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>How many cassettes? Hours of backup from a full kit</title><desc>Hours until the vial probe passes +8 °C in a long outage, daily ambient 26–43 °C (2 battery cells per cassette)</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">How many cassettes? Hours of backup from a full kit</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">Hours until the vial probe passes +8 °C in a long outage, daily ambient 26–43 °C (2 battery cells per cassette)</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Model result (addon_sim.py). Assumed fridge parameters; synthetic weather and outages. Not measured performance.</text>
+<line x1="520.0" y1="230.0" x2="520.0" y2="860.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="520.0" y="895.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">0 h</text>
+<line x1="697.0" y1="230.0" x2="697.0" y2="860.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="697.0" y="895.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">12 h</text>
+<line x1="874.0" y1="230.0" x2="874.0" y2="860.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="874.0" y="895.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">24 h</text>
+<line x1="1051.0" y1="230.0" x2="1051.0" y2="860.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1051.0" y="895.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">36 h</text>
+<line x1="1228.0" y1="230.0" x2="1228.0" y2="860.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1228.0" y="895.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">48 h</text>
+<line x1="1405.0" y1="230.0" x2="1405.0" y2="860.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1405.0" y="895.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">60 h</text>
+<line x1="1582.0" y1="230.0" x2="1582.0" y2="860.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1582.0" y="895.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">72 h</text>
+<line x1="874.0" y1="220.0" x2="874.0" y2="870.0" stroke="#52514e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="1582.0" y1="220.0" x2="1582.0" y2="870.0" stroke="#52514e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="874.0" y="212.0" font-size="18" fill="#52514e" font-weight="600" text-anchor="middle">1 day</text>
+<text x="1582.0" y="212.0" font-size="18" fill="#52514e" font-weight="600" text-anchor="middle">3 days</text>
+<text x="80.0" y="270.0" font-size="22" fill="#0b0b0b" font-weight="700" text-anchor="start">Domestic fridge (H1, leakier)</text>
+<text x="495.0" y="330.0" font-size="20" fill="#52514e" font-weight="500" text-anchor="end">1 cassette</text>
+<rect x="520.0" y="308.0" width="106.9" height="36.0" rx="4" fill="#1baf7a" fill-opacity="1.0"/>
+<text x="638.9" y="333.0" font-size="20" fill="#0b0b0b" font-weight="650" text-anchor="start">7 h</text>
+<text x="706.9" y="333.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">power-limited: one 0.6 W fan can't carry 39 W at 43 °C</text>
+<text x="495.0" y="400.0" font-size="20" fill="#52514e" font-weight="500" text-anchor="end">2 cassettes</text>
+<rect x="520.0" y="378.0" width="547.0" height="36.0" rx="4" fill="#1baf7a" fill-opacity="1.0"/>
+<text x="1079.0" y="403.0" font-size="20" fill="#0b0b0b" font-weight="650" text-anchor="start">37 h</text>
+<text x="495.0" y="470.0" font-size="20" fill="#52514e" font-weight="500" text-anchor="end">3 cassettes</text>
+<rect x="520.0" y="448.0" width="826.0" height="36.0" rx="4" fill="#1baf7a" fill-opacity="1.0"/>
+<text x="1358.0" y="473.0" font-size="20" fill="#0b0b0b" font-weight="650" text-anchor="start">56 h</text>
+<text x="80.0" y="510.0" font-size="22" fill="#0b0b0b" font-weight="700" text-anchor="start">Chest vaccine fridge (H2)</text>
+<text x="495.0" y="570.0" font-size="20" fill="#52514e" font-weight="500" text-anchor="end">1 cassette</text>
+<rect x="520.0" y="548.0" width="533.5" height="36.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1065.5" y="573.0" font-size="20" fill="#0b0b0b" font-weight="650" text-anchor="start">36 h</text>
+<text x="495.0" y="640.0" font-size="20" fill="#52514e" font-weight="500" text-anchor="end">2 cassettes</text>
+<rect x="520.0" y="618.0" width="1180.0" height="36.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1712.0" y="643.0" font-size="20" fill="#0b0b0b" font-weight="650" text-anchor="start">&gt; 72 h</text>
+<text x="495.0" y="710.0" font-size="20" fill="#52514e" font-weight="500" text-anchor="end">3 cassettes</text>
+<rect x="520.0" y="688.0" width="1180.0" height="36.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1712.0" y="713.0" font-size="20" fill="#0b0b0b" font-weight="650" text-anchor="start">&gt; 72 h</text>
+</svg>

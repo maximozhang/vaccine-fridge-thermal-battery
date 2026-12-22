@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>Time in the +2 to +8 °C range, fridge alone vs with the add-on</title><desc>Percent of a 7-day simulation (vial probe); daily ambient 26–43 °C</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">Time in the +2 to +8 °C range, fridge alone vs with the add-on</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">Percent of a 7-day simulation (vial probe); daily ambient 26–43 °C</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Model result (addon_sim.py). Assumed fridge parameters; synthetic weather and outages. Not measured performance.</text>
+<line x1="150.0" y1="800.0" x2="630.0" y2="800.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="136.0" y="806.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end">0%</text>
+<line x1="150.0" y1="665.0" x2="630.0" y2="665.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="136.0" y="671.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end">25%</text>
+<line x1="150.0" y1="530.0" x2="630.0" y2="530.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="136.0" y="536.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end">50%</text>
+<line x1="150.0" y1="395.0" x2="630.0" y2="395.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="136.0" y="401.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end">75%</text>
+<line x1="150.0" y1="260.0" x2="630.0" y2="260.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="136.0" y="266.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end">100%</text>
+<text x="150.0" y="226.0" font-size="23" fill="#0b0b0b" font-weight="700" text-anchor="start">Domestic fridge (H1) + 2 cassettes</text>
+<rect x="173.0" y="557.2" width="56.0" height="242.8" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="201.0" y="547.2" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">45</text>
+<rect x="231.0" y="260.0" width="56.0" height="540.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="259.0" y="250.0" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">100</text>
+<text x="230.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">Daily 12 h</text>
+<text x="230.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">load-shedding</text>
+<rect x="333.0" y="516.5" width="56.0" height="283.5" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="361.0" y="506.5" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">52</text>
+<rect x="391.0" y="397.6" width="56.0" height="402.4" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="419.0" y="387.6" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">75</text>
+<text x="390.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">One 72 h</text>
+<text x="390.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">outage</text>
+<rect x="493.0" y="492.4" width="56.0" height="307.6" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="521.0" y="482.4" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">57</text>
+<rect x="551.0" y="260.0" width="56.0" height="540.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="579.0" y="250.0" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">100</text>
+<text x="550.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">Random weak</text>
+<text x="550.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">grid (~40% off)</text>
+<line x1="150.0" y1="800.0" x2="630.0" y2="800.0" stroke="#c3c2b7" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="740.0" y1="800.0" x2="1220.0" y2="800.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="726.0" y="806.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<line x1="740.0" y1="665.0" x2="1220.0" y2="665.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="726.0" y="671.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<line x1="740.0" y1="530.0" x2="1220.0" y2="530.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="726.0" y="536.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<line x1="740.0" y1="395.0" x2="1220.0" y2="395.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="726.0" y="401.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<line x1="740.0" y1="260.0" x2="1220.0" y2="260.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="726.0" y="266.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<text x="740.0" y="226.0" font-size="23" fill="#0b0b0b" font-weight="700" text-anchor="start">Chest fridge (H2) + 1 cassette</text>
+<rect x="763.0" y="496.9" width="56.0" height="303.1" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="791.0" y="486.9" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">56</text>
+<rect x="821.0" y="260.0" width="56.0" height="540.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="849.0" y="250.0" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">100</text>
+<text x="820.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">Daily 12 h</text>
+<text x="820.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">load-shedding</text>
+<rect x="923.0" y="503.9" width="56.0" height="296.1" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="951.0" y="493.9" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">55</text>
+<rect x="981.0" y="390.8" width="56.0" height="409.2" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1009.0" y="380.8" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">76</text>
+<text x="980.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">One 72 h</text>
+<text x="980.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">outage</text>
+<rect x="1083.0" y="403.8" width="56.0" height="396.2" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="1111.0" y="393.8" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">73</text>
+<rect x="1141.0" y="260.0" width="56.0" height="540.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1169.0" y="250.0" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">100</text>
+<text x="1140.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">Random weak</text>
+<text x="1140.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">grid (~40% off)</text>
+<line x1="740.0" y1="800.0" x2="1220.0" y2="800.0" stroke="#c3c2b7" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1330.0" y1="800.0" x2="1810.0" y2="800.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1316.0" y="806.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<line x1="1330.0" y1="665.0" x2="1810.0" y2="665.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1316.0" y="671.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<line x1="1330.0" y1="530.0" x2="1810.0" y2="530.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1316.0" y="536.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<line x1="1330.0" y1="395.0" x2="1810.0" y2="395.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1316.0" y="401.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<line x1="1330.0" y1="260.0" x2="1810.0" y2="260.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1316.0" y="266.0" font-size="19" fill="#898781" font-weight="400" text-anchor="end"></text>
+<text x="1330.0" y="226.0" font-size="23" fill="#0b0b0b" font-weight="700" text-anchor="start">Chest fridge (H2) + 3 cassettes</text>
+<rect x="1353.0" y="496.9" width="56.0" height="303.1" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="1381.0" y="486.9" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">56</text>
+<rect x="1411.0" y="260.0" width="56.0" height="540.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1439.0" y="250.0" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">100</text>
+<text x="1410.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">Daily 12 h</text>
+<text x="1410.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">load-shedding</text>
+<rect x="1513.0" y="503.9" width="56.0" height="296.1" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="1541.0" y="493.9" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">55</text>
+<rect x="1571.0" y="260.0" width="56.0" height="540.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1599.0" y="250.0" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">100</text>
+<text x="1570.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">One 72 h</text>
+<text x="1570.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">outage</text>
+<rect x="1673.0" y="403.8" width="56.0" height="396.2" rx="4" fill="#eb6834" fill-opacity="1.0"/>
+<text x="1701.0" y="393.8" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">73</text>
+<rect x="1731.0" y="260.0" width="56.0" height="540.0" rx="4" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1759.0" y="250.0" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">100</text>
+<text x="1730.0" y="838.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">Random weak</text>
+<text x="1730.0" y="863.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="middle">grid (~40% off)</text>
+<line x1="1330.0" y1="800.0" x2="1810.0" y2="800.0" stroke="#c3c2b7" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="150.0" y="935.0" width="22.0" height="14.0" rx="3" fill="#eb6834" fill-opacity="1.0"/>
+<text x="182.0" y="949.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">Fridge alone (own thermostat)</text>
+<rect x="570.0" y="935.0" width="22.0" height="14.0" rx="3" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="602.0" y="949.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">With controller + cassettes</text>
+<text x="1000.0" y="949.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">A 72 h outage on a leaky domestic fridge needs more than 2 cassettes (see sizing).</text>
+</svg>

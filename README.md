@@ -1,24 +1,45 @@
-# Night-air cooling battery: Global Sustainability Challenge
+# Plug-in thermal battery for vaccine fridges
 
-A thermal battery that stores "cold" in paraffin wax: cool night air freezes the wax, and on hot afternoons the wax cools an industrial water loop (geothermal auxiliary condenser or data-center facility water) when the outdoor dry cooler can't.
+Global Sustainability Challenge 2026–27 project.
 
-## Contents
+**Goal:** turn the ordinary fridge a rural clinic already owns into a vaccine-safe fridge that holds
++2 to +8 °C through power cuts, for about $120–180 instead of a $768–4,829 new prequalified fridge.
 
-| Path | What it is |
+The kit has two parts:
+
+- **Smart controller** that plugs in between the wall socket and the fridge. It runs the compressor
+  from a probe that reads like a real vaccine vial, and it logs temperatures and raises alarms.
+- **Cold cassettes**, 1–3 per fridge, each about 6 kg of water. The fridge's own compressor freezes
+  them while power is on, and they release that cold into the cabinet during an outage.
+
+**Status:** concept design backed by simulation. Nothing has been built or measured. Fridge parameters
+are assumptions, and weather and outages in the models are synthetic. See the evidence labels in each file.
+
+## Start here
+
+| File | What it is |
 |---|---|
-| `Cooling battery design/site/` | **Interactive visual guide + idea board.** Open `index.html` in a browser; no install needed. |
-| `Cooling battery design/Cooling battery engineering design.html` | Full engineering design report |
-| `Cooling battery design/check_design.py` | Discharge and night-recharge model (Python standard library) |
-| `Cooling battery design/*.csv` | July 2023 airport temperatures, Winnemucca NV and Phoenix AZ (Iowa Environmental Mesonet) |
-| `Cooling battery design/drawings/` | Eight concept drawings (SVG) |
-| `Geothermal cooling engineering brief.docx`, `Industrial cooling research brief.md` | Earlier research briefs |
+| [`vaccine-fridge-thermal-battery/context-brief.md`](vaccine-fridge-thermal-battery/context-brief.md) | One-page summary of the current design |
+| [`vaccine-fridge-thermal-battery/addon-design.md`](vaccine-fridge-thermal-battery/addon-design.md) | Design spec: controller, cassette, operating modes, bill of materials |
+| [`vaccine-fridge-thermal-battery/low-power-outage-mode.md`](vaccine-fridge-thermal-battery/low-power-outage-mode.md) | Latest research: removing the battery, air movers, energy stores, design path |
+| [`vaccine-fridge-thermal-battery/cost-reevaluation.md`](vaccine-fridge-thermal-battery/cost-reevaluation.md) | Cost model and UNICEF price benchmarks |
+| [`vaccine-fridge-thermal-battery/sources-and-verification.md`](vaccine-fridge-thermal-battery/sources-and-verification.md) | What is sourced, what still needs verifying |
+| [`vaccine-fridge-thermal-battery/symposium/`](vaccine-fridge-thermal-battery/symposium/) | Paper, slide guide, figures, 3D model |
+| [`vaccine-fridge-thermal-battery/README.md`](vaccine-fridge-thermal-battery/README.md) | Full file list for the project folder |
 
-## Reproduce the numbers
+## Run the models
+
+Python 3, standard library only. Run from the repository root:
 
 ```
-node "Cooling battery design/site/tools/verify.js"       # JS model vs the Python model (all checks must pass)
-node "Cooling battery design/site/tools/ideas_calc.js"   # numbers behind the Ideas board
-node "Cooling battery design/site/tools/bayarea_calc.js" # Bay Area summer screening
+python vaccine-fridge-thermal-battery/models/addon_sim.py          # main simulation of the kit
+python vaccine-fridge-thermal-battery/models/low_power_holdover.py  # battery-free outage options
+python vaccine-fridge-thermal-battery/models/cost_model.py          # cost estimates
 ```
 
-All performance figures are screening estimates from the model, not measurements.
+## Background
+
+The project started as research on storing cold to help air-cooled geothermal power plants on hot
+days. That turned out to be uneconomic (28–57 kWh of stored cold to recover 1 kWh of electricity),
+but it showed that stored cold is worth far more when cold is the product, as in a vaccine fridge.
+That earlier work is kept in [`archive/geothermal-research/`](archive/geothermal-research/) for reference.

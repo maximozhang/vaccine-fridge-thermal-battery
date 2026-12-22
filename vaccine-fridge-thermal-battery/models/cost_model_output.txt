@@ -1,0 +1,178 @@
+Cost re-evaluation. Prices: UNICEF (sourced), RETAIL (single web listing), ASSUME (to quote).
+Water pack: 0.6 L, 0.047 kWh_th usable each. Logistics/margin on hardware x(1.15, 1.35).
+
+--- A0 Self-charging TBM-L (as specified) | 24 h tier ---
+store 0.77 kWh_th = 9.8 kg ice = 17 packs (0.047 kWh_th each)
+item              qty    low $   high $ src     need  note
+dc_compressor       1      200      280 RETAIL  yes   Secop BD35F + 101N0212 controller; US retail $223-250 compressor
+condenser_fan       1       25       50 ASSUME  yes   static or fan-cooled condenser, 12 V fan
+evaporator          1       40      120 ASSUME  yes   1-3 roll-bond plates (spec had 11; reduced)
+refrig_work         1       30       80 ASSUME  yes   cap tube, drier, brazing, charge, leak test
+psu                 1       20       40 ASSUME  yes   AC/DC 24 V 150 W for grid charging
+lid_enclosure       1       60      180 ASSUME  yes   insulated replacement lid, small batch (EPS/PU + HDPE skin)
+wax_actuator        1       25       65 RETAIL  yes   greenhouse vent-opener cylinder $25 (Grandio) to ~$65 (Bayliss); set-point must be re-specified for ~6 C
+flap_frame          1        8       20 ASSUME  yes   damper flap, hinge, seal
+duct_diffuser       1        8       25 ASSUME  yes   downcomer + perforated diffuser
+water_pack         17        7       42 ASSUME  yes   0.6 L HDPE pack: bulk bottle to PQS water pack (PQS 0.6 L price not found)
+logger_30dtr        1       22       22 UNICEF  opt   existing in most PQS sites
+install_refrig      1       40      120 ASSUME  yes   refrigeration technician, 2-4 h + travel
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $526 - $1,338
+recharge: dedicated 100 W_th: 8 h (24 h tier) / 23 h (72 h tier) at 43 C
+safety:   charge stops at -1 C; min return air +0.7 to +1.7 C (model); F2 open
+
+--- A1 Passive cassette lid + existing freezer (shared charging) | 24 h tier ---
+store 0.77 kWh_th = 9.8 kg ice = 17 packs (0.047 kWh_th each)
+item              qty    low $   high $ src     need  note
+lid_enclosure       1       60      180 ASSUME  yes   no evaporator; simpler than A0 lid
+wax_actuator        1       25       65 RETAIL  yes   greenhouse vent-opener cylinder $25 (Grandio) to ~$65 (Bayliss); set-point must be re-specified for ~6 C
+flap_frame          1        8       20 ASSUME  yes   damper flap, hinge, seal
+freeze_guard        1        5       25 ASSUME  yes   mandatory: packs leave freezer at -18 C
+duct_diffuser       1        8       25 ASSUME  yes   downcomer + perforated diffuser
+water_pack         34       14       85 ASSUME  yes   two sets: one in service, one freezing
+logger_30dtr        1       22       22 UNICEF  opt   existing
+install_simple      1       10       40 ASSUME  yes   health worker / general technician, <1 h
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $148 - $580
+recharge: needs 10 kg/day of freezer capacity after an outage; manual swap
+safety:   freezer packs at -18 C: conditioning to 0 C or a validated freeze guard is mandatory
+
+--- A2 In-cabinet retrofit ice-lining (host compressor charges) | 24 h tier ---
+store 0.46 kWh_th = 5.9 kg ice = 10 packs (0.047 kWh_th each)
+item              qty    low $   high $ src     need  note
+water_pack         10        4       25 ASSUME  yes   0.6 L HDPE pack: bulk bottle to PQS water pack (PQS 0.6 L price not found)
+baffle_kit          1       10       30 ASSUME  yes   corrugated PP / 10 mm foam baffle + clips holding packs on evaporator walls
+controller_2ch      1       12       60 ASSUME  yes   charge on pack probe; cabinet low-limit +3 C
+logger_30dtr        1       22       22 UNICEF  opt   existing
+install_simple      1       10       40 ASSUME  yes   health worker / general technician, <1 h
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $40 - $195
+recharge: host compressor: 10 h at 32 C (spare 46 W_th); 14 h at 43 C (spare 34 W_th)
+safety:   low-ambient overcooling and baffle sizing unproven
+
+--- B  Li-ion (LFP) + inverter running the host | 24 h tier ---
+battery energy needed 0.60 kWh_e -> 1 x 1.28 kWh LFP
+item              qty    low $   high $ src     need  note
+lfp_100ah           1      250      540 RETAIL  yes   12.8 V 100 Ah LFP (1.28 kWh); $540 Mach1 listing; low end = marketplace, unverified
+inverter_1200       1      120      300 ASSUME  yes   1,000-1,200 W pure-sine (600 W units cannot start compressors, per sellers)
+charger             1       40       80 ASSUME  yes   mains LFP charger or charge controller
+install_simple      1       10       40 ASSUME  yes   health worker / general technician, <1 h
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $481 - $1,282
+recharge: charger-limited, typically a few hours
+safety:   no added freeze risk
+
+--- A0 Self-charging TBM-L (as specified) | 72 h tier ---
+store 2.32 kWh_th = 29.4 kg ice = 49 packs (0.047 kWh_th each)
+item              qty    low $   high $ src     need  note
+dc_compressor       1      200      280 RETAIL  yes   Secop BD35F + 101N0212 controller; US retail $223-250 compressor
+condenser_fan       1       25       50 ASSUME  yes   static or fan-cooled condenser, 12 V fan
+evaporator          1       40      120 ASSUME  yes   1-3 roll-bond plates (spec had 11; reduced)
+refrig_work         1       30       80 ASSUME  yes   cap tube, drier, brazing, charge, leak test
+psu                 1       20       40 ASSUME  yes   AC/DC 24 V 150 W for grid charging
+lid_enclosure       1       60      180 ASSUME  yes   insulated replacement lid, small batch (EPS/PU + HDPE skin)
+wax_actuator        1       25       65 RETAIL  yes   greenhouse vent-opener cylinder $25 (Grandio) to ~$65 (Bayliss); set-point must be re-specified for ~6 C
+flap_frame          1        8       20 ASSUME  yes   damper flap, hinge, seal
+duct_diffuser       1        8       25 ASSUME  yes   downcomer + perforated diffuser
+water_pack         49       20      122 ASSUME  yes   0.6 L HDPE pack: bulk bottle to PQS water pack (PQS 0.6 L price not found)
+logger_30dtr        1       22       22 UNICEF  opt   existing in most PQS sites
+install_refrig      1       40      120 ASSUME  yes   refrigeration technician, 2-4 h + travel
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $541 - $1,446
+recharge: dedicated 100 W_th: 8 h (24 h tier) / 23 h (72 h tier) at 43 C
+safety:   charge stops at -1 C; min return air +0.7 to +1.7 C (model); F2 open
+
+--- A1 Passive cassette lid + existing freezer (shared charging) | 72 h tier ---
+store 2.32 kWh_th = 29.4 kg ice = 49 packs (0.047 kWh_th each)
+item              qty    low $   high $ src     need  note
+lid_enclosure       1       60      180 ASSUME  yes   no evaporator; simpler than A0 lid
+wax_actuator        1       25       65 RETAIL  yes   greenhouse vent-opener cylinder $25 (Grandio) to ~$65 (Bayliss); set-point must be re-specified for ~6 C
+flap_frame          1        8       20 ASSUME  yes   damper flap, hinge, seal
+freeze_guard        1        5       25 ASSUME  yes   mandatory: packs leave freezer at -18 C
+duct_diffuser       1        8       25 ASSUME  yes   downcomer + perforated diffuser
+water_pack         98       39      245 ASSUME  yes   two sets: one in service, one freezing
+logger_30dtr        1       22       22 UNICEF  opt   existing
+install_simple      1       10       40 ASSUME  yes   health worker / general technician, <1 h
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $177 - $796
+recharge: needs 29 kg/day of freezer capacity after an outage; manual swap
+safety:   freezer packs at -18 C: conditioning to 0 C or a validated freeze guard is mandatory
+
+--- A2 In-cabinet retrofit ice-lining (host compressor charges) | 72 h tier ---
+store 1.39 kWh_th = 17.6 kg ice = 30 packs (0.047 kWh_th each)
+item              qty    low $   high $ src     need  note
+water_pack         30       12       75 ASSUME  yes   0.6 L HDPE pack: bulk bottle to PQS water pack (PQS 0.6 L price not found)
+baffle_kit          1       10       30 ASSUME  yes   corrugated PP / 10 mm foam baffle + clips holding packs on evaporator walls
+controller_2ch      1       12       60 ASSUME  yes   charge on pack probe; cabinet low-limit +3 C
+logger_30dtr        1       22       22 UNICEF  opt   existing
+install_simple      1       10       40 ASSUME  yes   health worker / general technician, <1 h
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $49 - $263
+recharge: host compressor: 30 h at 32 C (spare 46 W_th); 41 h at 43 C (spare 34 W_th)
+safety:   low-ambient overcooling and baffle sizing unproven
+
+--- B  Li-ion (LFP) + inverter running the host | 72 h tier ---
+battery energy needed 1.79 kWh_e -> 2 x 1.28 kWh LFP
+item              qty    low $   high $ src     need  note
+lfp_100ah           2      500     1080 RETAIL  yes   12.8 V 100 Ah LFP (1.28 kWh); $540 Mach1 listing; low end = marketplace, unverified
+inverter_1200       1      120      300 ASSUME  yes   1,000-1,200 W pure-sine (600 W units cannot start compressors, per sellers)
+charger             1       40       80 ASSUME  yes   mains LFP charger or charge controller
+install_simple      1       10       40 ASSUME  yes   health worker / general technician, <1 h
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $769 - $2,011
+recharge: charger-limited, typically a few hours
+safety:   no added freeze risk
+
+--- A2 In-cabinet retrofit ice-lining (host compressor charges) on H1 domestic | 24 h tier ---
+store 0.93 kWh_th = 11.8 kg ice = 20 packs (0.047 kWh_th each)
+item              qty    low $   high $ src     need  note
+water_pack         20        8       50 ASSUME  yes   0.6 L HDPE pack: bulk bottle to PQS water pack (PQS 0.6 L price not found)
+baffle_kit          1       10       30 ASSUME  yes   corrugated PP / 10 mm foam baffle + clips holding packs on evaporator walls
+controller_2ch      1       12       60 ASSUME  yes   charge on pack probe; cabinet low-limit +3 C
+logger_30dtr        1       22       22 UNICEF  opt   existing
+install_simple      1       10       40 ASSUME  yes   health worker / general technician, <1 h
+INSTALLED (excl. optional, incl. logistics x(1.15, 1.35))    $44 - $229
+recharge: host compressor: 22 h at 32 C (spare 42 W_th); 39 h at 43 C (spare 24 W_th)
+safety:   low-ambient overcooling and baffle sizing unproven
+
+=== Freeze check: freezer-charged cassette (A1) without conditioning ===
+store  -18 C -> air returned to cabinet when damper opens at +6.5 C: -10.6 C UNSAFE
+store  -10 C -> air returned to cabinet when damper opens at +6.5 C:  -5.0 C UNSAFE
+store   -5 C -> air returned to cabinet when damper opens at +6.5 C:  -1.5 C UNSAFE
+store   -1 C -> air returned to cabinet when damper opens at +6.5 C:  +1.2 C ok
+store    0 C -> air returned to cabinet when damper opens at +6.5 C:  +2.0 C ok
+sensible cold below 0 C from -18 C ice = 11% of its latent heat
+conditioning one 0.6 L pack from -18 to 0 C in 30 C still air: ~36 min (h=5 W/m2K, ASSUME)
+
+=== A2 lining check: cabinet temperature floor while ice is at 0 C ===
+Cabinet cooled only through the baffle: Tc = 0 + Q_cab / UA_baffle; discharge needs UA_baffle >= Q_cab/5 K
+  H2 UA_baffle  3.9 W/K, ambient 43 C -> cabinet  5.0 C 
+  H2 UA_baffle  3.9 W/K, ambient 32 C -> cabinet  3.6 C 
+  H2 UA_baffle  3.9 W/K, ambient 25 C -> cabinet  2.7 C 
+  H2 UA_baffle  3.9 W/K, ambient 15 C -> cabinet  1.4 C <- below +2 C: needs low-ambient control
+  H1 UA_baffle  7.7 W/K, ambient 43 C -> cabinet  5.0 C 
+  H1 UA_baffle  7.7 W/K, ambient 32 C -> cabinet  3.6 C 
+  H1 UA_baffle  7.7 W/K, ambient 25 C -> cabinet  2.7 C 
+  H1 UA_baffle  7.7 W/K, ambient 15 C -> cabinet  1.4 C <- below +2 C: needs low-ambient control
+Volume taken by the lining (packs + ~25% for baffle/rack):
+  H2 24 h:  5.9 kg ice, ~   7 L =   7% of a 100 L cabinet
+  H1 24 h: 11.8 kg ice, ~  15 L =  10% of a 150 L cabinet
+  H2 72 h: 17.6 kg ice, ~  22 L =  22% of a 100 L cabinet
+  H1 72 h: 35.4 kg ice, ~  44 L =  29% of a 150 L cabinet
+
+=== Benchmarks (UNICEF FCA unit prices, excl. installation and options) ===
+  PQS mains fridge (ILR/long-holdover class) 30-60 L, Haier HBC-79 $  1,205 - $  1,320  (2026)
+  PQS mains fridge 60-120 L, Godrej GHR 120 AC                     $  1,615 - $  1,715  (2026)
+  PQS mains fridge 60-120 L, ZK Meiling YC-125EW                   $  1,350 - $  1,650  (2026)
+  PQS mains fridge 60-120 L, Haier HBC-120                         $  2,542 - $  2,657  (2026)
+  PQS mains fridge 60-120 L, Haier HBC-80                          $    768 - $    943  (2025)
+  Sure Chill GVR 99 Lite (mains, 60-120 L)                         $  1,100 - $  1,295  (2024)
+  SDD fridge <60 L, Aucma CFD-50 SDD                               $  2,725 - $  2,875  (2026)
+  SDD fridge 60-120 L, Haier HTC-120                               $  3,937 - $  4,417  (2026)
+  SDD fridge >=120 L, Haier HTC-240                                $  4,349 - $  4,829  (2026)
+  Long-range cold box 15-25 L (AOV/APEX/Blow Kings/Nilkamal)       $     96 - $    128  (2026)
+  Freeze-preventive long-range cold box 15-25 L (Qingdao LEFF)     $    205 - $    239  (2026)
+  Vaccine carrier, freeze-free 1-2 L                               $     19 - $     45  (2026)
+  30-day temperature recorder (LogTag Vaxtag)                      $     22 - $     22  (catalogue)
+
+=== Summary: installed cost range (necessary items only) ===
+  A0  24 h: $526 - $1,338   cannot meet <$200
+  A0  72 h: $541 - $1,446   cannot meet <$200
+  A1  24 h: $148 - $580   can meet <$200 at low end
+  A1  72 h: $177 - $796   can meet <$200 at low end
+  A2  24 h: $40 - $195   meets <$200
+  A2  72 h: $49 - $263   can meet <$200 at low end
+  B   24 h: $481 - $1,282   cannot meet <$200
+  B   72 h: $769 - $2,011   cannot meet <$200

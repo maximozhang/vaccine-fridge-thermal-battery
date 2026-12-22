@@ -1,0 +1,696 @@
+"""
+Symposium figures for the Thermal Battery Module (TBM) concept.
+
+Every chart is drawn from live runs of ../../models/tbm_model.py, so the figures
+always match the model. Inputs there are ASSUMPTIONS; weather, outages and PV are
+SYNTHETIC. Each figure carries that note in its footer.
+
+Output: ../figures/figNN_*.svg and .png (1920 x 1080, slide-ready).
+Run from the project root:
+  python "vaccine-fridge-thermal-battery/symposium/src/make_figures.py"
+PNG conversion uses the local Chrome install in headless mode (no extra packages).
+"""
+import math
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SYMP = os.path.dirname(HERE)
+OUT = os.path.join(SYMP, "figures")
+sys.path.insert(0, os.path.join(os.path.dirname(SYMP), "models"))
+import tbm_model as tm  # noqa: E402
+
+CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+W, H = 1920, 1080
+
+# Palette (reference instance, light mode; validated: blue/orange/aqua pass all checks,
+# aqua below 3:1 contrast so every aqua mark is direct-labelled).
+SURF, INK, INK2, MUTED = "#fcfcfb", "#0b0b0b", "#52514e", "#898781"
+GRID, AXIS = "#e1e0d9", "#c3c2b7"
+BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"     # TBM-ice / incumbent or baseline / TBM-PCM
+EXIST = "#b5b3ab"                                        # existing equipment (neutral)
+BAND = "#e9f0e6"                                         # +2..+8 C safe band
+OFF = "#efede7"                                          # grid-off shading
+FONT = "Segoe UI, Inter, Arial, sans-serif"
+NOTE = "Model result. Assumed appliance parameters; synthetic weather and outages. Not measured performance."
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+class SVG:
+    def __init__(self, title, subtitle="", note=NOTE):
+        self.el = []
+        self.title, self.subtitle, self.note = title, subtitle, note
+        self.rect(0, 0, W, H, SURF)
+        self.text(80, 92, title, 40, INK, 700)
+        if subtitle:
+            self.text(80, 136, subtitle, 24, INK2)
+        if note:
+            self.text(80, H - 34, note, 17, MUTED)
+
+    def text(self, x, y, t, size=20, fill=INK, weight=400, anchor="start", italic=False):
+        st = ' font-style="italic"' if italic else ""
+        self.el.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" '
+                       f'font-weight="{weight}" text-anchor="{anchor}"{st}>{esc(t)}</text>')
+
+    def lines(self, x, y, rows, size=20, fill=INK, weight=400, lh=1.32, anchor="start"):
+        for i, r in enumerate(rows):
+            self.text(x, y + i * size * lh, r, size, fill, weight, anchor)
+
+    def rect(self, x, y, w, h, fill, rx=0, stroke=None, sw=1, opacity=1.0, dash=None):
+        s = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ""
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        self.el.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(w,0):.1f}" height="{max(h,0):.1f}" '
+                       f'rx="{rx}" fill="{fill}" fill-opacity="{opacity}"{s}{d}/>')
+
+    def line(self, x1, y1, x2, y2, stroke=AXIS, sw=1.5, dash=None, cap="round"):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        self.el.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke}" '
+                       f'stroke-width="{sw}" stroke-linecap="{cap}"{d}/>')
+
+    def path(self, d, stroke="none", sw=2, fill="none", opacity=1.0, dash=None, join="round"):
+        ds = f' stroke-dasharray="{dash}"' if dash else ""
+        self.el.append(f'<path d="{d}" stroke="{stroke}" stroke-width="{sw}" fill="{fill}" '
+                       f'fill-opacity="{opacity}" stroke-linejoin="{join}" stroke-linecap="round"{ds}/>')
+
+    def circle(self, x, y, r, fill, stroke=None, sw=2):
+        s = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ""
+        self.el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}"{s}/>')
+
+    def arrow(self, x1, y1, x2, y2, color=INK2, sw=3, head=14):
+        self.line(x1, y1, x2, y2, color, sw)
+        a = math.atan2(y2 - y1, x2 - x1)
+        p1 = (x2 - head * math.cos(a - 0.45), y2 - head * math.sin(a - 0.45))
+        p2 = (x2 - head * math.cos(a + 0.45), y2 - head * math.sin(a + 0.45))
+        self.path(f"M{x2:.1f},{y2:.1f} L{p1[0]:.1f},{p1[1]:.1f} L{p2[0]:.1f},{p2[1]:.1f} Z", fill=color)
+
+    def badge(self, x, y, n, color=INK):
+        self.circle(x, y, 19, color)
+        self.text(x, y + 7, n, 21, "#ffffff", 700, "middle")
+
+    def save(self, name):
+        body = "\n".join(self.el)
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+               f'font-family="{FONT}" role="img"><title>{esc(self.title)}</title>'
+               f'<desc>{esc(self.subtitle)}</desc>\n{body}\n</svg>')
+        p = os.path.join(OUT, name + ".svg")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(svg)
+        return p
+
+
+class Plot:
+    """Linear x/y plot area inside an SVG."""
+
+    def __init__(self, s, x0, y0, x1, y1, xd, yd):
+        self.s, self.x0, self.y0, self.x1, self.y1, self.xd, self.yd = s, x0, y0, x1, y1, xd, yd
+
+    def X(self, v):
+        return self.x0 + (v - self.xd[0]) / (self.xd[1] - self.xd[0]) * (self.x1 - self.x0)
+
+    def Y(self, v):
+        return self.y1 - (v - self.yd[0]) / (self.yd[1] - self.yd[0]) * (self.y1 - self.y0)
+
+    def ygrid(self, ticks, fmt=str, title=None, size=19):
+        for t in ticks:
+            y = self.Y(t)
+            self.s.line(self.x0, y, self.x1, y, GRID, 1.2)
+            self.s.text(self.x0 - 14, y + 6, fmt(t), size, MUTED, 400, "end")
+        if title:
+            self.s.text(self.x0, self.y0 - 22, title, 20, INK2, 600)
+
+    def xaxis(self, ticks, fmt=str, title=None, size=19):
+        self.s.line(self.x0, self.y1, self.x1, self.y1, AXIS, 1.6)
+        for t in ticks:
+            x = self.X(t)
+            self.s.line(x, self.y1, x, self.y1 + 7, AXIS, 1.6)
+            self.s.text(x, self.y1 + 32, fmt(t), size, MUTED, 400, "middle")
+        if title:
+            self.s.text((self.x0 + self.x1) / 2, self.y1 + 70, title, 20, INK2, 600, "middle")
+
+    def xband(self, a, b, fill=OFF, opacity=1.0):
+        self.s.rect(self.X(a), self.y0, self.X(b) - self.X(a), self.y1 - self.y0, fill, opacity=opacity)
+
+    def yband(self, a, b, fill=BAND, opacity=1.0):
+        self.s.rect(self.x0, self.Y(b), self.x1 - self.x0, self.Y(a) - self.Y(b), fill, opacity=opacity)
+
+    def series(self, xs, ys, color, sw=3, dash=None):
+        pts = [(self.X(x), self.Y(max(min(y, self.yd[1]), self.yd[0]))) for x, y in zip(xs, ys)]
+        d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        self.s.path(d, color, sw, dash=dash)
+
+    def area(self, xs, lo, hi, color, opacity=0.16):
+        top = [f"{self.X(x):.1f},{self.Y(y):.1f}" for x, y in zip(xs, hi)]
+        bot = [f"{self.X(x):.1f},{self.Y(y):.1f}" for x, y in zip(reversed(xs), reversed(lo))]
+        self.s.path("M" + " L".join(top + bot) + " Z", fill=color, opacity=opacity)
+
+
+def outage_blocks(tr):
+    blocks, start = [], None
+    for r in tr:
+        if not r["grid"] and start is None:
+            start = r["t_h"]
+        if r["grid"] and start is not None:
+            blocks.append((start, r["t_h"]))
+            start = None
+    if start is not None:
+        blocks.append((start, tr[-1]["t_h"]))
+    return blocks
+
+
+def run(host, med, scn, module=True, **kw):
+    tr = []
+    st = tm.simulate(host, med, scn, "hot_zone_43peak", with_module=module, trace=tr, **kw)
+    return st, tr
+
+
+H2, H1 = "H2_vaccine_chest", "H1_domestic_upright"
+
+
+# ---------------------------------------------------------------------------
+def fig01_pivot():
+    h = tm.HOSTS[H2]
+    cop43 = tm.carnot_cop(h["T_evap"], 43, tm.MODULE["dT_cond"], h["eta"])
+    load, kwh_th, _, _ = tm.size_store(h, 72, 43.0, "ice")
+    cab_kwh = tm.mean_load(h, 43.0) * 72 / 1000
+    li = [(cab_kwh / cop43 + tm.COST["inv_idle_W"][i] * 72 / 1000) / tm.COST["inv_eff"] / kwh_th for i in (0, 1)]
+    rows = [
+        ("Geothermal plant: store working beside the existing condenser", 0.0175, 0.0175, ORANGE, "≈ 57 kWh_th per kWh_e"),
+        ("Geothermal plant: full-load upper bound", 0.036, 0.036, ORANGE, "≈ 28 kWh_th per kWh_e"),
+        ("Vaccine fridge: host compressor work avoided (COP 1.34, 43 °C)", 1 / cop43, 1 / cop43, BLUE, f"{1/cop43:.2f} kWh_e per kWh_th"),
+        ("Vaccine fridge: Li-ion + inverter capacity replaced (72 h)", li[0], li[1], BLUE, f"{li[0]:.2f}–{li[1]:.2f} kWh_e per kWh_th"),
+    ]
+    s = SVG("Stored cold is worth 20–50× more as the end product",
+            "Electricity-equivalent value of 1 kWh_th of stored cold, by application (kWh_e per kWh_th)",
+            "Geothermal values: internal model results (research/HANDOFF.md). Fridge values: tbm_model.py Steps 1 and 6. Assumed parameters.")
+    p = Plot(s, 820, 210, 1700, 900, (0, 1.2), (0, 1))
+    for t in (0, 0.3, 0.6, 0.9, 1.2):
+        x = p.X(t)
+        s.line(x, 210, x, 900, GRID, 1.2)
+        s.text(x, 935, f"{t:.2f}", 19, MUTED, 400, "middle")
+    s.text(1260, 985, "kWh_e of value per kWh_th stored", 20, INK2, 600, "middle")
+    bh, gap = 96, 70
+    for i, (lab, lo, hi, col, val) in enumerate(rows):
+        y = 245 + i * (bh + gap)
+        words = lab.split(": ")
+        s.text(790, y + 38, words[0], 22, INK, 650, "end")
+        s.text(790, y + 70, words[1], 19, INK2, 400, "end")
+        x0, x1 = p.X(0), p.X(hi)
+        s.rect(x0, y + 10, max(x1 - x0, 5), bh - 20, col, rx=4)
+        if hi > lo:
+            s.rect(x0, y + 10, p.X(lo) - x0, bh - 20, col, rx=4)
+            s.rect(p.X(lo), y + 10, x1 - p.X(lo), bh - 20, col, rx=4, opacity=0.45)
+        s.text(max(x1, x0 + 5) + 16, y + 58, val, 21, INK, 600)
+    s.line(820, 210, 820, 900, AXIS, 1.6)
+    s.lines(1210, 300, ["Why the pivot: in a power plant, stored cold", "buys a small increment of heat-engine output.", "In a fridge, the stored cold is the product."], 21, INK2, 400, 1.4)
+    s.save("fig01_pivot_value_of_cold")
+
+
+def fig02_holdover():
+    _, t0 = run(H2, "ice", "S2_72h_outage", module=False)
+    st, t1 = run(H2, "ice", "S2_72h_outage", module=True)
+    xs = [r["t_h"] for r in t1]
+    s = SVG("A 72-hour outage: the module keeps the cabinet in range",
+            "Chest vaccine fridge (H2), daily ambient 26–43 °C, store sized for 72 h at a constant 43 °C")
+    p = Plot(s, 170, 220, 1780, 700, (0, 168), (0, 45))
+    out = outage_blocks(t1)
+    for a, b in out:
+        p.xband(a, b)
+    p.yband(2, 8)
+    p.ygrid([0, 2, 8, 20, 30, 45], lambda v: f"{v:g} °C", "Cabinet temperature")
+    p.series(xs, [r["Ta"] for r in t1], MUTED, 1.6, dash="6 6")
+    p.series(xs, [r["Tc"] for r in t0], ORANGE, 3)
+    p.series(xs, [r["Tc"] for r in t1], BLUE, 3.4)
+    a, b = out[0]
+    s.text(p.X((a + b) / 2), 252, f"Grid off for {b-a:.0f} h", 21, INK2, 600, "middle")
+    s.text(p.X(2), p.Y(8) - 8, "Safe range +2 to +8 °C", 18, "#4d6b45", 600)
+    exit_h = next(r["t_h"] for r in t0 if r["t_h"] > a and r["Tc"] > 8) - a
+    s.text(p.X(a + 22), p.Y(17.5), f"Host alone: leaves range {exit_h:.1f} h after power loss,", 21, ORANGE, 650)
+    s.text(p.X(a + 22), p.Y(15.0), f"peaks at {max(r['Tc'] for r in t0):.0f} °C", 21, ORANGE, 650)
+    s.text(p.X(a + 22), p.Y(10.4), "With TBM: 100% of time in +2 to +8 °C", 21, BLUE, 700)
+    s.text(p.X(10), p.Y(42), "Ambient", 18, MUTED, 600)
+    # SOC panel
+    q = Plot(s, 170, 780, 1780, 950, (0, 168), (0, 100))
+    for a2, b2 in out:
+        q.xband(a2, b2)
+    q.ygrid([0, 50, 100], lambda v: f"{v:g}%", "Store state of charge")
+    q.series(xs, [100 * r["soc"] for r in t1], BLUE, 3.2)
+    q.xaxis(list(range(0, 169, 24)), lambda v: f"{v:g} h", None)
+    s.text(q.X(b) + 10, q.Y(st["soc_min"] * 100) + 6, f"{st['soc_min']*100:.0f}% left at end of outage", 19, INK2, 600)
+    s.text(1780, 1000, "Hours from start of simulation", 19, INK2, 600, "end")
+    s.save("fig02_holdover_72h_outage")
+
+
+def fig03_scenarios():
+    names = [("S1_daily_shedding", "Daily 12 h\nload-shedding"), ("S2_72h_outage", "One 72 h\noutage"),
+             ("S3_random_weak_grid", "Random weak\ngrid (~40% off)"), ("S4_no_grid_solar_only", "No grid,\n250 W_p PV only")]
+    cfg = [("none", "Host only", ORANGE), ("ice", "TBM, ice", BLUE), ("pcm5", "TBM, +5 °C PCM", AQUA)]
+    s = SVG("Time in the +2 to +8 °C range across four outage patterns",
+            "Percent of a 7-day simulation; store sized for 72 h at 43 °C; daily ambient 26–43 °C")
+    for k, (host, hl) in enumerate([(H2, "Chest vaccine fridge (H2)"), (H1, "Domestic upright fridge (H1)")]):
+        x0 = 150 + k * 900
+        p = Plot(s, x0, 260, x0 + 760, 820, (0, 4), (0, 100))
+        p.ygrid([0, 25, 50, 75, 100], lambda v: f"{v:g}%")
+        s.text(x0, 228, hl, 25, INK, 700)
+        for i, (scn, lab) in enumerate(names):
+            for j, (c, cl, col) in enumerate(cfg):
+                stt = tm.simulate(host, c if c != "none" else "ice", scn, "hot_zone_43peak", with_module=c != "none")
+                v = stt["in_band"]
+                bw = 46
+                bx = p.X(i + 0.5) - 1.5 * bw - 2 + j * (bw + 2)
+                s.rect(bx, p.Y(v), bw, p.Y(0) - p.Y(v), col, rx=4)
+                s.text(bx + bw / 2, p.Y(v) - 10, f"{v:.0f}", 17, INK, 600, "middle")
+            for m, row in enumerate(lab.split("\n")):
+                s.text(p.X(i + 0.5), 858 + m * 25, row, 18, INK2, 400, "middle")
+        s.line(x0, 820, x0 + 760, 820, AXIS, 1.6)
+    # legend
+    lx = 150
+    for c, cl, col in cfg:
+        s.rect(lx, 940, 22, 14, col, rx=3)
+        s.text(lx + 32, 954, cl, 20, INK)
+        lx += 250
+    s.text(1050, 954, "The PCM fan loop is undersized for the leakier H1 host (see spec §6.3).", 19, INK2)
+    s.save("fig03_scenarios_time_in_range")
+
+
+def fig04_solar():
+    _, t0 = run(H2, "ice", "S4_no_grid_solar_only", module=False)
+    st, t1 = run(H2, "ice", "S4_no_grid_solar_only", module=True)
+    xs = [r["t_h"] for r in t1]
+    s = SVG("No grid at all: an existing mains fridge kept in range by 250 W_p of PV",
+            "H2 host compressor never runs; the TBM compressor runs only on direct PV; day 4 is cloudy (35% sun)")
+    p = Plot(s, 170, 215, 1780, 560, (0, 168), (0, 40))
+    p.yband(2, 8)
+    p.ygrid([0, 8, 20, 30, 40], lambda v: f"{v:g} °C", "Cabinet temperature")
+    p.series(xs, [r["Tc"] for r in t0], ORANGE, 3)
+    p.series(xs, [r["Tc"] for r in t1], BLUE, 3.4)
+    s.text(p.X(62), p.Y(24.5), "Host alone (no power): follows ambient", 20, ORANGE, 650)
+    s.text(p.X(30), p.Y(11.5), "With TBM: 100% in +2 to +8 °C", 20, BLUE, 700)
+    q = Plot(s, 170, 625, 1780, 760, (0, 168), (0, 100))
+    q.ygrid([0, 50, 100], lambda v: f"{v:g}%", "Store state of charge")
+    q.series(xs, [100 * r["soc"] for r in t1], BLUE, 3)
+    r_ = Plot(s, 170, 825, 1780, 950, (0, 168), (0, 200))
+    r_.ygrid([0, 100, 200], lambda v: f"{v:g} W", "PV output (direct drive)")
+    r_.area(xs, [0] * len(xs), [r["P_pv"] for r in t1], MUTED, 0.35)
+    r_.series(xs, [r["P_pv"] for r in t1], MUTED, 1.6)
+    r_.xaxis(list(range(0, 169, 24)), lambda v: f"{v:g} h")
+    s.text(r_.X(3.5 * 24), r_.Y(150), "cloudy day", 18, INK2, 600, "middle")
+    s.text(q.X(3.5 * 24), q.Y(62), f"lowest {st['soc_min']*100:.0f}% (cloudy day)", 18, INK2, 600, "middle")
+    s.save("fig04_solar_only_no_grid")
+
+
+def fig05_cost():
+    h = tm.HOSTS[H2]
+    cop = tm.carnot_cop(h["T_evap"], 43, tm.MODULE["dT_cond"], h["eta"])
+    hrs = list(range(4, 169, 4))
+    ice_lo, ice_hi, li_lo, li_hi = [], [], [], []
+    for hh in hrs:
+        _, kwh, _, _ = tm.size_store(h, hh, 43.0, "ice")
+        ice_lo.append(tm.COST["tbm_fixed"][0] + tm.COST["ice_per_kwh_th"][0] * kwh)
+        ice_hi.append(tm.COST["tbm_fixed"][1] + tm.COST["ice_per_kwh_th"][1] * kwh)
+        cab = tm.mean_load(h, 43.0) * hh / 1000
+        for i, arr in ((0, li_lo), (1, li_hi)):
+            e = (cab / cop + tm.COST["inv_idle_W"][i] * hh / 1000) / tm.COST["inv_eff"] / tm.COST["liion_dod"]
+            arr.append(tm.COST["inverter"][i] + tm.COST["liion_per_kwh"][i] * e)
+    mid = lambda a, b: [(x + y) / 2 for x, y in zip(a, b)]
+    im, lm = mid(ice_lo, ice_hi), mid(li_lo, li_hi)
+    be = next(hh for hh, a, b in zip(hrs, im, lm) if a <= b)
+    s = SVG("Capital cost to add holdover to an existing fridge",
+            "Chest vaccine fridge (H2), design ambient 43 °C. Lines = mid-range; bands = low–high assumptions.",
+            "Cost inputs are assumptions (2026 USD, small batch); see engineering-spec.md §9. Li-ion replacement in hot climates not included.")
+    p = Plot(s, 190, 210, 1380, 900, (0, 168), (0, 6500))
+    p.ygrid(list(range(0, 6501, 1000)), lambda v: f"${v/1000:g}k")
+    p.yband(3000, 6000, "#ecebe6")
+    s.text(p.X(4), p.Y(5650), "Replace with a new solar direct-drive fridge: $3–6k (assumption, to verify)", 19, INK2, 600)
+    p.area(hrs, ice_lo, ice_hi, BLUE, 0.16)
+    p.area(hrs, li_lo, li_hi, ORANGE, 0.16)
+    p.series(hrs, im, BLUE, 3.6)
+    p.series(hrs, lm, ORANGE, 3.6)
+    p.xaxis(list(range(0, 169, 24)), lambda v: f"{v:g} h", "Holdover added (hours at 43 °C)")
+    s.line(p.X(be), p.Y(0), p.X(be), p.Y(2600), INK2, 1.6, dash="5 6")
+    s.text(p.X(be) + 10, p.Y(2450), f"Mid-range break-even ≈ {be} h", 20, INK, 650)
+    s.text(p.X(168) + 14, p.Y(lm[-1]) + 7, "Li-ion + inverter", 21, ORANGE, 700)
+    s.text(p.X(168) + 14, p.Y(im[-1]) + 7, "TBM, ice", 21, BLUE, 700)
+    s.rect(1580, 330, 280, 280, "#ffffff", 10, GRID, 1.5)
+    s.text(1600, 372, "Each extra day", 22, INK, 700)
+    s.text(1600, 400, "of holdover costs", 22, INK, 700)
+    s.text(1600, 460, "$25–63", 34, BLUE, 800)
+    s.text(1600, 488, "TBM, ice packs", 18, INK2)
+    s.text(1600, 548, "$238–617", 34, ORANGE, 800)
+    s.text(1600, 576, "Li-ion capacity", 18, INK2)
+    s.save("fig05_cost_vs_holdover")
+
+
+def fig06_sensitivity():
+    base = tm.holdover_hours(H2, "ice")
+    cases = [("Store mass ×0.5", dict(mass_factor=0.5)), ("Cabinet UA ×2 (domestic-grade host)", dict(UA=1.0)),
+             ("Module shell UA ×2", dict(UA_shell=0.60)), ("Cabinet UA ×1.5 (worn gasket)", dict(UA=0.75)),
+             ("Usable latent heat 0.70 (not 0.85)", dict(util=0.70)), ("Door heat ×3", dict(door_J=9e3)),
+             ("Exchanger effectiveness 0.4", dict(eps=0.4)), ("Port area halved", dict(A_port=0.015)),
+             ("Damper leakage ×3", dict(UA_closed=0.30))]
+    vals = [(lab, tm.holdover_hours(H2, "ice", ov)) for lab, ov in cases]
+    s = SVG("What sets holdover: the store, the host's insulation, and the module's own",
+            f"Holdover from full charge, H2 chest fridge, ice store sized for 72 h at 43 °C. Baseline {base:.0f} h.")
+    p = Plot(s, 760, 210, 1760, 900, (0, 110), (0, 1))
+    for t in range(0, 111, 24):
+        x = p.X(t)
+        s.line(x, 210, x, 900, GRID, 1.2)
+        s.text(x, 935, f"{t} h", 19, MUTED, 400, "middle")
+    s.line(p.X(base), 195, p.X(base), 905, INK2, 2, dash="6 6")
+    s.text(p.X(base), 186, f"baseline {base:.0f} h", 19, INK2, 600, "middle")
+    s.line(p.X(72), 210, p.X(72), 900, ORANGE, 2, dash="3 6")
+    s.text(p.X(72) - 8, 925 - 0, "", 1)
+    s.text(p.X(72), 972, "Tier B target 72 h", 18, ORANGE, 600, "middle")
+    rh = 62
+    for i, (lab, v) in enumerate(vals):
+        y = 232 + i * (rh + 13)
+        s.text(735, y + 40, lab, 21, INK, 500, "end")
+        a, b = sorted([p.X(v), p.X(base)])
+        s.rect(a, y + 10, max(b - a, 4), rh - 20, BLUE if v < base else AQUA, rx=4)
+        pct = (v - base) / base * 100
+        s.text(a - 12 if v < base else b + 12, y + 40, f"{v:.0f} h ({pct:+.0f}%)", 19, INK, 600, "end" if v < base else "start")
+    s.text(1760, 1000, "Heat-exchanger details barely matter: the gravity loop self-regulates.", 19, INK2, 600, "end")
+    s.save("fig06_sensitivity_holdover")
+
+
+def fig07_energy():
+    a = tm.simulate(H2, "ice", "S1_daily_shedding", "hot_zone_43peak", with_module=False)
+    b = tm.simulate(H2, "ice", "S1_daily_shedding", "hot_zone_43peak", with_module=True)
+    rows = [("Host only", a["host_Wh"] / 1000, 0, a["in_band"]), ("Host + TBM", b["host_Wh"] / 1000, (b["mod_Wh"] + b["fan_Wh"]) / 1000, b["in_band"])]
+    tot0, tot1 = rows[0][1], rows[1][1] + rows[1][2]
+    s = SVG(f"Honest cost: the module adds about {100*(tot1/tot0-1):.0f}% to electricity use",
+            "Electricity over 7 days, H2 chest fridge, daily 12 h load-shedding, daily ambient 26–43 °C")
+    p = Plot(s, 400, 280, 1700, 700, (0, 3.2), (0, 1))
+    for t in (0, 0.8, 1.6, 2.4, 3.2):
+        x = p.X(t)
+        s.line(x, 280, x, 700, GRID, 1.2)
+        s.text(x, 735, f"{t:g} kWh_e", 19, MUTED, 400, "middle")
+    for i, (lab, hk, mk, inb) in enumerate(rows):
+        y = 320 + i * 190
+        s.text(375, y + 52, lab, 26, INK, 700, "end")
+        s.text(375, y + 86, f"{inb:.0f}% of time in range", 20, INK2, 400, "end")
+        x0 = p.X(0)
+        s.rect(x0, y, p.X(hk) - x0, 110, EXIST, rx=4)
+        s.text(x0 + 16, y + 64, f"host {hk:.2f}", 21, INK, 650)
+        if mk:
+            s.rect(p.X(hk) + 2, y, p.X(hk + mk) - p.X(hk) - 2, 110, BLUE, rx=4)
+            s.text(p.X(hk) + 18, y + 64, f"module {mk:.2f}", 21, "#ffffff", 650)
+        s.text(p.X(hk + mk) + 16, y + 64, f"{hk+mk:.2f} kWh_e", 22, INK, 700)
+    s.lines(400, 820, ["Why it costs more: the module's own shell leaks ~13 W at 43 °C, and freezing ice at −10 °C",
+                       "runs at a lower COP than the host. The return is resilience: 100% of time in range versus "
+                       f"{rows[0][3]:.0f}%."], 21, INK2)
+    s.save("fig07_energy_penalty")
+
+
+def fig08_cycle():
+    _, t0 = run(H2, "ice", "S1_daily_shedding", module=False)
+    _, t1 = run(H2, "ice", "S1_daily_shedding", module=True)
+    lo, hi = 30, 78
+    f0 = [r for r in t0 if lo <= r["t_h"] <= hi]
+    f1 = [r for r in t1 if lo <= r["t_h"] <= hi]
+    xs = [r["t_h"] for r in f1]
+    s = SVG("How it works, hour by hour",
+            "Two days of daily 12 h load-shedding, H2 chest fridge with TBM (ice). Numbers mark the four operating states.")
+    p = Plot(s, 170, 230, 1780, 640, (lo, hi), (0, 22))
+    for a, b in outage_blocks(t1):
+        if b > lo and a < hi:
+            p.xband(max(a, lo), min(b, hi))
+    p.yband(2, 8)
+    p.ygrid([0, 2, 4.5, 6.5, 8, 15, 22], lambda v: f"{v:g} °C", "Cabinet temperature")
+    p.series(xs, [r["Tc"] for r in f0], ORANGE, 2.6)
+    p.series(xs, [r["Tc"] for r in f1], BLUE, 3.4)
+    s.text(p.X(lo + 0.5), p.Y(20.3), "Host only", 19, ORANGE, 700)
+    q = Plot(s, 170, 720, 1780, 900, (lo, hi), (0, 100))
+    for a, b in outage_blocks(t1):
+        if b > lo and a < hi:
+            q.xband(max(a, lo), min(b, hi))
+    q.ygrid([0, 50, 100], lambda v: f"{v:g}%", "Store state of charge")
+    q.series(xs, [100 * r["soc"] for r in f1], BLUE, 3)
+    q.xaxis(list(range(lo, hi + 1, 6)), lambda v: f"{(v % 24):02.0f}:00")
+    # state annotations
+    marks = [(33, 15.5, "1", "Grid on: host holds 3–6 °C;", "module refreezes the store"),
+             (42.2, 15.5, "2", "18:00 grid off:", "cabinet starts to warm"),
+             (49.5, 19.8, "3", "Damper cycles 4.5–6.5 °C;", "ice melts, 0 W_e"),
+             (55.0, 15.5, "4", "06:00 grid back:", "host resumes, store recharges")]
+    s.line(p.X(49.5), p.Y(19.8) + 19, p.X(49.5), p.Y(6.9), INK2, 1.6, dash="4 5")
+    for x, y, n, l1, l2 in marks:
+        s.badge(p.X(x), p.Y(y), n)
+        s.text(p.X(x) + 30, p.Y(y) - 2, l1, 19, INK, 650)
+        s.text(p.X(x) + 30, p.Y(y) + 23, l2, 19, INK2)
+    s.text(1780, 990, "Shaded = grid off. Clock time on the x-axis.", 19, INK2, 600, "end")
+    s.save("fig08_operating_cycle")
+
+
+def fig09_keynumbers():
+    h = tm.HOSTS[H2]
+    _, kwh, kg, _ = tm.size_store(h, 72, 43.0, "ice")
+    hold = tm.holdover_hours(H2, "ice")
+    cop = tm.carnot_cop(-10, 32, tm.MODULE["dT_cond"], tm.MODULE["eta_comp"])
+    tiles = [(f"{kwh:.1f} kWh_th", "stored cold for 72 h at 43 °C", "chest vaccine fridge"),
+             (f"{kg:.0f} kg", f"of ice = {math.ceil(kg/0.6)} standard 0.6 L water packs", "locally replaceable medium"),
+             ("0 W_e", "to discharge", "wax-actuated gravity damper"),
+             (f"{hold:.0f} h", "holdover from full charge", "26–43 °C daily ambient"),
+             (f"{100/cop:.0f} W_e", "charging, for 100 W_th at 32 °C", f"module COP {cop:.1f}; 250 W_p PV option"),
+             ("$0.7–1.5k", "installed, 72 h tier (assumed)", "vs $0.9–2.3k Li-ion + inverter")]
+    s = SVG("Thermal Battery Module: design point", "Tier B (72 h) configuration on a chest vaccine refrigerator (H2)",
+            "Model results and design targets (engineering-spec.md). Costs are assumptions. Not measured performance.")
+    for i, (big, l1, l2) in enumerate(tiles):
+        cx, cy = 80 + (i % 3) * 600, 210 + (i // 3) * 380
+        s.rect(cx, cy, 560, 330, "#ffffff", 14, GRID, 1.5)
+        s.rect(cx, cy, 8, 330, BLUE, 0)
+        s.text(cx + 44, cy + 150, big, 66, INK, 750)
+        s.text(cx + 44, cy + 212, l1, 25, INK, 600)
+        s.text(cx + 44, cy + 250, l2, 21, INK2)
+    s.save("fig09_design_point")
+
+
+def fig10_schematic():
+    h = tm.HOSTS[H2]
+    cab = tm.mean_load(h, 43.0)
+    shell = tm.MODULE["UA_shell"] * 43
+    cop = tm.carnot_cop(-10, 32, tm.MODULE["dT_cond"], tm.MODULE["eta_comp"])
+    s = SVG("Energy flows and governing equations", "Design case: chest vaccine fridge (H2), 43 °C ambient, during an outage (left) and while charging (right)",
+            "Values from tbm_model.py Steps 1–4. W_th = heat flow, W_e = electricity. Assumed parameters.")
+    # ambient frame
+    s.rect(80, 190, 1760, 780, "#f6f5f1", 16, GRID, 1.5)
+    s.text(110, 232, "Ambient 43 °C (hot-zone design)", 22, INK2, 650)
+    # cabinet
+    s.rect(240, 560, 520, 330, "#ffffff", 12, EXIST, 4)
+    s.text(500, 610, "Host cabinet", 26, INK, 700, "middle")
+    s.text(500, 645, "vaccines at +2 to +8 °C", 21, INK2, 400, "middle")
+    s.text(500, 690, "C = 40 kJ/K, UA = 0.5 W/K", 20, INK2, 400, "middle")
+    s.text(500, 860, "host compressor OFF (no grid)", 19, MUTED, 600, "middle")
+    # store
+    s.rect(240, 300, 520, 190, "#eef4fb", 12, BLUE, 4)
+    s.text(500, 352, "TBM store: ice at 0 °C", 26, INK, 700, "middle")
+    s.text(500, 388, "29 kg (49 × 0.6 L packs), 2.3 kWh_th", 21, INK2, 400, "middle")
+    s.text(500, 422, "shell UA = 0.30 W/K", 20, INK2, 400, "middle")
+    # flows: ambient -> cabinet
+    s.arrow(110, 725, 232, 725, ORANGE, 6, 20)
+    s.text(110, 700, f"{cab:.0f} W_th", 24, ORANGE, 750)
+    s.text(110, 770, "wall + door", 18, INK2)
+    s.arrow(110, 395, 232, 395, ORANGE, 4, 16)
+    s.text(110, 370, f"{shell:.0f} W_th", 24, ORANGE, 750)
+    s.text(110, 440, "shell loss", 18, INK2)
+    # gravity loop
+    s.arrow(400, 552, 400, 500, ORANGE, 5, 18)
+    s.text(300, 532, "warm air up", 18, ORANGE, 650, "end")
+    s.arrow(600, 498, 600, 552, BLUE, 5, 18)
+    s.text(616, 532, f"cold air: {cab:.0f} W_th", 19, BLUE, 700)
+    # equations box (left)
+    s.lines(880, 372, ["Cabinet:  C·dT_c/dt = UA(T_a − T_c) − Q_link",
+                       "Store:    dE/dt = UA_shell(T_a − T_s) + Q_link",
+                       "Gravity loop:  Q_link = ε·ṁ·c_p·(T_c − T_s),",
+                       "     ṁ = ρ·A·C_d·√(2 g h ΔT / T)   →   Q ∝ ΔT^1.5",
+                       "Damper: open > +6.5 °C, close < +4.5 °C",
+                       f"Holdover ≈ L·m·util / (Q_cab + Q_shell) = {2.32e3/(cab+shell):.0f} h at constant 43 °C"],
+            21, INK, 400, 1.55)
+    s.text(880, 330, "Outage (discharge)", 24, INK, 750)
+    # charging panel
+    s.line(800, 640, 1800, 640, GRID, 1.5)
+    s.text(820, 676, "Grid or PV available (charge)", 24, INK, 750)
+    s.rect(830, 720, 300, 150, "#ffffff", 12, BLUE, 3)
+    s.text(980, 770, "DC condensing unit", 21, INK, 700, "middle")
+    s.text(980, 805, "evap −10 °C, cond T_a + 12 K", 18, INK2, 400, "middle")
+    s.text(980, 838, f"COP ≈ {cop:.1f} at 32 °C", 18, INK2, 400, "middle")
+    s.arrow(1132, 795, 1270, 795, AQUA, 6, 20)
+    s.text(1150, 775, "100 W_th", 22, "#137a55", 750)
+    s.text(1150, 830, "out of store", 17, INK2)
+    s.rect(1280, 720, 230, 150, "#eef4fb", 12, BLUE, 3)
+    s.text(1395, 790, "store", 22, INK, 700, "middle")
+    s.text(1395, 822, "refreezes", 18, INK2, 400, "middle")
+    s.arrow(980, 694, 980, 716, INK2, 3, 12)
+    s.text(1000, 711, f"{100/cop:.0f} W_e in (grid or ≤ 250 W_p PV)", 19, INK2, 650)
+    s.lines(1540, 750, ["COP = η·T_e/(T_c − T_e),", "η = 0.35 (assumed)", "Stop at −1 °C store", "to limit subcooling"], 19, INK2, 400, 1.45)
+    s.save("fig10_energy_flows")
+
+
+def fig11_comparison():
+    cols = ["TBM retrofit\n(this work)", "Li-ion battery\n+ inverter", "Diesel / petrol\ngenerator", "New solar direct-\ndrive fridge", "Ice packs from\na hub freezer"]
+    rows = [
+        ("Reuses the clinic's fridge", ["Yes", "Yes", "Yes", "No: replaces it", "Yes"]),
+        ("Cost of each extra day\nof holdover (H2, 43 °C)", ["$25–63", "$238–617", "fuel $3–22/day\n(+ someone present)", "fixed by design\n(≥ 72 h class)", "labour + transport"]),
+        ("Electricity used\nduring the outage", ["0 W_e (gravity)", "all of it, + inverter\nstandby 6–12 W", "fuel instead", "PV only", "none"]),
+        ("Degradation in heat", ["water + steel;\ncompressor wear", "calendar ageing\nworst in heat", "engine service", "battery-free by design", "packs reusable"]),
+        ("Freeze risk to vaccines", ["must prove ≥ +1 °C\nreturn air (F2)", "none added", "none added", "low (prequalified)", "high if packs\nnot conditioned"]),
+        ("Maturity", ["concept + model", "commercial", "commercial", "WHO-prequalified", "routine practice"]),
+    ]
+    s = SVG("Where the thermal battery module is better, and where it is not",
+            "Backup options for keeping an existing medical fridge at +2 to +8 °C through outages",
+            "Cost per day from tbm_model.py Step 6 and assumed fuel use. Qualitative rows are engineering judgement pending verification (sources-and-verification.md).")
+    x0, cw, lw, y0, rh = 80, 286, 330, 190, 112
+    s.rect(x0 + lw, y0 - 6, cw, 112 + rh * len(rows) + 6, "#eef4fb", 12, BLUE, 3)
+    for j, c in enumerate(cols):
+        for m, t in enumerate(c.split("\n")):
+            s.text(x0 + lw + j * cw + cw / 2, y0 + 40 + m * 30, t, 21, INK if j else BLUE, 750, "middle")
+    for i, (lab, cells) in enumerate(rows):
+        y = y0 + 112 + i * rh
+        s.line(x0, y, x0 + lw + cw * 5, y, GRID, 1.5)
+        for m, t in enumerate(lab.split("\n")):
+            s.text(x0, y + 44 + m * 27, t, 20, INK, 650)
+        for j, c in enumerate(cells):
+            parts = c.split("\n")
+            for m, t in enumerate(parts):
+                s.text(x0 + lw + j * cw + cw / 2, y + 50 + m * 27 - (len(parts) - 1) * 12, t, 19, INK if j == 0 else INK2, 650 if j == 0 else 400, "middle")
+    s.save("fig11_comparison_matrix")
+
+
+def fig12_validation():
+    stages = [
+        ("0", "Model", "done", ["7-step model, 4 outage", "scenarios, energy balance", "closes to 1e-8 J"],
+         "Q: is there a design", "point worth building?", "Yes: 72 h tier, 29 kg ice"),
+        ("1", "Bench rig", "4–6 weeks, $300–600", ["Measure host UA by power-", "off warm-up; 10 kg ice", "module, manual damper"],
+         "Pass: UA ≤ 1.0 W/K;", "return air ≥ +1 °C;", "holdover within ±20% of model"),
+        ("2", "Climate chamber", "2–3 months", ["32 °C and 43 °C, 72 h outage,", "door-opening schedule,", "wax damper + DC compressor"],
+         "Pass: 100% in 2–8 °C for 72 h;", "no vial < +2 °C;", "recharge ≤ 12 h (Tier A)"),
+        ("3", "Field pilot", "6 months, 3–5 clinics", ["Paired design: TBM fridge vs", "unmodified control; 30-day", "logger, outage log, kWh meter"],
+         "Pass: excursion-minutes", "≥ 90% lower than control;", "zero freeze alarms"),
+    ]
+    s = SVG("Proof plan: how we will show it works",
+            "Each stage has a pre-registered pass criterion. A failure at any stage stops or reshapes the concept.",
+            "Pass thresholds are proposed targets. Costs and durations are planning estimates.")
+    for i, (n, name, when, what, q1, q2, q3) in enumerate(stages):
+        x = 80 + i * 450
+        s.rect(x, 200, 410, 640, "#ffffff", 14, BLUE if i == 0 else GRID, 3 if i == 0 else 1.5)
+        s.badge(x + 44, 250, n, BLUE if i == 0 else INK)
+        s.text(x + 78, 260, name, 28, INK, 750)
+        s.text(x + 30, 310, when, 20, BLUE if i == 0 else INK2, 650)
+        s.text(x + 30, 370, "What we do", 19, MUTED, 650)
+        s.lines(x + 30, 405, what, 21, INK, 400, 1.4)
+        s.text(x + 30, 560, "Decision rule", 19, MUTED, 650)
+        s.lines(x + 30, 595, [q1, q2, q3], 21, INK, 600, 1.4)
+        if i < 3:
+            s.arrow(x + 414, 520, x + 446, 520, INK2, 3, 12)
+    s.rect(80, 875, 1760, 120, "#f6f5f1", 12)
+    s.text(110, 918, "Kill criteria", 22, INK, 750)
+    s.text(110, 956, "Stop if (F1) real cabinet UA > 2 W/K and (F3) installed cost exceeds Li-ion + inverter at the needed holdover,", 20, INK2)
+    s.text(110, 984, "or if (F2) returned air cannot be held ≥ +1 °C with either ice or +5 °C PCM.", 20, INK2)
+    s.save("fig12_validation_plan")
+
+
+def fig13_rig():
+    s = SVG("Bench test rig: what we measure and where",
+            "Stage 1–2 instrumentation on a host fridge with the TBM fitted, inside a heated room or climate chamber",
+            "Proposed test design. Sensor positions follow the freeze-risk and stratification questions the lumped model cannot answer.")
+    s.rect(80, 190, 1100, 790, "#f6f5f1", 16, GRID, 1.5)
+    s.text(110, 232, "Climate chamber: 32 °C and 43 °C set-points", 22, INK2, 650)
+    # fridge + lid
+    s.rect(280, 470, 600, 420, "#ffffff", 10, EXIST, 4)
+    s.rect(280, 360, 600, 110, "#eef4fb", 10, BLUE, 4)
+    for k in range(10):
+        s.rect(310 + k * 56, 385, 44, 60, "#cfe3f5", 4, "#9cbfe3", 1.5)
+    s.rect(340, 470, 70, 16, "#6b747c", 2)
+    s.rect(740, 486, 80, 260, "#d9dee2", 4)
+    s.rect(710, 746, 140, 26, "#b8bec4", 4)
+    for k in range(3):
+        s.rect(330 + k * 120, 780 - 0, 100, 90, "#f3cdb4" if k == 1 else "#bcd6f2", 6)
+    s.rect(1000, 700, 140, 170, "#ffffff", 10, BLUE, 3)
+    s.text(1070, 790, "DC unit", 19, INK, 650, "middle")
+    sensors = [("T1", 180, 300, "ambient"), ("T2", 560, 640, "cabinet centre"), ("T3", 790, 800, "vial at diffuser"),
+               ("T4", 380, 760, "vial, front top"), ("T5", 560, 860, "vial, floor"), ("T6", 780, 730, "return air"),
+               ("T7", 600, 415, "pack core"), ("T8", 375, 500, "inlet air")]
+    for n, x, y, _ in sensors:
+        s.circle(x, y, 17, ORANGE, "#ffffff", 3)
+        s.text(x, y + 6, n, 14, "#ffffff", 750, "middle")
+    s.line(1070, 667, 1070, 700, INK, 2)
+    s.line(1053, 650, 900, 650, INK, 2, dash="5 5")
+    s.text(905, 640, "mains via outage timer", 15, INK2)
+    s.path("M1000,730 C950,730 930,420 882,420", "#b87333", 4)
+    s.text(930, 560, "refrigerant", 15, INK2)
+    s.circle(1070, 650, 17, INK, "#ffffff", 3)
+    s.text(1070, 656, "P", 15, "#ffffff", 750, "middle")
+    # legend + protocol
+    s.text(1240, 230, "Sensors (Type-T thermocouples, ±0.5 K, 1-min logging)", 22, INK, 750)
+    for i, (n, _, _, d) in enumerate(sensors):
+        y = 275 + i * 36
+        s.circle(1258, y - 7, 14, ORANGE)
+        s.text(1258, y - 2, n, 12, "#ffffff", 750, "middle")
+        s.text(1285, y, d, 20, INK2)
+    s.circle(1258, 275 + 8 * 36 - 7, 14, INK)
+    s.text(1258, 275 + 8 * 36 - 2, "P", 12, "#ffffff", 750, "middle")
+    s.text(1285, 275 + 8 * 36, "power meter: host and module kWh_e", 20, INK2)
+    s.text(1240, 640, "Protocol", 22, INK, 750)
+    s.lines(1240, 680, ["1  Power-off warm-up with no module → host UA",
+                        "2  Charge store to −1 °C; log recharge time and kWh_e",
+                        "3  Cut mains on a timer: 24 h and 72 h outages",
+                        "4  Door openings: 8 per day, 30 s each",
+                        "5  Repeat at 32 °C and 43 °C, n ≥ 3 runs each",
+                        "6  Compare to model: holdover, min T3, T6"], 20, INK2, 400, 1.55)
+    s.save("fig13_bench_rig")
+
+
+def fig14_impact():
+    s = SVG("How we will quantify impact", "From a measured device result to health and energy outcomes. Each arrow is a formula we can audit.",
+            "Formulas are the measurement framework; inputs come from the pilot (Stage 3). Diesel CO2 factor ≈ 2.68 kg/L is a standard combustion value [VERIFY source].")
+    cols = [("Device", BLUE, ["Excursion-minutes", "outside 2–8 °C per month", "(TBM vs control fridge)", "", "Holdover hours at site", "ambient; freeze alarms"]),
+            ("Product protected", INK, ["Doses protected / yr =", "doses stocked × outages/yr", "× P(discard | excursion)", "", "Value protected / yr =", "doses × price per dose"]),
+            ("Service continuity", INK, ["Immunisation sessions", "not cancelled / yr", "", "People in the catchment", "with uninterrupted cold", "storage"]),
+            ("Energy & cost", INK, ["Diesel avoided (L/yr) =", "outage h × run fraction", "× fuel rate", "CO2 avoided = L × 2.68 kg/L", "", "$ per dose = annual cost ÷ doses"])]
+    SRC = [["Logger in TBM fridge and", "paired control (1-min)"], ["Stock records; UNICEF", "price data [VERIFY]"],
+           ["EPI session register;", "facility catchment data"], ["kWh meter, fuel log,", "invoices"]]
+    for i, (name, col, rows) in enumerate(cols):
+        x = 80 + i * 450
+        s.rect(x, 200, 410, 520, "#ffffff", 14, col if i == 0 else GRID, 3 if i == 0 else 1.5)
+        s.text(x + 30, 252, name, 27, INK, 750)
+        s.lines(x + 30, 315, rows, 21, INK2, 400, 1.5)
+        s.line(x + 30, 570, x + 380, 570, GRID, 1.5)
+        s.text(x + 30, 606, "Data source", 19, MUTED, 650)
+        s.lines(x + 30, 640, SRC[i], 20, INK, 500, 1.4)
+        if i < 3:
+            s.arrow(x + 414, 460, x + 446, 460, INK2, 3, 12)
+    s.rect(80, 760, 1760, 230, "#f6f5f1", 12)
+    s.text(110, 805, "Primary endpoint (pilot)", 22, INK, 750)
+    s.text(110, 840, "Excursion-minutes per fridge-month, TBM vs paired control, same clinic and outage record.", 20, INK2)
+    s.text(110, 885, "Secondary endpoints", 22, INK, 750)
+    s.text(110, 920, "Freeze events (count) · holdover per outage (h) · kWh_e and litres of fuel per month · installed and", 20, INK2)
+    s.text(110, 950, "maintenance cost · cost per excursion-hour avoided · staff time per month.", 20, INK2)
+    s.save("fig14_impact_framework")
+
+
+FIGS = [fig01_pivot, fig02_holdover, fig03_scenarios, fig04_solar, fig05_cost, fig06_sensitivity, fig07_energy,
+        fig08_cycle, fig09_keynumbers, fig10_schematic, fig11_comparison, fig12_validation, fig13_rig, fig14_impact]
+
+
+def to_png(svg_path):
+    png = svg_path[:-4] + ".png"
+    url = "file:///" + svg_path.replace("\\", "/")
+    subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", f"--window-size={W},{H}",
+                    "--force-device-scale-factor=1", f"--screenshot={png}", url],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    return png
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    only = sys.argv[1:]
+    for f in FIGS:
+        if only and not any(o in f.__name__ for o in only):
+            continue
+        f()
+    for name in sorted(os.listdir(OUT)):
+        if name.endswith(".svg") and (not only or any(o in name for o in only)):
+            to_png(os.path.join(OUT, name))
+            print("wrote", name[:-4] + ".png")

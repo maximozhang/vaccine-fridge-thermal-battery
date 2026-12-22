@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>Price: the add-on vs the alternatives</title><desc>Installed range for the kit (estimate); UNICEF FCA unit prices exclude installation. Log scale.</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">Price: the add-on vs the alternatives</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">Installed range for the kit (estimate); UNICEF FCA unit prices exclude installation. Log scale.</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Kit prices: addon-design.md BOM + logistics and margin (estimates, not quotes). UNICEF: supply price data 2025–26. Battery: cost_model.py.</text>
+<line x1="820.0" y1="200.0" x2="820.0" y2="900.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="820.0" y="935.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">$30</text>
+<line x1="1038.1" y1="200.0" x2="1038.1" y2="900.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1038.1" y="935.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">$100</text>
+<line x1="1237.2" y1="200.0" x2="1237.2" y2="900.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1237.2" y="935.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">$300</text>
+<line x1="1455.4" y1="200.0" x2="1455.4" y2="900.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1455.4" y="935.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">$1,000</text>
+<line x1="1654.4" y1="200.0" x2="1654.4" y2="900.0" stroke="#e1e0d9" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1654.4" y="935.0" font-size="19" fill="#898781" font-weight="400" text-anchor="middle">$3,000</text>
+<line x1="1111.6" y1="195.0" x2="1111.6" y2="905.0" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="1111.6" y="186.0" font-size="19" fill="#0b0b0b" font-weight="650" text-anchor="middle">$150 target</text>
+<text x="790.0" y="245.0" font-size="21" fill="#0b0b0b" font-weight="600" text-anchor="end">Controller only</text>
+<text x="790.0" y="269.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">kit</text>
+<rect x="872.1" y="227.0" width="166.0" height="30.0" rx="5" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1050.1" y="249.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$40–100</text>
+<text x="790.0" y="321.0" font-size="21" fill="#0b0b0b" font-weight="600" text-anchor="end">Controller + 1 cassette</text>
+<text x="790.0" y="345.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">kit</text>
+<rect x="948.6" y="303.0" width="199.1" height="30.0" rx="5" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1159.6" y="325.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$61–183</text>
+<text x="790.0" y="397.0" font-size="21" fill="#0b0b0b" font-weight="600" text-anchor="end">Controller + 2 cassettes</text>
+<text x="790.0" y="421.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">kit</text>
+<rect x="1015.0" y="379.0" width="202.5" height="30.0" rx="5" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1229.4" y="401.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$88–269</text>
+<text x="790.0" y="473.0" font-size="21" fill="#0b0b0b" font-weight="600" text-anchor="end">Controller + 3 cassettes</text>
+<text x="790.0" y="497.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">kit</text>
+<rect x="1065.0" y="455.0" width="203.2" height="30.0" rx="5" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1280.2" y="477.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$116–356</text>
+<text x="790.0" y="549.0" font-size="21" fill="#0b0b0b" font-weight="450" text-anchor="end">Long-range cold box 15–25 L (manual)</text>
+<text x="790.0" y="573.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">UNICEF 2026</text>
+<rect x="1030.8" y="531.0" width="52.1" height="30.0" rx="5" fill="#b5b3ab" fill-opacity="1.0"/>
+<text x="1094.9" y="553.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$96–128</text>
+<text x="790.0" y="625.0" font-size="21" fill="#0b0b0b" font-weight="450" text-anchor="end">Freeze-preventive cold box 15–25 L</text>
+<text x="790.0" y="649.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">UNICEF 2026</text>
+<rect x="1168.2" y="607.0" width="27.8" height="30.0" rx="5" fill="#b5b3ab" fill-opacity="1.0"/>
+<text x="1208.0" y="629.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$205–239</text>
+<text x="790.0" y="701.0" font-size="21" fill="#0b0b0b" font-weight="450" text-anchor="end">LFP battery + inverter (24 h)</text>
+<text x="790.0" y="725.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">model</text>
+<rect x="1322.7" y="683.0" width="177.6" height="30.0" rx="5" fill="#eb6834" fill-opacity="1.0"/>
+<text x="1512.4" y="705.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$481–1,282</text>
+<text x="790.0" y="777.0" font-size="21" fill="#0b0b0b" font-weight="450" text-anchor="end">New PQS mains vaccine fridge 30–120 L</text>
+<text x="790.0" y="801.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">UNICEF 2025–26</text>
+<rect x="1407.5" y="759.0" width="224.9" height="30.0" rx="5" fill="#b5b3ab" fill-opacity="1.0"/>
+<text x="1644.4" y="781.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$768–2,657</text>
+<text x="790.0" y="853.0" font-size="21" fill="#0b0b0b" font-weight="450" text-anchor="end">New solar direct-drive fridge</text>
+<text x="790.0" y="877.0" font-size="16" fill="#898781" font-weight="400" text-anchor="end">UNICEF 2026</text>
+<rect x="1637.0" y="835.0" width="103.7" height="30.0" rx="5" fill="#b5b3ab" fill-opacity="1.0"/>
+<text x="1752.7" y="857.0" font-size="19" fill="#0b0b0b" font-weight="600" text-anchor="start">$2,725–4,829</text>
+</svg>

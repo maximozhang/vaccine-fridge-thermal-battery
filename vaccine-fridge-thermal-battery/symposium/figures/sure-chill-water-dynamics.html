@@ -1,0 +1,207 @@
+<title>Sure Chill water dynamics</title>
+<meta name="claude:search" content="An explainer showing how a Sure Chill ice-lined vaccine refrigerator uses the density of water to hold its vaccine compartment near 4 °C. A cutaway diagram of the cabinet steps through five phases from power on to ice gone, with animated water circulation. It also shows how much of the cabinet is vaccine space and a chart of water density against temperature.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--soft:light-dark(#4a5d75,#9fb2c8);
+--sky:light-dark(#4fb3e8,#3a8fc0);--band:light-dark(#e9f5fc,#10263d);--line:light-dark(#d5e3ee,#24405c);
+--accent:#ff7a1a;--case:light-dark(#dfe6ec,#2a3a4c);--ins:light-dark(#f4efe4,#3a3a33);
+--ice:light-dark(#f2fbff,#d9f1ff);--box:light-dark(#ffffff,#16304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band)}
+.lede{font-size:18px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.cut{background:var(--bg);border-radius:16px;padding:12px;border:1px solid var(--line)}
+svg{display:block;width:100%;height:auto}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.steps button{font:500 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.phase h3{font:600 22px Outfit,sans-serif;margin:0 0 8px}
+.phase .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px;background:var(--sky);color:#06243a}
+.phase .tag.off{background:var(--accent);color:#2a1300}
+.phase ul{margin:8px 0 0;padding-left:20px}.phase li{margin-bottom:6px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+@media(max-width:760px){.figs{grid-template-columns:minmax(0,1fr)}}
+.fig b{display:block;font:700 clamp(30px,4vw,42px)/1 Outfit,sans-serif;color:var(--ink);margin-bottom:6px}
+.fig span{color:var(--soft);font-size:15px}
+.bar{height:44px;border-radius:10px;background:var(--case);position:relative;overflow:hidden;margin:18px 0 6px}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:7.3%;background:var(--sky)}
+.bar em{position:absolute;left:calc(7.3% + 10px);top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.verdict{border-left:4px solid var(--accent);padding:4px 0 4px 16px;margin:12px 0}
+a{color:inherit}
+.src{font-size:13px;color:var(--soft)}.src li{margin-bottom:4px}
+.flow{stroke-dasharray:6 8;animation:run 1.6s linear infinite}
+@keyframes run{to{stroke-dashoffset:-28}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+
+<section class="band top"><div class="wrap">
+<h1>Sure Chill keeps its whole vaccine box at about 4 °C, but the box is only 7% of the cabinet</h1>
+<p class="lede">Water is densest at about 4 °C, so in a sealed tank the 4 °C water sinks to the bottom while ice floats to the top. Sure Chill sinks the vaccine box into that bottom layer. Step through the phases to see the water move.</p>
+<div class="hero">
+ <div class="cut">
+  <svg id="fridge" viewBox="0 0 420 600" role="img" aria-label="Cutaway of a Sure Chill refrigerator showing ice at the top, water layers and the vaccine compartment submerged below">
+   <defs>
+    <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1">
+     <stop id="g0" offset="0"/><stop id="g1" offset=".35"/><stop id="g2" offset=".55"/><stop id="g3" offset="1"/>
+    </linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b6fb0"/></marker>
+    <marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a1a"/></marker>
+   </defs>
+   <!-- compressor -->
+   <g id="comp">
+    <rect x="150" y="14" width="120" height="40" rx="8" fill="var(--case)" stroke="var(--soft)" stroke-width="1.2"/>
+    <text x="210" y="39" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Compressor</text>
+    <circle id="led" cx="258" cy="26" r="5" fill="#2fbf71"/>
+   </g>
+   <!-- cabinet + insulation -->
+   <rect x="30" y="60" width="360" height="520" rx="14" fill="var(--ins)" stroke="var(--soft)" stroke-width="1.2"/>
+   <text x="40" y="76" font-size="11.5" fill="var(--soft)">insulation</text>
+   <!-- water tank -->
+   <rect x="62" y="90" width="296" height="460" rx="6" fill="url(#wat)"/>
+   <!-- ice -->
+   <rect id="ice" x="62" y="90" width="296" height="80" fill="var(--ice)" stroke="#9fd3f0" stroke-width="1"/>
+   <text id="iceT" x="210" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#1b4f78">Ice (floats)</text>
+   <!-- cooling element -->
+   <g stroke="#7b8fa3" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M210 54V104"/><path d="M110 104H310"/><path d="M110 104V116M160 104V116M210 104V116M260 104V116M310 104V116"/>
+   </g>
+   <text x="318" y="102" font-size="11.5" fill="var(--ink)">cooling</text><text x="318" y="116" font-size="11.5" fill="var(--ink)">element</text>
+   <!-- ice probe -->
+   <line x1="62" y1="236" x2="96" y2="236" stroke="var(--ink)" stroke-width="2"/>
+   <circle cx="98" cy="236" r="5" fill="var(--accent)"/>
+   <text x="106" y="232" font-size="11.5" fill="var(--ink)">ice probe</text>
+   <text x="106" y="246" font-size="11.5" fill="var(--soft)">cuts compressor</text>
+   <!-- vaccine compartment -->
+   <rect x="120" y="300" width="180" height="212" rx="6" fill="var(--box)" stroke="var(--ink)" stroke-width="1.5"/>
+   <g fill="#c9e7f7" stroke="#5a8fb5" stroke-width="1">
+    <rect x="140" y="440" width="18" height="52" rx="4"/><rect x="164" y="440" width="18" height="52" rx="4"/><rect x="188" y="440" width="18" height="52" rx="4"/><rect x="212" y="440" width="18" height="52" rx="4"/><rect x="236" y="440" width="18" height="52" rx="4"/><rect x="260" y="440" width="18" height="52" rx="4"/>
+    <rect x="152" y="380" width="18" height="52" rx="4"/><rect x="176" y="380" width="18" height="52" rx="4"/><rect x="200" y="380" width="18" height="52" rx="4"/><rect x="224" y="380" width="18" height="52" rx="4"/><rect x="248" y="380" width="18" height="52" rx="4"/>
+   </g>
+   <text x="210" y="330" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Vaccine compartment</text>
+   <text id="boxT" x="210" y="350" text-anchor="middle" font-size="13" fill="var(--soft)">walls bathed in ~4 °C water</text>
+   <!-- flows -->
+   <g id="flowOn" fill="none" stroke-width="2.5">
+    <path class="flow" d="M90 180V520" stroke="#1b6fb0" marker-end="url(#ahc)"/>
+    <path class="flow" d="M330 180V520" stroke="#1b6fb0" marker-end="url(#ahc)"/>
+    <path class="flow" d="M210 290V190" stroke="#ff7a1a" marker-end="url(#ahw)"/>
+   </g>
+   <g id="flowOff" fill="none" stroke-width="2.5">
+    <path class="flow" d="M108 500V200" stroke="#ff7a1a" marker-end="url(#ahw)"/>
+    <path class="flow" d="M312 500V200" stroke="#ff7a1a" marker-end="url(#ahw)"/>
+    <path class="flow" d="M180 196V288" stroke="#1b6fb0" marker-end="url(#ahc)"/>
+    <path class="flow" d="M240 196V288" stroke="#1b6fb0" marker-end="url(#ahc)"/>
+   </g>
+   <!-- labels -->
+   <text id="topT" x="210" y="275" text-anchor="middle" font-size="12" fill="var(--ink)"></text>
+   <text id="botT" x="210" y="538" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)"></text>
+   <text x="210" y="596" text-anchor="middle" font-size="11.5" fill="var(--soft)">Schematic from the patent description, not to scale</text>
+  </svg>
+ </div>
+ <div>
+  <div class="steps" id="steps" role="group" aria-label="Phase"></div>
+  <div class="phase" id="phase" aria-live="polite"></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The whole box is protected; the box is small</h2>
+<div class="figs">
+ <div class="fig"><b>89 h 43 min</b><span>WHO-tested holdover at +43 °C. Holdover counts until <em>any</em> point in the vaccine compartment leaves +2 to +8 °C.</span></div>
+ <div class="fig"><b>50.5 L</b><span>vaccine storage, inside a cabinet about 62 × 73.5 × 151.5 cm (about 690 L outside)</span></div>
+ <div class="fig"><b>85 kg</b><span>net weight, much of it the water and ice that do the work</span></div>
+</div>
+<div class="bar" role="img" aria-label="Vaccine space is about 7 percent of the cabinet's outside volume"><i></i><em>vaccine space ≈ 7% of outside volume</em></div>
+<p class="note">Outside volume is computed from listed dimensions; the cabinet also contains insulation, the compressor and the water tank.</p>
+<div class="verdict">
+<p><b>Your hunch is half right.</b> Sure Chill does not cool only a small spot inside its compartment. WHO's holdover test logs the warmest point in a loaded compartment, and every point stayed in range for almost 90 hours. What is small is the compartment compared with the machine: most of the cabinet is water, ice and insulation.</p>
+<p>For our pitch, that is the real contrast. Sure Chill buys its passive holdover with a dedicated 85 kg machine. Our kit tries to add holdover to the much larger cabinet of a fridge the clinic already owns, at the cost of fans, a battery and unproven temperature evenness.</p>
+</div>
+</div></section>
+
+<section class="band top"><div class="wrap two">
+ <div>
+  <h2>Why 4 °C water sinks</h2>
+  <p>Most liquids get denser as they cool. Water stops at about 4 °C: colder water, and ice, are lighter and rise. So in a still tank the bottom settles at about 4 °C, the middle of the +2 to +8 °C vaccine range, whatever happens at the top.</p>
+  <p>Ice is about 917 kg/m³, far lighter than any liquid water, so it always floats clear of the vaccine box.</p>
+  <p class="note">Density values are standard reference figures for pure water at 1 atm.</p>
+ </div>
+ <div class="cut"><svg id="dens" viewBox="0 0 420 260" role="img" aria-label="Water density peaks at about 4 degrees Celsius"></svg></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://patents.google.com/patent/US20120102994A1/en">Sure Chill patent US20120102994A1 / US 9,618,253 B2</a> (Tansley, priority 2009): tank layout, ice probe, 4 °C settling.</li>
+<li><a href="https://extranet.who.int/prequal/sites/default/files/imd_products/ae024818-0f5b-41aa-8d26-46d3adddfccf_0.pdf">WHO PQS product record, GVR 51 Lite AC (E003/080)</a>: holdover 89 h 43 min, hot zone, Grade A freeze protection.</li>
+<li><a href="https://extranet.who.int/prequal/key-resources/documents/pqs-independent-type-testing-protocol-e003rf03-vp5-ice-lined-refrigerator">WHO PQS E003 RF03 test protocol</a>: holdover counted until any point in the compartment leaves +2 to +8 °C.</li>
+<li><a href="https://www.indiamart.com/proddetail/gvr-51-lite-godrej-ice-line-refrigerator-23577941562.html">Dealer listing, GVR 51 Lite</a>: 62 × 73.5 × 151.5 cm, 85 kg, 50.5 L vaccine storage (seller data).</li>
+<li><a href="https://surechill.com/our-technology/">Sure Chill, Our Technology</a>.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const C={ice:'#eef9ff',c1:'#bfe3f7',c4:'#1b6fb0',c6:'#4b8fc4',w:'#f2a05c'};
+const P=[
+ {b:'Power on: chilling',tag:'Power on',h:'Cold water sinks, warmer water rises',ice:30,on:1,flow:'on',
+  g:[C.c1,'#7fbde6',C.c4,C.c4],top:'0–4 °C water layering',bot:'4 °C water settles at the bottom',
+  pts:['The compressor drives the cooling element well below 0 °C.','Water next to it chills and sinks; warmer water rises to take its place.','The sinking stops once the bottom reaches about 4 °C, because colder water is lighter.']},
+ {b:'Power on: ice bank full',tag:'Power on',h:'The ice probe stops the compressor',ice:132,on:0,flow:'none',
+  g:[C.c1,'#9ccfee',C.c4,C.c4],top:'',bot:'Box still in 4 °C water',
+  pts:['Ice grows down from the cooling element and floats at the top.','When the ice reaches the probe, the compressor switches off.','A layer of liquid water always stays between the ice and the vaccine box, so the vaccines never touch ice.']},
+ {b:'Power off: ice melting',tag:'Power off',off:1,h:'Heat leaks in, the ice soaks it up',ice:96,on:0,flow:'off',
+  g:[C.c1,'#86c4ea',C.c4,C.c4],top:'Warmed water rises to the ice',bot:'4 °C water keeps sinking around the box',
+  pts:['Heat leaking through the insulation warms the water slightly.','That warmer water rises to the ice, melts some of it, and sinks back at about 4 °C.','No fan, valve or battery is involved: density sorts the water by itself.']},
+ {b:'Power off: ice nearly gone',tag:'Power off',off:1,h:'Still 4 °C at the bottom',ice:34,on:0,flow:'off',
+  g:['#cfe9f8','#86c4ea',C.c4,C.c4],top:'Warmed water rises to the ice',bot:'Box still in range',
+  pts:['As long as any ice is left, the circulation keeps returning 4 °C water to the bottom.','How long this lasts depends on how much ice was made and how hot the room is.']},
+ {b:'Ice gone: warming',tag:'Power off',off:1,h:'The tank warms from the top down',ice:0,on:0,flow:'none',
+  g:[C.w,'#9ab9cf',C.c6,C.c6],top:'Warm water collects at the top',bot:'Bottom warms last, then leaves +8 °C',
+  pts:['With the ice gone, there is nothing left to absorb heat.','Warm water stays at the top, so the bottom around the box is the last to warm.','Holdover ends when the warmest point in the compartment passes +8 °C.']}
+];
+const $=id=>document.getElementById(id);
+const steps=$('steps');
+steps.innerHTML=P.map((p,i)=>`<button type="button" id="ph${i}" data-i="${i}" aria-pressed="false">${i+1}. ${p.b}</button>`).join('');
+function show(i){
+ const p=P[i];
+ steps.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ ['g0','g1','g2','g3'].forEach((id,k)=>$(id).setAttribute('stop-color',p.g[k]));
+ $('ice').setAttribute('height',p.ice);$('ice').style.display=p.ice?'':'none';
+ $('iceT').style.display=p.ice>40?'':'none';$('iceT').setAttribute('y',90+Math.min(p.ice,80)/2+5);
+ $('led').setAttribute('fill',p.on?'#2fbf71':'#9aa7b4');
+ $('flowOn').style.display=p.flow==='on'?'':'none';$('flowOff').style.display=p.flow==='off'?'':'none';
+ $('topT').textContent=p.top;$('botT').textContent=p.bot;
+ $('phase').innerHTML=`<span class="tag${p.off?' off':''}">${p.tag}</span><h3>${p.h}</h3><ul>${p.pts.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(2);
+
+const D=[[0,999.84],[1,999.90],[2,999.94],[3,999.96],[4,999.97],[5,999.96],[6,999.94],[7,999.90],[8,999.85],[9,999.78],[10,999.70],[11,999.61],[12,999.50]];
+const s=$('dens'),x=t=>56+t*28,y=d=>210-(d-999.45)/(1000.0-999.45)*180;
+let h=`<rect x="${x(2)}" y="24" width="${x(8)-x(2)}" height="186" fill="var(--sky)" opacity=".14"/><text x="${x(5)}" y="40" text-anchor="middle" font-size="12" fill="var(--soft)">vaccine range +2 to +8 °C</text>`;
+[999.5,999.7,999.9].forEach(d=>{h+=`<line x1="56" x2="${x(12)}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)"/><text x="50" y="${y(d)+4}" text-anchor="end" font-size="11.5" fill="var(--soft)">${d.toFixed(1)}</text>`});
+[0,2,4,6,8,10,12].forEach(t=>{h+=`<text x="${x(t)}" y="232" text-anchor="middle" font-size="11.5" fill="var(--soft)">${t}</text>`});
+h+=`<text x="${x(6)}" y="252" text-anchor="middle" font-size="12" fill="var(--soft)">Water temperature (°C)</text><text x="14" y="18" font-size="12" fill="var(--soft)">Density (kg/m³)</text>`;
+h+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${D.map(([t,d])=>x(t)+','+y(d)).join(' ')}"/>`;
+h+=`<circle cx="${x(4)}" cy="${y(999.97)}" r="6" fill="var(--accent)"/><text x="${x(4)+12}" y="${y(999.97)-8}" font-size="13" font-weight="600" fill="var(--ink)">densest at ~4 °C, sinks</text>`;
+s.innerHTML=h;
+}
+</script>
