@@ -12,7 +12,7 @@ Can the add-on ride through a 72 h outage without a chemical battery, keeping it
 
 **Partly.** A truly battery-free version (lithium-ion capacitors only) works only if the outage electrical budget is under about 1 Wh. In the model that happens only with fan-free natural-draft airflow plus a latching damper, and that is enough cooling power only for a chest fridge with three cassettes. Domestic fridges in hot climates still need forced air at about half of today's airflow. That needs about 6 Wh per outage: one or two heat-tolerant LFP or LTO cells, not supercapacitors.
 
-The biggest lever is not the energy store. It is cutting the cassette's airflow resistance from about 12 Pa to 1–2 Pa or less, and the controller's standby power from an assumed 150 mW to about 5 mW. Those two changes cut today's 17–35 Wh outage budget by about 6–80×.
+The biggest lever is not the energy store. It is cutting the cassette's airflow resistance from about 12 Pa to 1–2 Pa or less, and the controller's standby power from an assumed 150 mW to about 5 mW. Those two changes cut today's 23–40 Wh outage budget by roughly 4–100×.
 
 ## 1. What the outage budget is made of [MODEL]
 
@@ -20,12 +20,15 @@ Worst single outage (72 h, ambient 26–43 °C daily), energy counted until hold
 
 | Design | Domestic, 2 cassettes | Chest, 1 cassette | Chest, 3 cassettes |
 |---|---|---|---|
-| Today: 0.6 W fan, 150 mW controller | 34.9 Wh | 17.3 Wh | 27.8 Wh |
+| Today: 0.6 W fan, 150 mW controller | 40.3 Wh | 22.9 Wh | 38.1 Wh |
+| Today's fan with a 5 mW controller | 34.9 Wh | 17.3 Wh | 27.8 Wh |
 | Fan at 1/2 speed (~75 mW), 5 mW controller | 5.3–5.8 Wh | 2.8–3.0 Wh | 4.3–5.3 Wh |
 | Fan at 1/3 speed (~30 mW), 5 mW controller | fails at peak load (conservative case) | 1.3–1.4 Wh | 2.2–3.0 Wh |
 | Natural draft + latching damper, 5 mW controller | fails | fails at 3 W/K/cassette; works at 4 W/K | 0.36 Wh |
 
 Ranges span the optimistic case (fin heat transfer fixed) and the conservative case (fin heat transfer falling with airflow, UA ∝ f^0.5). Controller standby alone: 150 mW × 72 h = 10.8 Wh vs 5 mW × 72 h = 0.36 Wh.
+
+*Correction (2026-12-21, from `models/failure_modes.py`):* the first version of this table listed 34.9 / 17.3 / 27.8 Wh as "today's" design, but those runs used the 5 mW controller. With the 150 mW controller, counted until holdover ends, today's design needs 40.3 / 22.9 / 38.1 Wh. That is more than the installed 2 × 18650 cells per cassette (assumed 20 Wh) in the domestic and one-cassette chest cases.
 
 ## 2. The binding limit is peak cooling power, not stored cold [MODEL]
 
@@ -75,7 +78,7 @@ Air power = flow × pressure drop. Today's cassette (≈12 Pa at 10 L/s, estimat
 |---|---|---|---|---|
 | 1 | **Chimney cassette + latching damper + 5 mW controller** | ≈0.4 Wh | 2 × LIC, **no battery** | Chest fridge with 3 cassettes; chest with 1 cassette only if natural draft reaches ≈4 W/K |
 | 2 | **Same chimney cassette + slow fan boost (≈30–75 mW)** | ≈1.4–6 Wh | 1–2 LFP or LTO cells, inside the cabinet | All tested fridges, including domestic with 2 cassettes |
-| 3 | Today's fan + LFP instead of NMC, 5 mW controller | ≈17–28 Wh | 4–6 LFP | All, but most cells and cost |
+| 3 | Today's fan + LFP instead of NMC, 5 mW controller | ≈17–35 Wh | 4–8 LFP | All, but most cells and cost |
 
 Recommendation: **one cassette platform built for low airflow resistance, sold in two variants.** The battery-free variant (option 1) for chest fridges and multi-cassette kits; the fan-boost variant (option 2) for domestic fridges. The same low-resistance cassette also cuts fan energy in option 2.
 

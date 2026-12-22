@@ -1,0 +1,123 @@
+Failure-injection comparison: System A (battery-powered fan cassette, today's baseline design) vs
+System B (chimney cassette + latching flap + 5 mW controller on lithium-ion capacitors, with a wax backup).
+
+Each failure is injected for the whole run. Outcomes are reported for the 72 h outage (S2) and for daily
+12 h load shedding (S1), in the hot climate (26-43 C daily) and, for freeze-type failures, a cool room
+(13-23 C daily). 
+
+Columns: S2 = 72 h outage, hot. hold = hours until vial first > +8 C (cap 72).
+         warm = vial minutes > +8 C over the run; frz = vial minutes < +2 C; air<2 = cabinet air minutes < +2 C.
+         S1 in% = vial time in range, 7 days of daily 12 h shedding, hot. Cool S1 frz = vial minutes < +2 C, cool room.
+
+=== Chest x3 ===
+  failure                                              sys   hold   warm   frz  air<2  minV  S1 in% coolS1 frz coolS1 air<2
+  Nominal                                              A     >=72      0     0      0   2.7   100.0          0            0
+  Nominal                                              B     >=72      0     0      0   2.6   100.0          0            0
+  Discharge path stuck shut (fan seized / flap frozen) A        4   4169     0      0   2.6    70.5          0            0
+  Discharge path stuck shut (fan seized / flap frozen) B        4   4177     0      0   2.6    70.5          0            0
+  Controller dead in the outage                        A        4   4169     0      0   2.6    70.5          0            0
+  Controller dead in the outage                        B     >=72      0     0      0   2.6   100.0          0            0
+  Energy store dead (0 Wh)                             A        4   4169     0      0   2.6    70.5          0            0
+  Energy store dead (0 Wh)                             B     >=72      0     0      0   2.6   100.0          0            0
+  Store aged (A: NMC 65%; B: LIC 80%)                  A     >=72      0     0      0   2.7   100.0          0            0
+  Store aged (A: NMC 65%; B: LIC 80%)                  B     >=72      0     0      0   2.6   100.0          0            0
+  Store badly aged (A: NMC 40%; B: LIC 50%)            A       50   1441     0      0   2.6   100.0          0            0
+  Store badly aged (A: NMC 40%; B: LIC 50%)            B     >=72      0     0      0   2.6   100.0          0            0
+  Airflow halved (blocked inlet, frost, worn fan)      A     >=72      0     0      0   2.6   100.0          0            0
+  Airflow halved (blocked inlet, frost, worn fan)      B     >=72      0     0      0   2.7   100.0          0            0
+  Vial probe reads 2 K cold (opens late)               A        4     77     0      0   2.6    99.5          0            0
+  Vial probe reads 2 K cold (opens late)               B     >=72      0     0      0   2.6   100.0          0            0
+  Vial probe reads 2 K warm (opens early)              A     >=72      0     0      0   2.6   100.0          0            0
+  Vial probe reads 2 K warm (opens early)              B     >=72      0     0      0   2.6   100.0          0            0
+  Outlet probe failed (no freeze lockout)              A     >=72      0     0      0   2.7   100.0          0            0
+  Outlet probe failed (no freeze lockout)              B     >=72      0     0      0   2.7   100.0          0            0
+  Discharge path stuck open                            B     >=72      0     0      0   2.4   100.0       7582         7597
+  No mixing at outlet (B bypass 0)                     B     >=72      0     0      0   2.6   100.0          0            0
+  Charge path failed (cassette never freezes)          A        6   4317     0      0   3.2    55.5          0            0
+  Charge path failed (cassette never freezes)          B        5   4360     0      0   3.2    57.1          0            0
+  Compressor relay welded on                           A     >=72      0  5752   5771 -58.9     4.5       9667         9691
+  Compressor relay welded on                           B     >=72      0  5812   5834 -58.9     4.3       9667         9691
+
+=== Chest x1 ===
+  failure                                              sys   hold   warm   frz  air<2  minV  S1 in% coolS1 frz coolS1 air<2
+  Nominal                                              A       36   2442     0      0   3.2   100.0          0            0
+  Nominal                                              B       40   2217     0      0   3.2   100.0          0            0
+  Discharge path stuck shut (fan seized / flap frozen) A        3   4386     0      0   3.2    61.0          0            0
+  Discharge path stuck shut (fan seized / flap frozen) B        3   4385     0      0   3.2    60.6          0            0
+  Controller dead in the outage                        A        3   4386     0      0   3.2    61.0          0            0
+  Controller dead in the outage                        B       40   2214     0      0   3.2   100.0          0            0
+  Energy store dead (0 Wh)                             A        3   4386     0      0   3.2    61.0          0            0
+  Energy store dead (0 Wh)                             B       40   2214     0      0   3.2   100.0          0            0
+  Store aged (A: NMC 65%; B: LIC 80%)                  A       26   3014     0      0   3.2   100.0          0            0
+  Store aged (A: NMC 65%; B: LIC 80%)                  B       40   2217     0      0   3.2   100.0          0            0
+  Store badly aged (A: NMC 40%; B: LIC 50%)            A       16   3615     0      0   3.2   100.0          0            0
+  Store badly aged (A: NMC 40%; B: LIC 50%)            B       40   2217     0      0   3.2   100.0          0            0
+  Airflow halved (blocked inlet, frost, worn fan)      A       32   2703     0      0   3.2   100.0          0            0
+  Airflow halved (blocked inlet, frost, worn fan)      B        5   3685     0      0   3.2   100.0          0            0
+  Vial probe reads 2 K cold (opens late)               A        3   2456     0      0   3.2    96.6          0            0
+  Vial probe reads 2 K cold (opens late)               B       40   2214     0      0   3.2   100.0          0            0
+  Vial probe reads 2 K warm (opens early)              A       30   2802     0      0   3.2   100.0          0            0
+  Vial probe reads 2 K warm (opens early)              B       39   2231     0      0   3.2   100.0          0            0
+  Outlet probe failed (no freeze lockout)              A       36   2442     0      0   3.2   100.0          0            0
+  Outlet probe failed (no freeze lockout)              B       40   2217     0      0   3.2   100.0          0            0
+  Discharge path stuck open                            B       40   2186     0      0   2.5   100.0          0            0
+  No mixing at outlet (B bypass 0)                     B       39   2251     0      0   3.2   100.0          0            0
+  Charge path failed (cassette never freezes)          A        3   4562     0      0   3.2    54.1          0            0
+  Charge path failed (cassette never freezes)          B        2   4591     0      0   3.2    55.5          0            0
+  Compressor relay welded on                           A       35    646  5150   5173 -68.5     5.3       9654         9680
+  Compressor relay welded on                           B     >=72      0  5157   5180 -68.5     5.2       9654         9680
+
+=== Domestic x2 ===
+  failure                                              sys   hold   warm   frz  air<2  minV  S1 in% coolS1 frz coolS1 air<2
+  Nominal                                              A       37   2569     0      0   3.1   100.0          0            0
+  Nominal                                              B       39   2445     0      0   3.4   100.0          0            0
+  Discharge path stuck shut (fan seized / flap frozen) A        2   4479     0      0   3.1    52.1          0            0
+  Discharge path stuck shut (fan seized / flap frozen) B        2   4466     0      0   3.4    52.5          0            0
+  Controller dead in the outage                        A        2   4479     0      0   3.1    52.1          0            0
+  Controller dead in the outage                        B       39   2444     0      0   3.4   100.0          0            0
+  Energy store dead (0 Wh)                             A        2   4479     0      0   3.1    52.1          0            0
+  Energy store dead (0 Wh)                             B       39   2444     0      0   3.4   100.0          0            0
+  Store aged (A: NMC 65%; B: LIC 80%)                  A       28   3020     0      0   3.1   100.0          0            0
+  Store aged (A: NMC 65%; B: LIC 80%)                  B       39   2445     0      0   3.4   100.0          0            0
+  Store badly aged (A: NMC 40%; B: LIC 50%)            A       17   3622     0      0   3.1   100.0          0            0
+  Store badly aged (A: NMC 40%; B: LIC 50%)            B       39   2445     0      0   3.4   100.0          0            0
+  Airflow halved (blocked inlet, frost, worn fan)      A       35   2691     0      0   3.1   100.0          0            0
+  Airflow halved (blocked inlet, frost, worn fan)      B        4   3955     0      0   3.4   100.0          0            0
+  Vial probe reads 2 K cold (opens late)               A        2   2740     0      0   3.1    95.3          0            0
+  Vial probe reads 2 K cold (opens late)               B       39   2444     0      0   3.4   100.0          0            0
+  Vial probe reads 2 K warm (opens early)              A       32   2871     0      0   3.1   100.0          0            0
+  Vial probe reads 2 K warm (opens early)              B       39   2459     0      0   3.4   100.0          0            0
+  Outlet probe failed (no freeze lockout)              A       37   2569     0      0   3.1   100.0          0            0
+  Outlet probe failed (no freeze lockout)              B       39   2445     0      0   3.4   100.0          0            0
+  Discharge path stuck open                            B       36   2655     0      0   2.8   100.0          0            0
+  No mixing at outlet (B bypass 0)                     B       37   2611     0      0   3.4   100.0          0            0
+  Charge path failed (cassette never freezes)          A        3   4795     0      0   3.4    44.4          0            0
+  Charge path failed (cassette never freezes)          B        2   4832     0      0   3.4    46.5          0            0
+  Compressor relay welded on                           A       13   1495  3873   3869 -30.8    84.6       9674         9697
+  Compressor relay welded on                           B       55   1311  3873   3869 -30.8    71.4       9667         9692
+
+System B sensitivity (chest x3 and chest x1, nominal, hot): draft W/K per cassette at 5 K x bypass
+  Chest x3  draft   2 W/K bypass 0.00: hold   >=72 h, lockout   2526 min, min outlet   2.0 C, vial frz    0 min
+  Chest x3  draft   2 W/K bypass 0.35: hold   >=72 h, lockout      9 min, min outlet   2.0 C, vial frz    0 min
+  Chest x3  draft   3 W/K bypass 0.00: hold   >=72 h, lockout     42 min, min outlet   2.0 C, vial frz    0 min
+  Chest x3  draft   3 W/K bypass 0.35: hold   >=72 h, lockout     10 min, min outlet   2.0 C, vial frz    0 min
+  Chest x3  draft   4 W/K bypass 0.00: hold   >=72 h, lockout     31 min, min outlet   2.0 C, vial frz    0 min
+  Chest x3  draft   4 W/K bypass 0.35: hold   >=72 h, lockout      8 min, min outlet   2.0 C, vial frz    0 min
+  Chest x3  draft   6 W/K bypass 0.00: hold   >=72 h, lockout     25 min, min outlet   2.0 C, vial frz    0 min
+  Chest x3  draft   6 W/K bypass 0.35: hold   >=72 h, lockout      7 min, min outlet   2.0 C, vial frz    0 min
+  Chest x1  draft   2 W/K bypass 0.00: hold      6 h, lockout      0 min, min outlet   2.3 C, vial frz    0 min
+  Chest x1  draft   2 W/K bypass 0.35: hold      4 h, lockout      0 min, min outlet   3.2 C, vial frz    0 min
+  Chest x1  draft   3 W/K bypass 0.00: hold     40 h, lockout      0 min, min outlet   2.3 C, vial frz    0 min
+  Chest x1  draft   3 W/K bypass 0.35: hold      7 h, lockout      0 min, min outlet   3.4 C, vial frz    0 min
+  Chest x1  draft   4 W/K bypass 0.00: hold     39 h, lockout      0 min, min outlet   2.1 C, vial frz    0 min
+  Chest x1  draft   4 W/K bypass 0.35: hold     40 h, lockout      0 min, min outlet   3.0 C, vial frz    0 min
+  Chest x1  draft   6 W/K bypass 0.00: hold     39 h, lockout      0 min, min outlet   2.1 C, vial frz    0 min
+  Chest x1  draft   6 W/K bypass 0.35: hold     39 h, lockout      0 min, min outlet   2.6 C, vial frz    0 min
+
+Energy margin in the 72 h outage (nominal, hot): energy drawn until holdover ends vs installed
+  Chest x3     A: holdover   >=72 h with unlimited store, needs  38.09 Wh, installed  60.00 Wh, margin x1.58 (store-limited once capacity <   63% of rated)
+  Chest x3     B: holdover   >=72 h with unlimited store, needs   0.36 Wh, installed   0.58 Wh, margin x1.61 (store-limited once capacity <   62% of rated)
+  Chest x1     A: holdover     38 h with unlimited store, needs  22.86 Wh, installed  20.00 Wh, margin x0.87 (store-limited once capacity <  114% of rated)
+  Chest x1     B: holdover     40 h with unlimited store, needs   0.20 Wh, installed   0.58 Wh, margin x2.92 (store-limited once capacity <   34% of rated)
+  Domestic x2  A: holdover     37 h with unlimited store, needs  40.28 Wh, installed  40.00 Wh, margin x0.99 (store-limited once capacity <  101% of rated)
+  Domestic x2  B: holdover     39 h with unlimited store, needs   0.20 Wh, installed   0.58 Wh, margin x2.95 (store-limited once capacity <   34% of rated)

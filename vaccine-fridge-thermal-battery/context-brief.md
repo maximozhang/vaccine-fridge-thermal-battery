@@ -1,6 +1,6 @@
 # Context Brief: Plug-in Thermal Battery for Vaccine-Safe Fridges
 
-*2026-11-24 · Design v0.2 · One-page summary for team members, mentors and judges*
+*Design v0.2 2026-11-24; research update 2026-12-21 (§11) · Summary for team members, mentors and judges*
 
 **Status.**
 - This is a concept design backed by simulation. Nothing has been built or measured.
@@ -65,7 +65,7 @@ A two-part kit that plugs into the fridge a clinic already has.
 2. The bypass mixes in cabinet air.
 3. The outlet probe blocks the fan below +2 °C.
 
-**Every failure fails warm.** If a fan, the battery or the controller fails, the fridge warms slowly and sounds an alarm; it never freezes the vaccines. If the controller dies, the fridge falls back to its own thermostat.
+**Most failures fail warm.** If a fan, the battery or the controller fails, the fridge warms slowly and sounds an alarm, but outage cooling is lost within 2–4 h (`failure-modes-and-technoanalysis.md`). One kit-introduced failure fails *cold*: a compressor relay welded shut runs the compressor non-stop. The fix is to wire the relay in series with the fridge's own thermostat, kept at a safe setting, so a dead or welded controller hands control back to it.
 
 ## 5. The key engineering finding
 
@@ -104,7 +104,8 @@ Parts per kit: the controller costs $27–55 and each cassette $17–41. One-tim
 
 - **Unproven.** It is a model with assumed fridges.
 - **Fit.** It works on **direct-cool compressor fridges** with an ice box or cold plate, and on chest fridges. Frost-free fridges get the controller only in v1.
-- **Space.** Each cassette takes about **11 L** of cabinet space.
+- **Space.** Each cassette takes about **11 L** of cabinet space; 3 cassettes take about **24%** of a 120 L chest fridge (about 34% for the taller chimney cassette, §11).
+- **Battery margin.** With the assumed 150 mW controller, today's 2 cells per cassette are slightly short for a worst-case outage on the 1-cassette chest and 2-cassette domestic cases, and heat aging shortens holdover further (§11).
 - **Long outages.** A 72 h outage on a leaky domestic fridge needs 3 or more cassettes.
 - **Prior art.** Controllers, monitors and built-in ice storage exist. Novelty is not established, and patents need checking (Sure Chill uses a related water-density principle).
 
@@ -112,7 +113,7 @@ Parts per kit: the controller costs $27–55 and each cassette $17–41. One-tim
 
 | Stage | What | Pass rule |
 |---|---|---|
-| 1 | **Bench prototype**: about $60, 2–3 weeks, old domestic fridge | Ice refreezes within 14 h; outlet never below +2 °C; a 24 h power cut held at +2 to +8 °C |
+| 1 | **Bench prototype**: about $165–290 in parts at hobby retail (estimate; the earlier $60 figure had no parts list), 2–3 weeks, old domestic fridge | Ice refreezes within 14 h; outlet never below +2 °C; a 24 h power cut held at +2 to +8 °C |
 | 2 | **Climate tests**: 25 / 32 / 43 °C, 3 fridge models | 100% in range, no vial below +2 °C |
 | 3 | **Field pilot**: 5–10 clinics, each paired with an unmodified control fridge | **90% fewer** minutes out of range, zero freeze alarms |
 
@@ -135,6 +136,39 @@ battery. This is a concept for a future project, not part of the current design.
   4. community microgrid with a shared solar ice hub and swappable cassettes.
 - **Illustrative scale.** 1,000 kits could shift about **0.8 MWh per day** of cooling energy to solar hours.
 
+## 11. Research update (December 2026)
+
+**Sure Chill comparison.**
+- Sure Chill (patent US 9,618,253 B2, active, estimated expiry 2031) keeps vaccines in a box submerged in water. It uses water's maximum density at about 4 °C, so no fan or battery is needed.
+- The Godrej GVR 51 Lite (WHO PQS E003/080) has a holdover of about 90 h. Its vaccine compartment is 50.5 L, about 7% of its outside volume.
+- Our kit differs in two ways: it retrofits an existing fridge, and it gates air with a controller rather than relying on water density.
+
+**Battery-free outage mode** (`low-power-outage-mode.md`).
+- The binding limit is peak cooling power, not stored cold.
+- Two changes cut the outage energy budget from 23–40 Wh to about 0.4–6 Wh:
+  - a low-resistance cassette;
+  - a 5 mW controller.
+- A truly battery-free version is possible only in the well-insulated chest fridge with 3 cassettes. It uses a chimney cassette whose cold air falls out by itself, a latching flap, a wax backup and lithium-ion capacitors.
+
+**Failure analysis** (`failure-modes-and-technoanalysis.md`, model `models/failure_modes.py`).
+
+| | Battery fan cassette (today) | Chimney cassette + flap + capacitors |
+|---|---|---|
+| Single failures that end outage cooling | Fan, battery, controller, charger, vial probe (each → 2–4 h holdover) | Only a flap frozen shut; the wax backup covers the rest |
+| Airflow halved | Loses ≤4 h | Fails within 4–5 h, except chest ×3 |
+| Freeze hazard | Mixed outlet; no stuck-open mode | Flap stuck open in a cool room froze vials (model); cold plume onto vials not modelled |
+| Outage energy | 23–40 Wh (NMC cells, aging in heat) | 0.2–0.4 Wh (no battery) |
+| Space, 120 L chest, 3 cassettes | ~24% | ~34% |
+| Installed price, 3 cassettes | ~$235 | ~$290–470 (estimate) |
+
+**Current direction: a hybrid.**
+- The cassette is the low-resistance chimney cassette, with a latching flap and the wax backup.
+- A slow boost fan (30–75 mW) runs from LFP cells or capacitors kept inside the cabinet, with a 5 mW controller.
+- With the fan working, it has the fan system's margin. If the fan or store fails, it falls back to natural draft.
+- **Next test:** bench a chimney cassette in a chest fridge with no fan at 25 °C and 43 °C room temperature. Measure the draft (gate: at least 3–4 W/K per cassette) and map temperatures across the vial layer (gate: no vial below +2 °C).
+
+**3D models:** `symposium/3d/system-comparison-3d.html` (both systems, failure points marked) and `symposium/3d/chimney-cassette-3d.html`. Serve the folder locally, e.g. `python3 -m http.server 8765` from `symposium/3d/`.
+
 ## Where to find everything
 
 | Item | File |
@@ -142,4 +176,7 @@ battery. This is a concept for a future project, not part of the current design.
 | Design spec | `addon-design.md` |
 | Cost analysis | `cost-reevaluation.md` |
 | Simulation | `models/addon_sim.py` |
+| Battery-free outage research | `low-power-outage-mode.md` |
+| Failure modes and system comparison | `failure-modes-and-technoanalysis.md`, `models/failure_modes.py` |
+| Sources and open verification items | `sources-and-verification.md` |
 | Symposium package (paper, slides, 22 figures, 3D model, video) | `symposium/` |

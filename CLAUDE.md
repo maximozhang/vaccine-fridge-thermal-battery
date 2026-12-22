@@ -96,7 +96,8 @@ End each session with:
 
 - README.md: project overview for team members and judges.
 - vaccine-fridge-thermal-battery/: the main project. Start with context-brief.md,
-  then addon-design.md and low-power-outage-mode.md. Models are in models/ and run
+  then addon-design.md, low-power-outage-mode.md and failure-modes-and-technoanalysis.md.
+  Models are in models/ and run
   from the repository root, e.g.
   `python vaccine-fridge-thermal-battery/models/addon_sim.py`.
 - vaccine-fridge-thermal-battery/symposium/: paper, slides guide, figures, 3D model.

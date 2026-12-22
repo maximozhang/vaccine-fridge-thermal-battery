@@ -19,8 +19,11 @@ here is in `../archive/geothermal-research/`.
 | `cost-reevaluation.md` | First-principles BOM, simplified architectures (passive cassette, in-cabinet lining), UNICEF price benchmarks, <$200 feasibility |
 | `models/cost_model.py` | Cost model behind it (output in `cost_model_output.txt`) |
 | `low-power-outage-mode.md` | Battery-free outage mode: air movers, energy stores, ranked architectures, design path (models: `models/low_power_sweep.py`, `models/low_power_holdover.py`) |
+| `failure-modes-and-technoanalysis.md` | Failure modes (FMEA), failure-injection simulation and multi-perspective comparison: battery fan cassette vs chimney cassette (model: `models/failure_modes.py`) |
 | `sources-and-verification.md` | What is sourced, what is unverified, the search list, and expert questions |
-| `symposium/` | Symposium paper, slide guide, 19 slide-ready figures (3D renders and model charts), interactive 3D model |
+| `symposium/` | Symposium paper, slide guide, slide-ready figures (3D renders and model charts), interactive 3D models |
+| `symposium/3d/system-comparison-3d.html` | 3D comparison of the battery fan cassette and the chimney cassette, with failure points marked |
+| `symposium/3d/chimney-cassette-3d.html` | 3D model of the chimney cassette in a chest fridge |
 
 ## Evidence labels
 
@@ -31,19 +34,26 @@ tagged [VERIFY] need a primary source before external use.
 ## Run
 
 ```
-python "vaccine-fridge-thermal-battery/models/tbm_model.py"
+python vaccine-fridge-thermal-battery/models/addon_sim.py
+python vaccine-fridge-thermal-battery/models/low_power_holdover.py
+python vaccine-fridge-thermal-battery/models/failure_modes.py
 ```
 
-## Status (2026-11-23)
+The 3D pages load three.js from a CDN; serve the folder with `python3 -m http.server 8765` from
+`symposium/3d/` and open `http://127.0.0.1:8765/system-comparison-3d.html`.
 
-- **Learned:** stored cold is worth far more here than in geothermal, because it
-  is the end use (1 kWh_th displaces about 1/COP kWh_e plus inverter standby) and
-  not a 28:1 input to a heat engine. An ice module with a passive gravity damper
-  holds a chest fridge at +2 to +8 °C through 72 h outages in simulation.
-- **Downgraded:** charging an in-band PCM through the cabinet air (only about 3 K
-  of driving force). The +5 °C PCM on a domestic host (fan loop undersized). The
-  efficiency framing (the module adds about 80% to electricity use).
-- **Largest uncertainty:** real cabinet UA of clinic fridges, and whether the air
-  returned from an ice store stays above +1 °C near the product.
-- **Next action:** a power-off warm-up test on two real fridges, then a 10 kg ice
-  module bench test with logged returned-air temperature.
+## Status (2026-12-21)
+
+- **Learned:** the binding limit in an outage is peak cooling power, not stored cold. A low-resistance
+  cassette plus a 5 mW controller cuts the outage energy budget from 23–40 Wh to about 0.4–6 Wh. The
+  chimney cassette's real strength is its passive wax fallback and latching flap, which keep cooling going
+  when the electronics or store fail.
+- **Falsified or downgraded:** "2 × 18650 per cassette is enough" (short in two cases with the 150 mW
+  controller); "every failure fails warm" (a welded relay fails cold unless wired in series with the
+  host thermostat); the chimney cassette as a stand-alone product (fails at half airflow outside the
+  chest ×3 case, and adds a stuck-open freeze mode).
+- **Largest uncertainty:** whether natural draft reaches 3–4 W/K per cassette without a cold plume
+  freezing the bottom layer of vials.
+- **Next action:** bench test one chimney cassette in a chest fridge at 25 and 43 °C, no fan, with a
+  thermocouple grid across the vial layer. Current direction is the hybrid in
+  `failure-modes-and-technoanalysis.md`.

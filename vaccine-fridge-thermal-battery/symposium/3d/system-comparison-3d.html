@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cassette systems compared</title>
+<style>
+  :root { --bg:#f3f4f1; --ink:#16202a; --muted:#4f5a64; --panel:#ffffff; --line:#d3d8dc; --accent:#2a78d6;
+    --warm:#eb6834; --cold:#2a78d6; --ok:#1baf7a; --bad:#d23b3b; --tag:rgba(255,255,255,.96); --leader:#3d4952; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#191a19; --ink:#eef0ee; --muted:#aab3ba; --panel:#232523; --line:#3a3d3a; --tag:rgba(35,37,35,.96); --leader:#c9d1d7; } }
+  :root[data-theme="dark"] { --bg:#191a19; --ink:#eef0ee; --muted:#aab3ba; --panel:#232523; --line:#3a3d3a; --tag:rgba(35,37,35,.96); --leader:#c9d1d7; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:Inter, "Segoe UI", Arial, sans-serif; overflow:hidden; }
+  #vp { position:fixed; inset:0; }
+  #leaders { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
+  #tags { position:fixed; inset:0; pointer-events:none; z-index:3; }
+  .lbl { position:absolute; transform:translate(-50%,-50%); font-size:13.5px; font-weight:650; color:var(--ink);
+    background:var(--tag); border:1px solid var(--line); border-radius:7px; padding:5px 9px; white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .lbl small { display:block; font-weight:450; color:var(--muted); font-size:11.5px; margin-top:1px; }
+  .lbl.cold { border-left:5px solid var(--cold); } .lbl.warm { border-left:5px solid var(--warm); } .lbl.ok { border-left:5px solid var(--ok); } .lbl.grey { border-left:5px solid #9aa3ad; } .lbl.bad { border-left:5px solid var(--bad); }
+  .fm { position:absolute; transform:translate(-50%,-50%); background:var(--bad); color:#fff; font-size:11.5px; font-weight:700; border-radius:11px;
+    padding:2px 6px; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); white-space:nowrap; }
+  header { position:fixed; top:10px; left:12px; right:12px; z-index:5; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .grp { display:flex; flex-wrap:wrap; gap:3px; background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:3px; }
+  .grp button { font:inherit; font-size:12.5px; padding:6px 9px; border-radius:6px; border:0; background:transparent; color:var(--ink); cursor:pointer; }
+  .grp button.on { background:var(--accent); color:#fff; }
+  .grp button.on.badb { background:var(--bad); }
+  #status { position:fixed; right:12px; top:100px; width:min(330px, calc(100vw - 24px)); z-index:5; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:11px 13px; font-size:13px; line-height:1.42; max-height:calc(100vh - 170px); overflow:auto; box-sizing:border-box; }
+  #status h2 { margin:0 0 2px; font-size:14.5px; display:flex; align-items:center; gap:8px; }
+  #status h2 i { width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; }
+  #status .sys { color:var(--muted); font-size:12px; margin-bottom:4px; }
+  #status ul { margin:4px 0 0; padding-left:18px; } #status li { margin:2px 0; }
+  #status .pw, #status .vol { margin-top:7px; padding-top:7px; border-top:1px solid var(--line); color:var(--muted); font-size:12.2px; }
+  #status .vol b { color:var(--ink); }
+  #faillist { position:fixed; left:12px; top:100px; width:min(300px, calc(100vw - 24px)); z-index:5; background:var(--panel); border:1px solid var(--line);
+    border-left:5px solid var(--bad); border-radius:10px; padding:10px 13px; font-size:12.5px; line-height:1.4; display:none; box-sizing:border-box; }
+  #faillist h3 { margin:0 0 5px; font-size:13.5px; }
+  #faillist ol { margin:0; padding:0; list-style:none; } #faillist li { margin:3px 0; display:flex; gap:7px; }
+  #faillist li b { color:var(--bad); min-width:26px; }
+  #note { position:fixed; left:12px; bottom:12px; z-index:5; font-size:11.5px; color:var(--muted); background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:7px 10px; max-width:min(600px, calc(100vw - 24px)); box-sizing:border-box; }
+  @media (max-width:760px) {
+    #status { top:auto; bottom:64px; max-height:34vh; font-size:12px; } #faillist { top:auto; bottom:64px; max-height:34vh; overflow:auto; }
+    .lbl { font-size:10.5px; padding:3px 6px; } .lbl small { display:none; } #note { font-size:10.5px; }
+    .grp button { font-size:11.5px; padding:5px 7px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="vp"></div><svg id="leaders"></svg><div id="tags"></div>
+<header>
+  <div class="grp" id="systems"></div>
+  <div class="grp" id="modes"></div>
+  <div class="grp" id="views"></div>
+  <div class="grp"><button id="lbtn" class="on">Labels</button><button id="fbtn">Failure points</button></div>
+</header>
+<div id="status"></div>
+<div id="faillist"></div>
+<div id="note">Concept model, not a built prototype. Dimensions are design targets. Fridge: mains vaccine chest fridge, ~126 L gross inside (model case H2). System B cassettes are shortened from 40 cm to 32 cm so they fit the 46 cm cavity. Natural-draft cooling (needs ≥3–4 W/K per cassette) is untested. Drag to orbit, scroll to zoom.</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// Units: metres, Y up. Mains vaccine chest fridge (~126 L gross) with three cassettes on the back wall.
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+document.getElementById('vp').appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg') || '#f3f4f1');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => scene.background.set(css('--bg')));
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(1.5, 4, 2.5); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.2, right: 1.2, top: 1.2, bottom: -1.2, near: 0.5, far: 10 });
+sun.shadow.bias = -0.0005; scene.add(sun); scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c0c6, 0.45));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.16 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const world = new THREE.Group(); scene.add(world);
+
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.5, ...o });
+const M = {
+  shell: std(0xf4f5f4, { roughness: 0.45 }), liner: std(0xdde2e6, { roughness: 0.6 }), foam: std(0xe8d49b, { roughness: 0.95 }),
+  dark: std(0x2c3238, { roughness: 0.55 }), rubber: std(0x1e2226, { roughness: 0.85 }), alu: std(0xb8bec4, { roughness: 0.35, metalness: 0.8 }),
+  casB: std(0xd7e5f6, { roughness: 0.4 }), edgeB: std(0x2a78d6, { roughness: 0.45 }),
+  casA: std(0xe6e9ec, { roughness: 0.4 }), edgeA: std(0x6b7580, { roughness: 0.45 }),
+  casAglass: new THREE.MeshPhysicalMaterial({ color: 0xe6e9ec, roughness: 0.2, transparent: true, opacity: 0.22, depthWrite: false }),
+  slab: std(0x4f8fc0, { roughness: 0.85 }), fin: std(0xc9d3dc, { roughness: 0.3, metalness: 0.7 }),
+  brass: std(0xc9a14a, { roughness: 0.3, metalness: 0.9 }), copper: std(0xb87333, { roughness: 0.35, metalness: 0.9 }),
+  basket: std(0x9aa3ad, { roughness: 0.4, metalness: 0.6, wireframe: true }), vial: std(0xfafafa, { roughness: 0.3 }), cap: std(0x2a78d6),
+  pcb: std(0x1f6b4a, { roughness: 0.6 }), lic: std(0x2b5fa8, { roughness: 0.35, metalness: 0.4 }),
+  nmc: std(0x2f7d4f, { roughness: 0.35, metalness: 0.3 }), nmcTop: std(0xc0c4c8, { roughness: 0.3, metalness: 0.9 }),
+  probe: std(0xffc533, { emissive: 0xffc533, emissiveIntensity: 0.5 }), wire: std(0x5d6770, { roughness: 0.7 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xdfeaf0, roughness: 0.05, transparent: true, opacity: 0.16, depthWrite: false }),
+  lidClear: new THREE.MeshPhysicalMaterial({ color: 0xeaf1f5, roughness: 0.08, transparent: true, opacity: 0.28, depthWrite: false }),
+  ledOn: std(0x1baf7a, { emissive: 0x1baf7a, emissiveIntensity: 1.4 }), ledOff: std(0x55606a, { roughness: 0.5 }),
+  plate: std(0x2c3238, { roughness: 0.4 }),
+};
+function box(w, h, d, mat, x = 0, y = 0, z = 0, parent = world, r = 0) {
+  const g = r > 0 ? new RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d);
+  const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = !mat.transparent; parent.add(m); return m;
+}
+function cyl(r, h, mat, x, y, z, parent = world, axis = 'y', seg = 28) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), mat);
+  if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'z') m.rotation.x = Math.PI / 2;
+  m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m;
+}
+function wire(points, parent, r = 0.002) {
+  const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+  parent.add(new THREE.Mesh(new THREE.TubeGeometry(c, 60, r, 6, false), M.wire));
+}
+function textPlate(text, w, h, bg, fg, font) {
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * h / w); const g = cv.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = fg; g.font = font; g.textBaseline = 'middle';
+  g.fillText(text, 24, cv.height / 2); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
+}
+
+// ---------- Vaccine chest fridge (front wall cut away) ----------
+const IW = 0.72, IH = 0.46, ID = 0.38, T = 0.08, BASE = 0.03;
+const IX = IW / 2, IZ = ID / 2, IY0 = BASE + T, IY1 = IY0 + IH;
+const FW = IW + 2 * T, FD = ID + 2 * T, FH = IY1;
+const GROSS_L = IW * IH * ID * 1000;
+box(FW, BASE, FD, M.dark, 0, BASE / 2, 0);
+box(FW, T, FD, M.shell, 0, BASE + T / 2, 0);
+box(FW, FH - BASE, T, M.shell, 0, (FH + BASE) / 2, -FD / 2 + T / 2);
+box(T, FH - BASE, FD, M.shell, -FW / 2 + T / 2, (FH + BASE) / 2, 0);
+box(T, FH - BASE, FD, M.shell, FW / 2 - T / 2, (FH + BASE) / 2, 0);
+box(IW, 0.004, ID, M.liner, 0, IY0 + 0.002, 0);
+box(IW, IH, 0.004, M.liner, 0, (IY0 + IY1) / 2, -IZ + 0.002);
+box(0.004, IH, ID, M.liner, -IX + 0.002, (IY0 + IY1) / 2, 0);
+box(0.004, IH, ID, M.liner, IX - 0.002, (IY0 + IY1) / 2, 0);
+// foam visible on the cut edges, ghost front wall
+box(T, FH - BASE, 0.004, M.foam, -FW / 2 + T / 2, (FH + BASE) / 2, FD / 2 + 0.002);
+box(T, FH - BASE, 0.004, M.foam, FW / 2 - T / 2, (FH + BASE) / 2, FD / 2 + 0.002);
+box(FW, T, 0.004, M.foam, 0, BASE + T / 2, FD / 2 + 0.002);
+box(FW, FH - BASE, T, M.glass, 0, (FH + BASE) / 2, FD / 2 - T / 2);
+// lid gasket on the rim
+box(FW - 0.02, 0.006, 0.02, M.rubber, 0, FH + 0.003, -FD / 2 + T / 2);
+box(0.02, 0.006, FD - 0.02, M.rubber, -FW / 2 + T / 2, FH + 0.003, 0);
+box(0.02, 0.006, FD - 0.02, M.rubber, FW / 2 - T / 2, FH + 0.003, 0);
+// evaporator in the walls (chest fridges cool through their walls)
+for (let i = 0; i < 4; i++) cyl(0.004, IW - 0.04, M.copper, 0, IY0 + 0.07 + i * 0.11, -IZ - 0.012, world, 'x', 10);
+// lid, hinged at the back, open
+const lid = new THREE.Group(); lid.position.set(0, FH, -FD / 2); world.add(lid);
+box(FW, 0.06, FD, M.shell, 0, 0.03, FD / 2, lid, 0.01); box(FW - 0.1, 0.006, FD - 0.1, M.rubber, 0, -0.002, FD / 2, lid);
+lid.rotation.x = -1.35;
+// compressor step, outside bottom right
+box(0.14, 0.16, 0.26, M.dark, FW / 2 + 0.07, 0.11, 0.06);
+const compLed = box(0.016, 0.016, 0.006, M.ledOn, FW / 2 + 0.07, 0.16, 0.193);
+// model-case plate on the left outer wall
+const plate = textPlate('Mains vaccine chest fridge, ~120 L (model case H2)', 0.42, 0.04, '#2c3238', '#f2f4f5', '600 54px Inter, Arial');
+plate.position.set(-FW / 2 - 0.001, 0.2, 0.02); plate.rotation.y = -Math.PI / 2; world.add(plate);
+
+// ---------- vaccines (shared) ----------
+const BW = 0.32, BH = 0.09, BD = 0.15, BZ = 0.105;
+function basket(x) {
+  box(BW, BH, BD, M.basket, x, IY0 + BH / 2 + 0.004, BZ);
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) {
+    const vx = x - BW / 2 + 0.032 + i * 0.064, vz = BZ - BD / 2 + 0.04 + j * 0.07;
+    cyl(0.013, 0.05, M.vial, vx, IY0 + 0.03, vz, world, 'y', 14); cyl(0.014, 0.01, M.cap, vx, IY0 + 0.06, vz, world, 'y', 14);
+  }
+}
+basket(-0.17); basket(0.17);
+
+const P1 = [0.17, IY0 + 0.04, BZ], P2 = [0.0, IY0 + 0.26, 0.13];
+const RIM = [FW / 2 - T / 2, FH + 0.007, 0.12];   // where probe leads cross the lid seal
+
+// particle-system builder
+const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.5, 'rgba(255,255,255,.8)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const WARM = new THREE.Color(0xeb6834), COLD = new THREE.Color(0x2a78d6), MIX = new THREE.Color(0x9a5cb4);
+function particles(curves, parent, perCurve = 55) {
+  const NP = curves.length * perCurve, pos = new Float32Array(NP * 3), col = new Float32Array(NP * 3), tt = new Float32Array(NP);
+  for (let i = 0; i < NP; i++) tt[i] = Math.random();
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.02, map: dotTex, vertexColors: true, transparent: true, depthWrite: false }));
+  parent.add(pts); const P = new THREE.Vector3(), tc = new THREE.Color();
+  return { pts, step(dt, speed) {
+    for (let i = 0; i < NP; i++) {
+      const c = curves[Math.floor(i / perCurve)]; tt[i] = (tt[i] + dt * speed) % 1; c.curve.getPointAt(tt[i], P);
+      pos[i * 3] = P.x; pos[i * 3 + 1] = P.y; pos[i * 3 + 2] = P.z; c.color(tt[i], tc); col[i * 3] = tc.r; col[i * 3 + 1] = tc.g; col[i * 3 + 2] = tc.b;
+    }
+    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; } };
+}
+const curve = pts => new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), true, 'catmullrom', 0.3);
+function loopColor(coolEnd, cold) { // warm at intake, cools inside the cassette, stays cold over vials, warms on the way back up
+  return (t, c) => { if (t < 0.1) c.copy(WARM); else if (t < coolEnd) c.copy(WARM).lerp(cold, (t - 0.1) / (coolEnd - 0.1));
+    else if (t < 0.66) c.copy(cold); else c.copy(cold).lerp(WARM, (t - 0.66) / 0.34); };
+}
+
+// =====================================================================================================
+// SYSTEM A: battery fan cassette (baseline, addon-design.md v0.2)
+// =====================================================================================================
+const A = { g: new THREE.Group(), cas: [], fanBlades: [], chgBlades: [], frontPanels: [] }; world.add(A.g);
+const aW = 0.20, aH = 0.30, aD = 0.17, aST = 0.014;
+const aY = IY1 - 0.03 - aH / 2, aZ = -IZ + aD / 2 + 0.006, aXs = [-0.24, 0, 0.24], aFront = aZ + aD / 2;
+function cassetteA(cx) {
+  const g = new THREE.Group(); g.position.set(cx, aY, aZ); A.g.add(g);
+  box(aW, aH, aST, M.casA, 0, 0, -aD / 2 + aST / 2, g);
+  box(aST, aH, aD, M.casA, -aW / 2 + aST / 2, 0, 0, g); box(aST, aH, aD, M.casA, aW / 2 - aST / 2, 0, 0, g);
+  box(aW, aST, aD, M.casA, 0, aH / 2 - aST / 2, 0, g); box(aW, aST, aD, M.casA, 0, -aH / 2 + aST / 2, 0, g);
+  const front = box(aW, aH, aST, M.casA, 0, 0, aD / 2 - aST / 2, g); A.frontPanels.push(front);
+  // finned water container: 7 slabs, ~9 mm air gaps (higher airflow resistance)
+  const inner = aW - 2 * aST, n = 7, sw = 0.014, gap = (inner - n * sw) / (n + 1);
+  for (let i = 0; i < n; i++) A.slabs.push(box(sw, 0.2, 0.11, M.slab, -inner / 2 + gap + sw / 2 + i * (sw + gap), -0.015, -0.012, g, 0.003));
+  // 92 mm discharge fan on the front face
+  const fz = aD / 2 + 0.008, fy = 0.06;
+  box(0.096, 0.096, 0.014, M.dark, 0, fy, fz - 0.004, g, 0.006);
+  cyl(0.044, 0.016, M.rubber, 0, fy, fz, g, 'z', 32);
+  const bl = new THREE.Group(); bl.position.set(0, fy, fz + 0.006); g.add(bl);
+  for (let i = 0; i < 7; i++) { const b = box(0.036, 0.014, 0.003, M.alu, 0, 0, 0, bl); const a = i * Math.PI * 2 / 7; b.position.set(Math.cos(a) * 0.022, Math.sin(a) * 0.022, 0); b.rotation.z = a + 0.4; }
+  cyl(0.013, 0.008, M.dark, 0, 0, 0.002, bl, 'z', 20);
+  A.fanBlades.push(bl);
+  // bypass slot above the fan, diffuser louvre at the bottom (outlet)
+  box(0.15, 0.011, 0.006, M.rubber, 0, 0.127, aD / 2 + 0.001, g);
+  box(0.17, 0.05, 0.008, M.edgeA, 0, -0.105, aD / 2 + 0.002, g);
+  for (let i = 0; i < 4; i++) { const s = box(0.155, 0.004, 0.02, M.alu, 0, -0.123 + i * 0.012, aD / 2 + 0.008, g); s.rotation.x = 0.55; }
+  // sealed collar + charge fan on top, against the cold back wall
+  box(0.13, 0.035, 0.075, M.edgeA, 0, aH / 2 + 0.017, -aD / 2 + 0.045, g, 0.006);
+  box(0.13, 0.05, 0.012, M.rubber, 0, aH / 2 - 0.02, -aD / 2 - 0.003, g);
+  const cf = new THREE.Group(); cf.position.set(0, aH / 2 + 0.036, -aD / 2 + 0.045); g.add(cf);
+  cyl(0.03, 0.004, M.rubber, 0, 0, 0, cf, 'y', 28);
+  const cb = new THREE.Group(); cf.add(cb);
+  for (let i = 0; i < 5; i++) { const b = box(0.024, 0.003, 0.009, M.alu, 0, 0.003, 0, cb); const a = i * Math.PI * 2 / 5; b.position.set(Math.cos(a) * 0.013, 0.003, Math.sin(a) * 0.013); b.rotation.y = -a; }
+  A.chgBlades.push(cb);
+  A.cas.push(g);
+}
+A.slabs = []; aXs.forEach(cassetteA);
+// plug-in controller box OUTSIDE the fridge, on the mains cord (6 x 18650 NMC visible through the lid)
+const aBox = new THREE.Group(); aBox.position.set(FW / 2 + 0.27, 0.0, 0.2); A.g.add(aBox);
+box(0.19, 0.045, 0.12, M.shell, 0, 0.0225, 0, aBox, 0.008);
+box(0.19, 0.035, 0.12, M.lidClear, 0, 0.0625, 0, aBox, 0.008);
+for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) {     // 6 cells lying along x, 2 columns x 3 rows
+  cyl(0.009, 0.065, M.nmc, -0.04 + i * 0.075, 0.056, -0.034 + j * 0.026, aBox, 'x', 18);
+  cyl(0.0092, 0.004, M.nmcTop, -0.04 + i * 0.075 + 0.034, 0.056, -0.034 + j * 0.026, aBox, 'x', 18);
+}
+const lcdCv = document.createElement('canvas'); lcdCv.width = 320; lcdCv.height = 120;
+const lcdTex = new THREE.CanvasTexture(lcdCv); lcdTex.colorSpace = THREE.SRGBColorSpace;
+const lcd = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.028), new THREE.MeshBasicMaterial({ map: lcdTex }));
+lcd.position.set(-0.035, 0.024, 0.0605); aBox.add(lcd);
+const aLed = box(0.006, 0.006, 0.004, M.ledOn, 0.06, 0.024, 0.061, aBox);
+box(0.03, 0.03, 0.012, M.dark, 0.105, 0.02, 0.0, aBox);   // fridge socket on the box end (relay inside)
+wire([[FW / 2 + 0.375, 0.02, 0.0 + 0.2], [FW / 2 + 0.25, 0.006, 0.08], [FW / 2 + 0.14, 0.06, 0.1]], A.g, 0.0035);        // to compressor step
+wire([[FW / 2 + 0.17, 0.02, 0.2], [FW / 2 + 0.1, 0.004, 0.36], [FW / 2 + 0.05, 0.003, 0.55]], A.g, 0.0035);               // to the wall
+// probe leads: from the box, up the outside wall, over the lid seal, into the cabinet
+const aP3 = [aXs[2], aY - 0.01, aZ], aP4 = [aXs[2], aY - 0.105, aFront + 0.025];
+wire([[FW / 2 + 0.22, 0.06, 0.16], [FW / 2 + 0.01, 0.15, 0.13], [FW / 2 + 0.003, FH - 0.03, 0.12], RIM, [IX - 0.03, FH - 0.04, 0.12]], A.g);
+wire([[IX - 0.03, FH - 0.04, 0.12], [IX - 0.04, IY0 + 0.2, BZ], P1], A.g);
+wire([[IX - 0.03, FH - 0.04, 0.12], [0.15, IY0 + 0.3, 0.14], P2], A.g);
+wire([[IX - 0.03, FH - 0.04, 0.12], [aXs[2] + 0.06, aY + 0.08, aFront + 0.03], aP3], A.g);
+wire([[IX - 0.03, FH - 0.04, 0.12], [aXs[2] + 0.07, aY - 0.09, aFront + 0.04], aP4], A.g);
+for (const p of [P1, P2, aP3, aP4]) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), M.probe); s.position.set(...p); A.g.add(s); }
+// airflow: pulled in at the front fan, over the fins, out through the diffuser; bypass mixes warm air in
+const aCurves = [];
+for (const cx of aXs) {
+  for (const dx of [-0.035, 0.035]) { const x = cx + dx;
+    aCurves.push({ curve: curve([[x, aY + 0.06, aFront + 0.1], [x, aY + 0.06, aFront + 0.012], [x, aY + 0.02, aZ - 0.01], [x, aY - 0.08, aZ - 0.01],
+      [x, aY - 0.11, aFront + 0.015], [x, aY - 0.16, aFront + 0.06], [x * 0.8, IY0 + 0.13, 0.05], [x * 0.8, IY0 + 0.12, 0.16], [x * 0.85, IY0 + 0.27, IZ - 0.02], [x, aY + 0.1, aFront + 0.13]]),
+      color: loopColor(0.36, COLD) }); }
+  aCurves.push({ curve: curve([[cx, aY + 0.06, aFront + 0.1], [cx, aY + 0.06, aFront + 0.012], [cx, aY + 0.0, aFront - 0.02], [cx, aY - 0.08, aFront - 0.02],
+    [cx, aY - 0.11, aFront + 0.015], [cx, aY - 0.16, aFront + 0.06], [cx * 0.8, IY0 + 0.13, 0.05], [cx * 0.8, IY0 + 0.12, 0.16], [cx * 0.85, IY0 + 0.27, IZ - 0.02], [cx, aY + 0.1, aFront + 0.13]]),
+    color: loopColor(0.36, MIX) });
+}
+A.flow = particles(aCurves, A.g);
+
+// =====================================================================================================
+// SYSTEM B: chimney cassette + latching flap + 5 mW controller + LIC
+// =====================================================================================================
+const B = { g: new THREE.Group(), cas: [], flaps: [], chgBlades: [], frontPanels: [], slabs: [] }; world.add(B.g);
+const bW = 0.22, bH = 0.32, bD = 0.20, bST = 0.015;
+const bY = IY1 - 0.03 - bH / 2, bZ = -IZ + bD / 2 + 0.006, bXs = [-0.235, 0, 0.235];
+function cassetteB(cx) {
+  const g = new THREE.Group(); g.position.set(cx, bY, bZ); B.g.add(g);
+  box(bW, bH, bST, M.casB, 0, 0, -bD / 2 + bST / 2, g);
+  box(bST, bH, bD, M.casB, -bW / 2 + bST / 2, 0, 0, g); box(bST, bH, bD, M.casB, bW / 2 - bST / 2, 0, 0, g);
+  B.frontPanels.push(box(bW, bH, bST, M.casB, 0, 0, bD / 2 - bST / 2, g));
+  box(bW + 0.002, 0.012, bD + 0.002, M.edgeB, 0, bH / 2 - 0.006, 0, g);
+  for (let i = 0; i < 8; i++) box(0.006, 0.01, bD - 2 * bST, M.dark, -bW / 2 + bST + 0.012 + i * 0.0235, bH / 2 - 0.005, 0, g);
+  const inner = bW - 2 * bST, n = 5, sw = 0.022, gap = (inner - n * sw) / (n + 1);
+  for (let i = 0; i < n; i++) B.slabs.push(box(sw, 0.235, bD - 2 * bST - 0.006, M.slab, -inner / 2 + gap + sw / 2 + i * (sw + gap), 0, 0, g, 0.004));
+  // mains-only charge fan in a sealed collar on the back panel
+  const fan = new THREE.Group(); fan.position.set(0, 0.09, -bD / 2 - 0.004); g.add(fan);
+  cyl(0.042, 0.01, M.rubber, 0, 0, 0, fan, 'z', 32);
+  const cb = new THREE.Group(); fan.add(cb);
+  for (let i = 0; i < 5; i++) { const b = box(0.034, 0.012, 0.003, M.alu, 0, 0, 0, cb); const a = i * 1.2566; b.position.set(Math.cos(a) * 0.019, Math.sin(a) * 0.019, 0.006); b.rotation.z = a; }
+  B.chgBlades.push(cb);
+  // bottom outlet flap, hinged at the back
+  const hinge = new THREE.Group(); hinge.position.set(0, -bH / 2, -bD / 2 + bST); g.add(hinge);
+  box(bW - 2 * bST - 0.004, 0.008, bD - 2 * bST, M.edgeB, 0, -0.004, (bD - 2 * bST) / 2, hinge);
+  cyl(0.004, bW - 2 * bST, M.alu, 0, 0, 0, hinge, 'x', 10);
+  B.flaps.push(hinge);
+  // latching solenoid (right side) and wax backup actuator (left side)
+  // on the front face, bottom corners (the 15 mm gaps between cassettes are too narrow)
+  cyl(0.011, 0.04, M.dark, bW / 2 - 0.03, -bH / 2 + 0.03, bD / 2 + 0.012, g, 'y'); box(0.004, 0.03, 0.004, M.alu, bW / 2 - 0.03, -bH / 2 + 0.002, bD / 2 + 0.012, g);
+  cyl(0.009, 0.05, M.brass, -bW / 2 + 0.03, -bH / 2 + 0.035, bD / 2 + 0.011, g, 'y'); box(0.003, 0.03, 0.003, M.alu, -bW / 2 + 0.03, -bH / 2, bD / 2 + 0.011, g);
+  B.cas.push(g);
+}
+bXs.forEach(cassetteB);
+// controller + e-paper inside the cabinet (right wall), LIC board below
+const bCtrl = new THREE.Group(); bCtrl.position.set(IX - 0.02, IY1 - 0.1, 0.1); B.g.add(bCtrl);
+box(0.035, 0.09, 0.13, M.shell, 0, 0, 0, bCtrl, 0.008);
+const epCv = document.createElement('canvas'); epCv.width = 400; epCv.height = 260;
+const epTex = new THREE.CanvasTexture(epCv); epTex.colorSpace = THREE.SRGBColorSpace;
+const ep = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.065), new THREE.MeshBasicMaterial({ map: epTex }));
+ep.position.set(-0.0185, 0.006, 0); ep.rotation.y = -Math.PI / 2; bCtrl.add(ep);
+const bLed = box(0.004, 0.007, 0.007, M.ledOn, -0.0185, -0.036, 0.05, bCtrl);
+const bLic = new THREE.Group(); bLic.position.set(IX - 0.016, IY1 - 0.22, 0.1); B.g.add(bLic);
+box(0.006, 0.06, 0.09, M.pcb, 0, 0, 0, bLic);
+cyl(0.008, 0.026, M.lic, -0.012, 0.01, -0.02, bLic, 'x', 20); cyl(0.008, 0.026, M.lic, -0.012, 0.01, 0.02, bLic, 'x', 20);
+box(0.004, 0.012, 0.03, M.dark, -0.005, -0.02, 0, bLic);
+wire([[IX - 0.02, IY1 - 0.145, 0.1], [IX - 0.018, IY1 - 0.19, 0.1]], B.g);
+// mains relay box outside on the cord
+const bRelay = box(0.09, 0.055, 0.11, M.shell, FW / 2 + 0.25, 0.0275, 0.2, B.g, 0.008);
+box(0.05, 0.006, 0.035, M.dark, FW / 2 + 0.25, 0.057, 0.18, B.g);
+wire([[FW / 2 + 0.25, 0.03, 0.145], [FW / 2 + 0.18, 0.006, 0.08], [FW / 2 + 0.14, 0.06, 0.1]], B.g, 0.0035);
+wire([[FW / 2 + 0.25, 0.03, 0.255], [FW / 2 + 0.15, 0.004, 0.4], [FW / 2 + 0.06, 0.003, 0.55]], B.g, 0.0035);
+wire([[IX - 0.01, IY1 - 0.06, 0.15], RIM, [FW / 2 + 0.004, FH - 0.04, 0.13], [FW / 2 + 0.006, 0.12, 0.2], [FW / 2 + 0.205, 0.03, 0.2]], B.g, 0.0025);
+const bP3 = [bXs[2], bY, bZ], bP4 = [bXs[2], bY - bH / 2 - 0.02, bZ + 0.04], bCP = [IX - 0.03, IY1 - 0.13, 0.05];
+wire([P1, [0.3, IY0 + 0.18, BZ], [IX - 0.03, IY0 + 0.22, 0.05], bCP], B.g);
+wire([P2, [0.16, IY0 + 0.3, 0.1], bCP], B.g);
+wire([bP3, [bXs[2] + 0.12, bY + 0.06, bZ + 0.06], bCP], B.g);
+wire([bP4, [bXs[2] + 0.12, bY - bH / 2 - 0.03, bZ + 0.08], bCP], B.g);
+for (const p of [P1, P2, bP3, bP4]) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), M.probe); s.position.set(...p); B.g.add(s); }
+const bCurves = [];
+for (const cx of bXs) for (const dx of [-0.05, 0, 0.05]) {
+  const x = cx + dx, top = bY + bH / 2, bot = bY - bH / 2;
+  bCurves.push({ curve: curve([[x, top + 0.05, bZ + 0.1], [x, top + 0.02, bZ], [x, top - 0.04, bZ], [x, bot + 0.04, bZ], [x, bot - 0.03, bZ + 0.02],
+    [x * 0.85, IY0 + 0.07, bZ + 0.13], [x * 0.8, IY0 + 0.06, 0.17], [x * 0.85, IY0 + 0.25, IZ - 0.02], [x, top + 0.07, bZ + 0.18]]), color: loopColor(0.36, COLD) });
+}
+B.flow = particles(bCurves, B.g, 45);
+
+// ---------- volumes (computed from the boxes above) ----------
+const VOL = { A: 3 * aW * aH * aD * 1000, B: 3 * bW * bH * bD * 1000 };
+
+// ---------- systems, modes, views ----------
+const SYS = {
+  A: { name: 'A · Battery fan cassette (baseline)', obj: A,
+    modes: {
+      charge: { name: 'Mains on: charging', dot: 'var(--ok)', fan: false, chg: true, comp: true, ice: 1,
+        body: ['The fridge runs normally. The charge fan loops air between the cold wall and the fins through a sealed collar, so the compressor freezes the water.',
+          'Charging stops at about −2 °C ice (P3). Cooling the vaccines has priority.',
+          'The discharge fan is off, so the ice is sealed (≈0.25 W/K leak).',
+          'The 6 NMC cells in the plug-in box sit at full charge at room temperature.'],
+        pw: 'All fans run on mains. The cells float at 100% charge in a box that can reach 43 °C, which speeds up their aging.',
+        scr: ['MAINS', '4.6°C  ICE 92%'] },
+      cool: { name: 'Outage: cooling (fan running)', dot: 'var(--cold)', fan: true, chg: false, comp: false, ice: 0.65,
+        body: ['The grid is down. The vial probe (P1) rises above +6 °C.',
+          'The 92 mm discharge fan runs in full-speed pulses (0.6 W each), pulling cabinet air through the fins.',
+          'The bypass slot mixes about 35% uncooled air in, and the diffuser spreads it, so the outlet stays above +2 °C.',
+          'Freeze lockout: if the outlet (P4) drops below +2 °C, the fan stops.'],
+        pw: 'Fans plus ≈150 mW controller standby: 23–40 Wh per worst 72 h outage (model), from 6 × 18650 NMC cells (≈60 Wh when new).',
+        scr: ['OUTAGE 14h', 'FAN ON 5.4°C'] },
+      idle: { name: 'Outage: idle (fan off)', dot: '#9aa3ad', fan: false, chg: false, comp: false, ice: 0.6,
+        body: ['The vials are back below +4.5 °C, so the fan stops and the ice is sealed again.',
+          'The controller keeps logging and the backlit LCD stays on, both from the battery.',
+          'If the battery is empty or the fan seizes, the outage cooling stops entirely. The fridge warms slowly with an alarm (fails warm).'],
+        pw: 'Controller standby is assumed at ≈150 mW, about 11 Wh per 72 h, roughly a third of the outage energy budget.',
+        scr: ['OUTAGE 15h', 'FAN OFF 3.9°C'] } },
+    fails: [
+      ['A1', 'Discharge fan seizes or bearing wears', () => wp(A.cas[2], 0, 0.06, aD / 2 + 0.03)],
+      ['A2', 'NMC cells degrade in heat (plug-in box)', () => wp(aBox, -0.04, 0.07, -0.034)],
+      ['A3', 'Cell thermal runaway / swelling', () => wp(aBox, 0.035, 0.07, 0.018)],
+      ['A4', 'Controller or firmware crash', () => wp(aBox, -0.035, 0.024, 0.07)],
+      ['A5', 'Vial probe P1 drift or disconnect', () => new THREE.Vector3(...P1)],
+      ['A6', 'Outlet probe P4 fails (freeze lockout lost)', () => new THREE.Vector3(...aP4)],
+      ['A7', 'Charge fan or collar seal fails', () => wp(A.cas[1], 0, aH / 2 + 0.04, -aD / 2 + 0.045)],
+      ['A8', 'Vaccine boxes block the fan inlet or diffuser', () => wp(A.cas[0], 0, -0.105, aD / 2 + 0.03)],
+      ['A9', 'Relay welds or sticks', () => wp(aBox, 0.105, 0.04, 0)],
+      ['A10', 'Probe leads crushed in the lid seal', () => new THREE.Vector3(...RIM)],
+    ] },
+  B: { name: 'B · Chimney + latching flap + LIC', obj: B,
+    modes: {
+      charge: { name: 'Mains on: charging', dot: 'var(--ok)', flap: 0, chg: true, comp: true, ice: 1, flow: false,
+        body: ['The fridge runs normally. The compressor also freezes the cassettes through a sealed collar on the cold wall.',
+          'The charge fan runs only on mains, and stops when the ice core (P3) reaches about −2 °C.',
+          'The flaps stay latched shut, so the ice doesn\'t leak cold into the cabinet.',
+          'The two lithium-ion capacitors top up from mains.'],
+        pw: 'Fans and charging run on mains. No energy is drawn from the capacitors.',
+        scr: ['MAINS ON', 'Charging ice: 92%', 'Vials +4.6 °C', 'Store 100%'] },
+      cool: { name: 'Outage: cooling (flap open)', dot: 'var(--cold)', flap: -1.15, chg: false, comp: false, ice: 0.65, flow: true,
+        body: ['The grid is down. The vial probe (P1) rises above about +5 °C.',
+          'The controller pulses the latching solenoid once (≈0.4 J) and the flap swings open.',
+          'Warm air enters the top grille, cools on the slabs and falls out the bottom by itself (chimney effect, no fan).',
+          'Freeze lockout: if the outlet (P4) drops below +2 °C, the flap closes.'],
+        pw: 'About 5 mW for the controller plus ≈0.03 Wh of flap switching: ≈0.4 Wh per 72 h outage, from 2 × 220 F capacitors (≈0.58 Wh).',
+        scr: ['OUTAGE 14 h', 'Flap OPEN', 'Vials +5.2 °C', 'Cold left ~58 h'] },
+      idle: { name: 'Outage: idle (flap closed)', dot: '#9aa3ad', flap: 0, chg: false, comp: false, ice: 0.6, flow: false,
+        body: ['The vials are back near +3.5 °C, so the flap is pulsed shut. It latches with no holding power.',
+          'The ice is sealed inside insulation and loses little cold.',
+          'If the electronics or capacitors fail, a wax actuator opens the flap by itself above about +7 °C (fails warm, never frozen).',
+          'The e-paper display keeps its image with no power.'],
+        pw: 'The controller sleeps and wakes once a minute to read the probes: about 5 mW on average.',
+        scr: ['OUTAGE 15 h', 'Flap CLOSED', 'Vials +3.5 °C', 'Cold left ~57 h'] } },
+    fails: [
+      ['B1', 'Flap frozen or stuck closed', () => wp(B.cas[2], 0, -bH / 2 - 0.01, bD / 2 - 0.02)],
+      ['B2', 'Flap stuck open (cold dump)', () => wp(B.cas[0], 0, -bH / 2 - 0.01, bD / 2 - 0.02)],
+      ['B3', 'Latching solenoid fails to switch', () => wp(B.cas[2], bW / 2 - 0.03, -bH / 2 + 0.05, bD / 2 + 0.012)],
+      ['B4', 'LIC store empty or aged', () => wp(bLic, -0.02, 0.01, 0)],
+      ['B5', 'Controller brown-out', () => wp(bCtrl, -0.02, 0.03, 0)],
+      ['B6', 'Natural draft too weak (frost, blocked channels)', () => wp(B.cas[1], 0, bH / 2 + 0.01, 0)],
+      ['B7', 'Cold plume falls onto vials (stratification)', () => new THREE.Vector3(-0.02, IY0 + 0.1, 0.06)],
+      ['B8', 'Wax backup drifts or too slow', () => wp(B.cas[0], -bW / 2 + 0.03, -bH / 2 + 0.06, bD / 2 + 0.011)],
+      ['B9', 'Vial / outlet probe fault', () => new THREE.Vector3(...P1)],
+      ['B10', 'Charge fan or collar seal fails', () => wp(B.cas[1], 0, bH / 2 - 0.03, -bD / 2)],
+      ['B11', 'Relay welds or sticks', () => bRelay.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.04, 0))],
+      ['B12', 'Probe leads crushed in the lid seal', () => new THREE.Vector3(...RIM)],
+    ] },
+};
+function wp(obj, x, y, z) { obj.updateMatrixWorld(true); return obj.localToWorld(new THREE.Vector3(x, y, z)); }
+
+const VIEWS = {
+  A: { overview: { pos: [-0.62, 0.98, 1.38], tgt: [0.17, 0.25, 0.04] },
+       cassette: { pos: [0.02, 0.62, 0.78], tgt: [0.2, aY - 0.02, aZ] },
+       controller: { pos: [FW / 2 + 0.5, 0.42, 0.68], tgt: [FW / 2 + 0.24, 0.04, 0.2] } },
+  B: { overview: { pos: [-0.62, 0.98, 1.38], tgt: [0.12, 0.27, 0.0] },
+       cassette: { pos: [0.02, 0.62, 0.78], tgt: [0.2, bY - 0.02, bZ] },
+       controller: { pos: [-0.12, 0.64, 0.6], tgt: [IX - 0.03, IY1 - 0.15, 0.09] } },
+};
+const VIEW_NAMES = { overview: 'Overview', cassette: 'Cassette', controller: 'Controller' };
+
+// labels per system and view: [title, sub, anchor fn, screen x, screen y, class]
+const LBL = {
+  A: {
+    overview: [
+      ['Fan cassettes ×3', '6 kg water on fins each, 20 × 30 × 17 cm', () => wp(A.cas[1], 0, aH / 2, 0.03), 0.42, 0.2, 'cold'],
+      ['92 mm discharge fans', '0.6 W each, battery-powered in outages', () => wp(A.cas[0], 0, 0.06, aD / 2 + 0.01), 0.14, 0.4, 'cold'],
+      ['Vaccines (P1 vial probe)', '+2 to +8 °C', () => new THREE.Vector3(...P1), 0.45, 0.88, 'grey'],
+      ['Plug-in controller + 6 × 18650 NMC', 'battery at room temperature, up to 43 °C', () => wp(aBox, 0, 0.08, 0), 0.8, 0.86, 'warm'],
+      ['Probe leads over the lid seal', 'P1–P4', () => new THREE.Vector3(...RIM), 0.6, 0.16, 'grey'],
+    ],
+    cassette: [
+      ['Sealed collar + charge fan', 'mains only, against the cold back wall', () => wp(A.cas[2], 0, aH / 2 + 0.035, -aD / 2 + 0.045), 0.36, 0.17, 'ok'],
+      ['Bypass slot', 'mixes ≈35% uncooled air', () => wp(A.cas[2], 0, 0.127, aD / 2), 0.17, 0.3, 'warm'],
+      ['92 mm discharge fan', 'pulls cabinet air over the fins', () => wp(A.cas[2], 0, 0.06, aD / 2 + 0.01), 0.14, 0.48, 'cold'],
+      ['Finned water container', '7 slabs, ~9 mm gaps (≈12 Pa est.)', () => wp(A.cas[2], -0.05, 0.0, 0.0), 0.16, 0.64, 'cold'],
+      ['Diffuser louvre (outlet)', 'spreads the cooled air', () => wp(A.cas[2], 0, -0.11, aD / 2 + 0.01), 0.3, 0.8, 'cold'],
+      ['P4 outlet probe', 'freeze lockout below +2 °C', () => new THREE.Vector3(...aP4), 0.62, 0.86, 'grey'],
+    ],
+    controller: [
+      ['6 × 18650 NMC cells', '≈60 Wh new; ~65% after a year at 40 °C (secondary source)', () => wp(aBox, 0, 0.065, 0), 0.3, 0.24, 'warm'],
+      ['Translucent lid', 'box sits at room temperature, up to 43 °C', () => wp(aBox, -0.07, 0.08, 0.04), 0.22, 0.4, 'warm'],
+      ['Backlit LCD + ESP32-class controller', '≈150 mW standby (assumed)', () => wp(aBox, -0.035, 0.024, 0.061), 0.3, 0.72, 'ok'],
+      ['Fridge socket (16 A relay inside)', 'switches the compressor', () => wp(aBox, 0.11, 0.02, 0), 0.62, 0.84, 'grey'],
+    ],
+  },
+  B: {
+    overview: [
+      ['Chimney cassettes ×3', '22 × 32 × 20 cm, no fan in an outage', () => wp(B.cas[1], 0, bH / 2, 0.03), 0.42, 0.2, 'cold'],
+      ['Latching outlet flaps', 'open only when vials need cold', () => wp(B.cas[0], 0, -bH / 2, bD / 2 - 0.03), 0.13, 0.42, 'cold'],
+      ['5 mW controller + e-paper', 'inside the cabinet', () => wp(bCtrl, -0.02, 0, 0), 0.73, 0.56, 'ok'],
+      ['2 × 220 F lithium-ion capacitors', 'no battery, ≈0.58 Wh', () => wp(bLic, -0.01, 0, 0), 0.73, 0.67, 'ok'],
+      ['Vaccines (P1 vial probe)', '+2 to +8 °C', () => new THREE.Vector3(...P1), 0.45, 0.88, 'grey'],
+      ['Mains relay box', 'switches the compressor', () => bRelay.getWorldPosition(new THREE.Vector3()), 0.86, 0.86, 'grey'],
+    ],
+    cassette: [
+      ['Inlet grille', 'warm cabinet air enters at the top', () => wp(B.cas[2], 0, bH / 2, 0), 0.3, 0.17, 'warm'],
+      ['5 water/ice slabs', '~13 mm vertical channels, low resistance', () => wp(B.cas[2], -0.04, 0.03, 0.03), 0.14, 0.4, 'cold'],
+      ['Wax backup actuator', 'opens by itself above ≈ +7 °C', () => wp(B.cas[2], -bW / 2 + 0.03, -bH / 2 + 0.035, bD / 2 + 0.011), 0.13, 0.62, 'grey'],
+      ['Latching flap (outlet)', '≈0.4 J per switch, holds with no power', () => wp(B.cas[2], 0, -bH / 2 - 0.01, bD / 2 - 0.04), 0.3, 0.82, 'cold'],
+      ['Latching solenoid', '', () => wp(B.cas[2], bW / 2 - 0.03, -bH / 2 + 0.03, bD / 2 + 0.012), 0.62, 0.62, 'ok'],
+      ['P3 ice core / P4 outlet probes', 'stop charge at −2 °C, lockout at +2 °C', () => new THREE.Vector3(...bP4), 0.62, 0.86, 'grey'],
+    ],
+    controller: [
+      ['E-paper display', 'keeps its image with no power', () => wp(bCtrl, -0.02, 0.01, 0), 0.24, 0.28, 'ok'],
+      ['Ultra-low-power microcontroller', 'reads probes once a minute, ≈5 mW average', () => wp(bCtrl, -0.02, -0.03, 0.04), 0.22, 0.48, 'ok'],
+      ['2 × 220 F lithium-ion capacitors', '≈0.58 Wh, kept at 2–8 °C: ~14× longer life', () => wp(bLic, -0.012, 0.01, -0.02), 0.26, 0.74, 'ok'],
+      ['Probe leads P1–P4', '', () => new THREE.Vector3(IX - 0.03, IY0 + 0.22, 0.05), 0.62, 0.84, 'grey'],
+    ],
+  },
+};
+
+// ---------- state ----------
+const Q = new URLSearchParams(location.search);
+const MODE_ALIAS = { open: 'cool', sealed: 'idle' };
+let sys = SYS[Q.get('system')] ? Q.get('system') : 'A';
+let mode = ['charge', 'cool', 'idle'].includes(MODE_ALIAS[Q.get('mode')] || Q.get('mode')) ? (MODE_ALIAS[Q.get('mode')] || Q.get('mode')) : 'cool';
+let view = VIEWS.A[Q.get('view')] ? Q.get('view') : 'overview';
+let showLabels = Q.get('labels') !== '0', showFails = Q.get('fail') === '1';
+const ICE = new THREE.Color(0xdcefff), WATER = new THREE.Color(0x3f7fb5);
+let iceNow = 0.65, flapNow = 0;
+
+function drawEpaper(lines) {
+  const g = epCv.getContext('2d'); g.fillStyle = '#e9e8e1'; g.fillRect(0, 0, 400, 260);
+  g.fillStyle = '#1b1b1b'; g.font = '700 44px Inter, Arial'; g.fillText(lines[0], 22, 62);
+  g.font = '600 32px Inter, Arial'; g.fillText(lines[1], 22, 118); g.fillText(lines[2], 22, 166);
+  g.fillStyle = '#444'; g.font = '500 28px Inter, Arial'; g.fillText(lines[3], 22, 218);
+  g.strokeStyle = '#1b1b1b'; g.lineWidth = 3; g.strokeRect(6, 6, 388, 248); epTex.needsUpdate = true;
+}
+function drawLcd(lines) {
+  const g = lcdCv.getContext('2d'); g.fillStyle = '#0f2a3d'; g.fillRect(0, 0, 320, 120);
+  g.fillStyle = '#bfe9ff'; g.font = '700 44px Menlo, monospace'; g.fillText(lines[0], 14, 50);
+  g.fillStyle = '#7fd1a8'; g.font = '600 34px Menlo, monospace'; g.fillText(lines[1], 14, 100); lcdTex.needsUpdate = true;
+}
+
+const statusEl = document.getElementById('status'), failEl = document.getElementById('faillist');
+function render() {
+  const S = SYS[sys], MD = S.modes[mode];
+  A.g.visible = sys === 'A'; B.g.visible = sys === 'B';
+  const pct = (100 * VOL[sys] / GROSS_L).toFixed(0), other = sys === 'A' ? 'B' : 'A';
+  statusEl.innerHTML = `<div class="sys">${S.name}</div><h2><i style="background:${MD.dot}"></i>${MD.name}</h2><ul>${MD.body.map(b => `<li>${b}</li>`).join('')}</ul>` +
+    `<div class="pw">${MD.pw}</div><div class="vol">Space: 3 cassettes take <b>${VOL[sys].toFixed(0)} L of ${GROSS_L.toFixed(0)} L</b> gross cabinet volume (<b>${pct}%</b>). System ${other}: ${(100 * VOL[other] / GROSS_L).toFixed(0)}%.</div>`;
+  compLed.material = MD.comp ? M.ledOn : M.ledOff;
+  if (sys === 'A') drawLcd(MD.scr); else drawEpaper(MD.scr);
+  A.flow.pts.visible = sys === 'A' && MD.fan; B.flow.pts.visible = sys === 'B' && MD.flow;
+  // system buttons, mode labels
+  document.querySelectorAll('#systems button').forEach(b => b.classList.toggle('on', b.dataset.k === sys));
+  document.querySelectorAll('#modes button').forEach(b => { b.textContent = S.modes[b.dataset.k].name; b.classList.toggle('on', b.dataset.k === mode); });
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.k === view));
+  document.getElementById('fbtn').classList.toggle('on', showFails); document.getElementById('fbtn').classList.toggle('badb', showFails);
+  document.getElementById('lbtn').classList.toggle('on', showLabels);
+  // section views: B hides one front panel; A makes it see-through so the fan stays visible
+  B.frontPanels.forEach((f, i) => f.visible = !(view === 'cassette' && i === 2));
+  A.frontPanels.forEach((f, i) => f.material = (view === 'cassette' && i === 2) ? M.casAglass : M.casA);
+  failEl.style.display = showFails ? 'block' : 'none';
+  failEl.innerHTML = `<h3>Failure points · system ${sys}</h3><ol>${S.fails.map(f => `<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ol>`;
+  buildTags();
+}
+let camFrom = null, camTo = null, camT = 1;
+function goView(instant) {
+  const V = VIEWS[sys][view];
+  camFrom = { p: camera.position.clone(), t: controls.target.clone() };
+  camTo = { p: new THREE.Vector3(...V.pos), t: new THREE.Vector3(...V.tgt) }; camT = instant ? 1 : 0;
+  if (instant) { camera.position.copy(camTo.p); controls.target.copy(camTo.t); controls.update(); }
+}
+
+// ---------- labels + failure markers ----------
+const tags = document.getElementById('tags'), leaders = document.getElementById('leaders'); let LABELS = [], MARKS = [];
+function buildTags() {
+  tags.innerHTML = ''; LABELS = []; MARKS = [];
+  if (showFails) {
+    for (const [id, , fn] of SYS[sys].fails) { const el = document.createElement('div'); el.className = 'fm'; el.textContent = id; tags.appendChild(el); MARKS.push({ el, fn }); }
+  } else if (showLabels) {
+    for (const [t, s, fn, sx, sy, cls] of LBL[sys][view]) {
+      const el = document.createElement('div'); el.className = 'lbl ' + cls; el.innerHTML = t + (s ? `<small>${s}</small>` : '');
+      tags.appendChild(el); LABELS.push({ el, fn, sx, sy });
+    }
+  }
+}
+function project(v) { const p = v.clone().project(camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight, p.z]; }
+function drawTags() {
+  let svg = ''; const col = css('--leader');
+  for (const L of LABELS) {
+    L.el.style.left = (L.sx * innerWidth) + 'px'; L.el.style.top = (L.sy * innerHeight) + 'px';
+    const [ax, ay] = project(L.fn()); const r = L.el.getBoundingClientRect();
+    const ex = Math.min(Math.max(ax, r.left), r.right), ey = Math.min(Math.max(ay, r.top), r.bottom);
+    svg += `<line x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="1.4"/><circle cx="${ax}" cy="${ay}" r="4" fill="var(--panel)" stroke="${col}" stroke-width="2"/>`;
+  }
+  // failure markers: small red tags, nudged apart when they overlap
+  const placed = [];
+  for (const m of MARKS) {
+    let [x, y, z] = project(m.fn()); const ax = x, ay = y;
+    for (let k = 0; k < 8 && placed.some(p => Math.abs(p[0] - x) < 34 && Math.abs(p[1] - y) < 20); k++) y -= 20;
+    placed.push([x, y]); m.el.style.left = x + 'px'; m.el.style.top = y + 'px'; m.el.style.display = z > 1 ? 'none' : '';
+    if (y !== ay) svg += `<line x1="${ax}" y1="${ay}" x2="${x}" y2="${y}" stroke="${css('--bad')}" stroke-width="1.4"/>`;
+    svg += `<circle cx="${ax}" cy="${ay}" r="3.5" fill="${css('--bad')}"/>`;
+  }
+  leaders.innerHTML = svg;
+}
+
+// ---------- UI ----------
+for (const k of ['A', 'B']) { const b = document.createElement('button'); b.textContent = SYS[k].name; b.dataset.k = k; b.onclick = () => { sys = k; render(); goView(false); }; document.getElementById('systems').appendChild(b); }
+for (const k of ['charge', 'cool', 'idle']) { const b = document.createElement('button'); b.dataset.k = k; b.onclick = () => { mode = k; render(); }; document.getElementById('modes').appendChild(b); }
+for (const k of Object.keys(VIEW_NAMES)) { const b = document.createElement('button'); b.textContent = VIEW_NAMES[k]; b.dataset.k = k; b.onclick = () => { view = k; render(); goView(false); }; document.getElementById('views').appendChild(b); }
+document.getElementById('lbtn').onclick = () => { showLabels = !showLabels; render(); };
+document.getElementById('fbtn').onclick = () => { showFails = !showFails; render(); };
+
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+render(); goView(true);
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), MD = SYS[sys].modes[mode];
+  if (camT < 1) { camT = Math.min(1, camT + dt * 1.4); const e = 1 - Math.pow(1 - camT, 3);
+    camera.position.lerpVectors(camFrom.p, camTo.p, e); controls.target.lerpVectors(camFrom.t, camTo.t, e); }
+  iceNow += (MD.ice - iceNow) * Math.min(1, dt * 1.5); M.slab.color.copy(WATER).lerp(ICE, iceNow);
+  if (sys === 'A') {
+    if (MD.fan) A.fanBlades.forEach(b => b.rotation.z += dt * 22);
+    if (MD.chg) A.chgBlades.forEach(b => b.rotation.y += dt * 18);
+    aLed.material = MD.comp ? M.ledOn : (Math.floor(clock.elapsedTime * 2) % 2 ? M.ledOn : M.ledOff);
+    if (A.flow.pts.visible) A.flow.step(dt, 0.09);
+  } else {
+    flapNow += ((MD.flap || 0) - flapNow) * Math.min(1, dt * 4); B.flaps.forEach(f => f.rotation.x = -flapNow);
+    if (MD.chg) B.chgBlades.forEach(b => b.rotation.z += dt * 18);
+    bLed.material = (Math.floor(clock.elapsedTime * 1.2) % 4 === 0) ? M.ledOn : M.ledOff;
+    if (B.flow.pts.visible) B.flow.step(dt, 0.05);
+  }
+  controls.update(); renderer.render(scene, camera); drawTags();
+});
+</script>
+</body>
+</html>

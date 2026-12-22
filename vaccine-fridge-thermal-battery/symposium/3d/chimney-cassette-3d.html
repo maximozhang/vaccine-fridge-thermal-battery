@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chimney cassette 3D</title>
+<style>
+  :root { --bg:#f3f4f1; --ink:#16202a; --muted:#4f5a64; --panel:#ffffff; --line:#d3d8dc; --accent:#2a78d6;
+    --warm:#eb6834; --cold:#2a78d6; --ok:#1baf7a; --tag:rgba(255,255,255,.96); --leader:#3d4952; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#191a19; --ink:#eef0ee; --muted:#aab3ba; --panel:#232523; --line:#3a3d3a; --tag:rgba(35,37,35,.96); --leader:#c9d1d7; } }
+  :root[data-theme="dark"] { --bg:#191a19; --ink:#eef0ee; --muted:#aab3ba; --panel:#232523; --line:#3a3d3a; --tag:rgba(35,37,35,.96); --leader:#c9d1d7; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:Inter, "Segoe UI", Arial, sans-serif; overflow:hidden; }
+  #vp { position:fixed; inset:0; }
+  #leaders { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
+  #tags { position:fixed; inset:0; pointer-events:none; z-index:3; }
+  .lbl { position:absolute; transform:translate(-50%,-50%); font-size:14px; font-weight:650; color:var(--ink);
+    background:var(--tag); border:1px solid var(--line); border-radius:7px; padding:5px 9px; white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .lbl small { display:block; font-weight:450; color:var(--muted); font-size:12px; margin-top:1px; }
+  .lbl.cold { border-left:5px solid var(--cold); } .lbl.warm { border-left:5px solid var(--warm); } .lbl.ok { border-left:5px solid var(--ok); } .lbl.grey { border-left:5px solid #9aa3ad; }
+  header { position:fixed; top:12px; left:12px; right:12px; z-index:5; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  header h1 { font-size:16px; margin:0 10px 0 2px; font-weight:700; }
+  .grp { display:flex; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:3px; }
+  .grp button { font:inherit; font-size:13px; padding:6px 10px; border-radius:6px; border:0; background:transparent; color:var(--ink); cursor:pointer; }
+  .grp button.on { background:var(--accent); color:#fff; }
+  #status { position:fixed; right:12px; top:62px; width:min(340px, calc(100vw - 24px)); z-index:5; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:12px 14px; font-size:13.5px; line-height:1.45; }
+  #status h2 { margin:0 0 6px; font-size:15px; display:flex; align-items:center; gap:8px; }
+  #status h2 i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  #status ul { margin:6px 0 0; padding-left:18px; } #status li { margin:2px 0; }
+  #status .pw { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+  #note { position:fixed; left:12px; bottom:12px; z-index:5; font-size:12px; color:var(--muted); background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:7px 10px; max-width:min(560px, calc(100vw - 24px)); }
+  @media (max-width:700px) { #status { top:auto; bottom:58px; font-size:12px; } .lbl { font-size:11px; padding:3px 6px; } .lbl small { display:none; } header h1 { display:none; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="vp"></div><svg id="leaders"></svg><div id="tags"></div>
+<header>
+  <h1>Chimney cassette + latching flap + 5 mW controller</h1>
+  <div class="grp" id="modes"></div>
+  <div class="grp" id="views"></div>
+  <div class="grp"><button id="lbtn" class="on">Labels</button></div>
+</header>
+<div id="status"></div>
+<div id="note">Concept model, not a built prototype. Dimensions are design targets. Natural-draft cooling (needs ≥3–4 W/K per cassette) is untested; in simulation this battery-free version works only for a chest fridge with 3 cassettes. Drag to orbit, scroll to zoom.</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// Units: metres, Y up. Chest fridge with 3 chimney cassettes hung on the back wall.
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+document.getElementById('vp').appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(css('--bg') || '#f3f4f1');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => scene.background.set(css('--bg')));
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 5, 3.5); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.5, far: 12 });
+sun.shadow.bias = -0.0005; scene.add(sun); scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c0c6, 0.4));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.16 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const world = new THREE.Group(); scene.add(world);
+
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.5, ...o });
+const M = {
+  shell: std(0xf4f5f4, { roughness: 0.45 }), liner: std(0xdde2e6, { roughness: 0.6 }), foam: std(0xe8d49b, { roughness: 0.95 }),
+  dark: std(0x2c3238, { roughness: 0.55 }), rubber: std(0x1e2226, { roughness: 0.85 }), alu: std(0xb8bec4, { roughness: 0.35, metalness: 0.8 }),
+  cas: std(0xd7e5f6, { roughness: 0.4 }), casEdge: std(0x2a78d6, { roughness: 0.45 }),
+  slab: std(0x4f8fc0, { roughness: 0.85 }),
+  brass: std(0xc9a14a, { roughness: 0.3, metalness: 0.9 }), copper: std(0xb87333, { roughness: 0.35, metalness: 0.9 }),
+  basket: std(0x9aa3ad, { roughness: 0.4, metalness: 0.6, wireframe: true }), vial: std(0xfafafa, { roughness: 0.3 }), cap: std(0x2a78d6),
+  pcb: std(0x1f6b4a, { roughness: 0.6 }), lic: std(0x2b5fa8, { roughness: 0.35, metalness: 0.4 }),
+  probe: std(0xffc533, { emissive: 0xffc533, emissiveIntensity: 0.5 }), wire: std(0x5d6770, { roughness: 0.7 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xdfeaf0, roughness: 0.05, transparent: true, opacity: 0.18, depthWrite: false }),
+  ledOn: std(0x1baf7a, { emissive: 0x1baf7a, emissiveIntensity: 1.4 }), ledOff: std(0x55606a, { roughness: 0.5 }),
+};
+function box(w, h, d, mat, x = 0, y = 0, z = 0, parent = world, r = 0) {
+  const g = r > 0 ? new RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d);
+  const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+}
+function cyl(r, h, mat, x, y, z, parent = world, axis = 'y', seg = 28) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), mat);
+  if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'z') m.rotation.x = Math.PI / 2;
+  m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m;
+}
+function wire(points, r = 0.0025) {
+  const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+  world.add(new THREE.Mesh(new THREE.TubeGeometry(c, 60, r, 6, false), M.wire));
+}
+
+// ---------- Chest fridge (front wall cut away) ----------
+const FW = 1.10, FH = 0.86, FD = 0.70, T = 0.07, BASE = 0.03;
+const IX = FW / 2 - T, IZ = FD / 2 - T, IY0 = BASE + T, IY1 = FH;
+box(FW, BASE, FD, M.dark, 0, BASE / 2, 0);
+box(FW, T, FD, M.shell, 0, BASE + T / 2, 0);                         // floor
+box(FW, FH - BASE, T, M.shell, 0, (FH + BASE) / 2, -FD / 2 + T / 2);  // back
+box(T, FH - BASE, FD, M.shell, -FW / 2 + T / 2, (FH + BASE) / 2, 0);  // left
+box(T, FH - BASE, FD, M.shell, FW / 2 - T / 2, (FH + BASE) / 2, 0);   // right
+// liners
+box(2 * IX, 0.004, 2 * IZ, M.liner, 0, IY0 + 0.002, 0);
+box(2 * IX, IY1 - IY0, 0.004, M.liner, 0, (IY0 + IY1) / 2, -IZ + 0.002);
+box(0.004, IY1 - IY0, 2 * IZ, M.liner, -IX + 0.002, (IY0 + IY1) / 2, 0);
+box(0.004, IY1 - IY0, 2 * IZ, M.liner, IX - 0.002, (IY0 + IY1) / 2, 0);
+// cut faces (foam) along the removed front wall, plus a ghost front wall
+box(T, FH - BASE, 0.004, M.foam, -FW / 2 + T / 2, (FH + BASE) / 2, FD / 2 - T + 0.002 + T - 0.004);
+box(T, FH - BASE, 0.004, M.foam, FW / 2 - T / 2, (FH + BASE) / 2, FD / 2 - 0.002);
+box(FW, T, 0.004, M.foam, 0, BASE + T / 2, FD / 2 - 0.002);
+box(FW, FH - BASE, T, M.glass, 0, (FH + BASE) / 2, FD / 2 - T / 2);
+// evaporator coil hint in the walls (chest fridges cool through their walls)
+for (let i = 0; i < 6; i++) cyl(0.004, 2 * IX - 0.04, M.copper, 0, IY0 + 0.08 + i * 0.11, -IZ - 0.012, world, 'x', 10);
+// lid, hinged at the back, open
+const lid = new THREE.Group(); lid.position.set(0, FH, -FD / 2); world.add(lid);
+box(FW, 0.07, FD, M.shell, 0, 0.035, FD / 2, lid, 0.01); box(FW - 0.12, 0.008, FD - 0.12, M.rubber, 0, -0.002, FD / 2, lid);
+lid.rotation.x = -1.35;
+// compressor step outside (bottom right) + mains relay box on the cord
+box(0.18, 0.2, 0.3, M.dark, FW / 2 + 0.1, 0.13, 0.1);
+const compLed = box(0.02, 0.02, 0.006, M.ledOn, FW / 2 + 0.1, 0.19, 0.253);
+const relay = box(0.09, 0.06, 0.12, M.shell, FW / 2 + 0.28, 0.03, 0.22, world, 0.008);
+box(0.06, 0.008, 0.04, M.dark, FW / 2 + 0.28, 0.062, 0.2);
+wire([[FW / 2 + 0.28, 0.03, 0.16], [FW / 2 + 0.22, 0.03, 0.05], [FW / 2 + 0.19, 0.08, 0.02]], 0.004);
+wire([[FW / 2 + 0.28, 0.03, 0.28], [FW / 2 + 0.35, 0.01, 0.45], [FW / 2 + 0.5, 0.005, 0.6]], 0.004);
+
+// ---------- vaccines ----------
+function basket(x, z) {
+  const w = 0.4, h = 0.2, d = 0.26, y = IY0 + h / 2 + 0.005;
+  box(w, h, d, M.basket, x, y, z);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) {
+    cyl(0.013, 0.05, M.vial, x - w / 2 + 0.04 + i * 0.064, IY0 + 0.03, z - d / 2 + 0.035 + j * 0.063, world, 'y', 14);
+    cyl(0.014, 0.01, M.cap, x - w / 2 + 0.04 + i * 0.064, IY0 + 0.06, z - d / 2 + 0.035 + j * 0.063, world, 'y', 14);
+  }
+}
+basket(-0.215, 0.1); basket(0.215, 0.1);
+
+// ---------- chimney cassettes ----------
+const CW = 0.22, CH = 0.40, CD = 0.20, ST = 0.015;
+const CY = IY1 - 0.06 - CH / 2, CZ = -IZ + CD / 2 + 0.006;
+const cassettes = [], slabs = [], flaps = [];
+function cassette(cx) {
+  const g = new THREE.Group(); g.position.set(cx, CY, CZ); world.add(g);
+  const parts = { front: [] };
+  box(CW, CH, ST, M.cas, 0, 0, -CD / 2 + ST / 2, g);                          // back
+  box(ST, CH, CD, M.cas, -CW / 2 + ST / 2, 0, 0, g); box(ST, CH, CD, M.cas, CW / 2 - ST / 2, 0, 0, g);
+  parts.front.push(box(CW, CH, ST, M.cas, 0, 0, CD / 2 - ST / 2, g));         // front (hidden in section view)
+  box(CW + 0.002, 0.012, CD + 0.002, M.casEdge, 0, CH / 2 - 0.006, 0, g);     // rim
+  // inlet grille on top (warm air in)
+  for (let i = 0; i < 8; i++) box(0.006, 0.01, CD - 2 * ST, M.dark, -CW / 2 + ST + 0.012 + i * 0.0235, CH / 2 - 0.005, 0, g);
+  // five water/ice slabs with ~13 mm vertical air channels
+  const inner = CW - 2 * ST, sw = 0.022, n = 5, gap = (inner - n * sw) / (n + 1);
+  for (let i = 0; i < n; i++) {
+    const s = box(sw, 0.30, CD - 2 * ST - 0.006, M.slab, -inner / 2 + gap + sw / 2 + i * (sw + gap), 0, 0, g, 0.004);
+    slabs.push(s);
+  }
+  // mains-only charge fan in a sealed collar against the cold back wall
+  const fan = new THREE.Group(); fan.position.set(0, 0.11, -CD / 2 - 0.004); g.add(fan);
+  cyl(0.045, 0.01, M.rubber, 0, 0, 0, fan, 'z', 32);
+  const blades = new THREE.Group(); fan.add(blades);
+  for (let i = 0; i < 5; i++) { const b = box(0.036, 0.012, 0.003, M.alu, 0.018, 0, 0, blades); b.position.set(Math.cos(i * 1.2566) * 0.02, Math.sin(i * 1.2566) * 0.02, 0.006); b.rotation.z = i * 1.2566; }
+  // outlet flap at the bottom, hinged at the back
+  const hinge = new THREE.Group(); hinge.position.set(0, -CH / 2, -CD / 2 + ST); g.add(hinge);
+  box(CW - 2 * ST - 0.004, 0.008, CD - 2 * ST, M.casEdge, 0, -0.004, (CD - 2 * ST) / 2, hinge);
+  cyl(0.004, CW - 2 * ST, M.alu, 0, 0, 0, hinge, 'x', 10);
+  // latching solenoid (right) and wax backup actuator (left)
+  cyl(0.011, 0.04, M.dark, CW / 2 + 0.012, -CH / 2 + 0.03, 0.02, g, 'y'); box(0.004, 0.03, 0.004, M.alu, CW / 2 + 0.012, -CH / 2 + 0.002, 0.02, g);
+  cyl(0.009, 0.05, M.brass, -CW / 2 - 0.01, -CH / 2 + 0.035, 0.02, g, 'y'); box(0.003, 0.03, 0.003, M.alu, -CW / 2 - 0.01, -CH / 2 + 0.0, 0.02, g);
+  cassettes.push({ g, parts, blades }); flaps.push(hinge);
+}
+[-0.31, 0, 0.31].forEach(cassette);
+
+// ---------- 5 mW controller + LIC pack, inside the cabinet (right wall) ----------
+const ctrl = new THREE.Group(); ctrl.position.set(IX - 0.02, IY1 - 0.15, 0.12); world.add(ctrl);
+box(0.035, 0.11, 0.16, M.shell, 0, 0, 0, ctrl, 0.008);
+const epaperCv = document.createElement('canvas'); epaperCv.width = 400; epaperCv.height = 260;
+const epaperTex = new THREE.CanvasTexture(epaperCv); epaperTex.colorSpace = THREE.SRGBColorSpace;
+const ep = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.078), new THREE.MeshBasicMaterial({ map: epaperTex }));
+ep.position.set(-0.0185, 0.008, 0); ep.rotation.y = -Math.PI / 2; ctrl.add(ep);
+const ctrlLed = box(0.004, 0.008, 0.008, M.ledOn, -0.0185, -0.045, 0.06, ctrl);
+// LIC module just below: open board with two 220 F cells
+const lic = new THREE.Group(); lic.position.set(IX - 0.016, IY1 - 0.29, 0.12); world.add(lic);
+box(0.006, 0.07, 0.1, M.pcb, 0.0, 0, 0, lic);
+cyl(0.008, 0.026, M.lic, -0.012, 0.012, -0.022, lic, 'x', 20); cyl(0.008, 0.026, M.lic, -0.012, 0.012, 0.022, lic, 'x', 20);
+box(0.004, 0.012, 0.03, M.dark, -0.005, -0.022, 0, lic);
+wire([[IX - 0.02, IY1 - 0.205, 0.12], [IX - 0.02, IY1 - 0.255, 0.12]]);
+// cable from controller over the wall to the outside relay box
+wire([[IX - 0.01, IY1 - 0.1, 0.2], [IX, IY1 + 0.005, 0.24], [FW / 2 + 0.005, IY1 - 0.05, 0.27], [FW / 2 + 0.01, 0.2, 0.3], [FW / 2 + 0.28, 0.04, 0.27]], 0.003);
+
+// ---------- probes ----------
+const probes = {
+  P1: [0.215, IY0 + 0.05, 0.1], P2: [0.0, IY0 + 0.38, 0.12], P3: [0.31, CY, CZ], P4: [0.31, CY - CH / 2 - 0.02, CZ + 0.04],
+};
+for (const k in probes) { const [x, y, z] = probes[k]; const s = new THREE.Mesh(new THREE.SphereGeometry(0.009, 16, 12), M.probe); s.position.set(x, y, z); world.add(s); }
+const cP = [IX - 0.03, IY1 - 0.19, 0.06];
+wire([probes.P1, [0.35, IY0 + 0.24, 0.12], [IX - 0.03, IY0 + 0.3, 0.06], cP]);
+wire([probes.P2, [0.2, IY0 + 0.42, 0.1], cP]);
+wire([probes.P3, [0.42, CY + 0.1, CZ], [IX - 0.03, IY1 - 0.12, 0.0], cP]);
+wire([probes.P4, [0.42, CY - CH / 2 - 0.03, CZ + 0.06], cP]);
+
+// ---------- air particles ----------
+const N_PER = 70, paths = [];
+for (const cx of [-0.31, 0, 0.31]) for (const dx of [-0.05, 0, 0.05]) {
+  const x = cx + dx, top = CY + CH / 2, bot = CY - CH / 2;
+  paths.push(new THREE.CatmullRomCurve3([
+    [x, top + 0.07, CZ + 0.12], [x, top + 0.03, CZ], [x, top - 0.05, CZ], [x, bot + 0.05, CZ], [x, bot - 0.04, CZ + 0.02],
+    [x * 0.8, IY0 + 0.24, CZ + 0.12], [x * 0.7, IY0 + 0.22, 0.24], [x * 0.8, IY0 + 0.42, IZ - 0.02], [x, top + 0.08, CZ + 0.22],
+  ].map(p => new THREE.Vector3(...p)), true, 'catmullrom', 0.3));
+}
+const NP = paths.length * N_PER, pPos = new Float32Array(NP * 3), pCol = new Float32Array(NP * 3), pT = new Float32Array(NP);
+for (let i = 0; i < NP; i++) pT[i] = Math.random();
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.5, 'rgba(255,255,255,.8)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.028, map: dot, vertexColors: true, transparent: true, depthWrite: false }));
+world.add(pts);
+const WARM = new THREE.Color(0xeb6834), COLD = new THREE.Color(0x2a78d6), tmpC = new THREE.Color();
+function airColor(t) { // t along loop: 0.08–0.4 inside cassette (cools), then warms as it crosses the vaccines and rises
+  if (t < 0.12) return WARM; if (t < 0.4) return tmpC.copy(WARM).lerp(COLD, (t - 0.12) / 0.28);
+  if (t < 0.65) return COLD; return tmpC.copy(COLD).lerp(WARM, (t - 0.65) / 0.35);
+}
+
+// ---------- modes ----------
+const MODES = {
+  charge: { name: 'Mains on: charging', dot: 'var(--ok)', flap: 0, flow: 0, fan: true, comp: true, ice: 1,
+    body: ['The fridge runs normally. Its compressor also freezes the cassettes through a sealed collar on the cold wall.',
+      'The charge fan runs only on mains, and stops when the ice core (P3) reaches about −2 °C.',
+      'The flaps stay latched shut, so the ice doesn\'t leak cold into the cabinet.',
+      'The two lithium-ion capacitors top up from mains.'],
+    pw: 'Fans and charging are mains-powered. No energy is drawn from the capacitors.',
+    ep: ['MAINS ON', 'Charging ice: 92%', 'Vials +4.6 °C', 'Store 100%'] },
+  open: { name: 'Outage: flap open', dot: 'var(--cold)', flap: -1.15, flow: 1, fan: false, comp: false, ice: 0.65,
+    body: ['The grid is down. The vial probe (P1) rises above about +5 °C.',
+      'The controller pulses the latching solenoid once (about 0.4 J) and the flap swings open.',
+      'Warm air enters the top grille, cools on the ice slabs, and falls out the bottom by itself. This is the chimney effect, with no fan.',
+      'Freeze lockout: if the outlet probe (P4) drops below +2 °C, the flap closes.'],
+    pw: 'Outage draw is about 5 mW for the controller, plus about 0.03 Wh for flap switching. That is about 0.4 Wh per 72 h outage, from 2 × 220 F capacitors (about 0.58 Wh).',
+    ep: ['OUTAGE 14 h', 'Flap OPEN', 'Vials +5.2 °C', 'Cold left ~58 h'] },
+  sealed: { name: 'Outage: flap closed', dot: '#9aa3ad', flap: 0, flow: 0, fan: false, comp: false, ice: 0.6,
+    body: ['The vials are back near +3.5 °C, so the controller pulses the flap shut and it latches with no holding power.',
+      'The ice is sealed inside insulation and loses little cold.',
+      'If the electronics or capacitors fail, a wax actuator opens the flap by itself above about +7 °C. The design fails warm, never frozen.',
+      'The e-paper display keeps its image with no power.'],
+    pw: 'Controller sleeps and wakes to read the probes once a minute: about 5 mW on average.',
+    ep: ['OUTAGE 15 h', 'Flap CLOSED', 'Vials +3.5 °C', 'Cold left ~57 h'] },
+};
+const VIEWS = {
+  overview: { pos: [-1.5, 1.9, 2.4], tgt: [0.02, 0.42, 0], section: false },
+  cassette: { pos: [0.02, 1.08, 1.12], tgt: [0.31, CY - 0.02, CZ], section: true },
+  controller: { pos: [-0.15, 0.95, 0.7], tgt: [IX - 0.03, IY1 - 0.21, 0.11], section: false },
+};
+let mode = 'open', view = 'overview', showLabels = true;
+const ICE = new THREE.Color(0xdcefff), WATER = new THREE.Color(0x3f7fb5);
+let iceNow = 0.65, flapNow = 0;
+
+function drawEpaper(lines) {
+  const g = epaperCv.getContext('2d'); g.fillStyle = '#e9e8e1'; g.fillRect(0, 0, 400, 260);
+  g.fillStyle = '#1b1b1b'; g.font = '700 44px Inter, Arial'; g.fillText(lines[0], 22, 62);
+  g.font = '600 32px Inter, Arial'; g.fillText(lines[1], 22, 118); g.fillText(lines[2], 22, 166);
+  g.fillStyle = '#444'; g.font = '500 28px Inter, Arial'; g.fillText(lines[3], 22, 218);
+  g.strokeStyle = '#1b1b1b'; g.lineWidth = 3; g.strokeRect(6, 6, 388, 248); epaperTex.needsUpdate = true;
+}
+function setMode(m) {
+  mode = m; const M_ = MODES[m];
+  document.getElementById('status').innerHTML = `<h2><i style="background:${M_.dot}"></i>${M_.name}</h2><ul>${M_.body.map(b => `<li>${b}</li>`).join('')}</ul><div class="pw">${M_.pw}</div>`;
+  drawEpaper(M_.ep); compLed.material = M_.comp ? M.ledOn : M.ledOff;
+  pts.visible = M_.flow > 0;
+  document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.k === m));
+}
+let camFrom = null, camTo = null, camT = 1;
+function setView(v, instant = false) {
+  view = v; const V = VIEWS[v];
+  cassettes.forEach((c, i) => c.parts.front.forEach(f => f.visible = !(V.section && i === 2)));
+  camFrom = { p: camera.position.clone(), t: controls.target.clone() };
+  camTo = { p: new THREE.Vector3(...V.pos), t: new THREE.Vector3(...V.tgt) }; camT = instant ? 1 : 0;
+  if (instant) { camera.position.copy(camTo.p); controls.target.copy(camTo.t); }
+  buildLabels();
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.k === v));
+}
+
+// ---------- labels ----------
+const tags = document.getElementById('tags'), leaders = document.getElementById('leaders'); let LABELS = [];
+const LBL = {
+  overview: [
+    ['Chimney cold cassettes ×3', 'about 6 kg water/ice each, no fan in an outage', [0.0, CY + 0.12, CZ + 0.1], 0.5, 0.2, 'cold'],
+    ['Latching outlet flaps', 'open only when vials need cold', [-0.31, CY - CH / 2, CZ + 0.05], 0.15, 0.42, 'cold'],
+    ['5 mW controller + e-paper', 'inside the cabinet', [IX - 0.04, IY1 - 0.15, 0.12], 0.84, 0.62, 'ok'],
+    ['2 × 220 F lithium-ion capacitors', 'no battery, ≈0.58 Wh', [IX - 0.03, IY1 - 0.29, 0.12], 0.84, 0.74, 'ok'],
+    ['Vaccines (P1 vial probe)', '+2 to +8 °C', [0.215, IY0 + 0.12, 0.1], 0.6, 0.88, 'grey'],
+    ['Mains relay box', 'switches the compressor', [FW / 2 + 0.28, 0.06, 0.22], 0.9, 0.88, 'grey'],
+  ],
+  cassette: [
+    ['Inlet grille', 'warm cabinet air enters at the top', [0.31, CY + CH / 2, CZ], 0.3, 0.17, 'warm'],
+    ['5 water/ice slabs', '~13 mm vertical channels, low resistance', [0.31, CY + 0.05, CZ + 0.05], 0.18, 0.4, 'cold'],
+    ['Latching flap (outlet)', 'about 0.4 J per switch, holds with no power', [0.31, CY - CH / 2, CZ + 0.06], 0.25, 0.8, 'cold'],
+    ['Latching solenoid', '', [0.31 + CW / 2 + 0.012, CY - CH / 2 + 0.03, CZ + 0.02], 0.66, 0.66, 'ok'],
+    ['Wax backup actuator', 'opens by itself above ≈ +7 °C', [0.31 - CW / 2 - 0.01, CY - CH / 2 + 0.035, CZ + 0.02], 0.12, 0.62, 'grey'],
+    ['Charge fan + sealed collar', 'mains only, on the cold back wall', [0.31, CY + 0.11, CZ - CD / 2], 0.6, 0.1, 'ok'],
+    ['P3 ice core / P4 outlet probes', 'stop charge at −2 °C, freeze lockout at +2 °C', [0.31, CY - CH / 2 - 0.02, CZ + 0.04], 0.76, 0.88, 'grey'],
+  ],
+  controller: [
+    ['E-paper display', 'keeps its image with no power', [IX - 0.04, IY1 - 0.14, 0.12], 0.3, 0.28, 'ok'],
+    ['Ultra-low-power microcontroller', 'reads probes once a minute, ≈5 mW average', [IX - 0.03, IY1 - 0.2, 0.06], 0.25, 0.5, 'ok'],
+    ['2 × 220 F lithium-ion capacitors', '≈0.58 Wh, kept at 2–8 °C: ~14× longer life', [IX - 0.03, IY1 - 0.28, 0.1], 0.3, 0.78, 'ok'],
+    ['Probe leads P1–P4', '', [IX - 0.03, IY0 + 0.3, 0.06], 0.75, 0.82, 'grey'],
+  ],
+};
+function buildLabels() {
+  tags.innerHTML = ''; LABELS = [];
+  if (!showLabels) { leaders.innerHTML = ''; return; }
+  for (const [t, s, a, sx, sy, cls] of LBL[view]) {
+    const el = document.createElement('div'); el.className = 'lbl ' + cls; el.innerHTML = t + (s ? `<small>${s}</small>` : '');
+    tags.appendChild(el); LABELS.push({ el, a: new THREE.Vector3(...a), sx, sy });
+  }
+}
+function drawLabels() {
+  const W = innerWidth, H = innerHeight; let svg = ''; const col = css('--leader');
+  for (const L of LABELS) {
+    L.el.style.left = (L.sx * W) + 'px'; L.el.style.top = (L.sy * H) + 'px';
+    const p = L.a.clone().project(camera); const ax = (p.x + 1) / 2 * W, ay = (1 - p.y) / 2 * H; const r = L.el.getBoundingClientRect();
+    const ex = Math.min(Math.max(ax, r.left), r.right), ey = Math.min(Math.max(ay, r.top), r.bottom);
+    svg += `<line x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="1.4"/><circle cx="${ax}" cy="${ay}" r="4" fill="var(--panel)" stroke="${col}" stroke-width="2"/>`;
+  }
+  leaders.innerHTML = svg;
+}
+
+// ---------- UI ----------
+for (const [k, v] of Object.entries(MODES)) { const b = document.createElement('button'); b.textContent = v.name; b.dataset.k = k; b.onclick = () => setMode(k); document.getElementById('modes').appendChild(b); }
+for (const k of Object.keys(VIEWS)) { const b = document.createElement('button'); b.textContent = k[0].toUpperCase() + k.slice(1); b.dataset.k = k; b.onclick = () => setView(k); document.getElementById('views').appendChild(b); }
+document.getElementById('lbtn').onclick = e => { showLabels = !showLabels; e.target.classList.toggle('on', showLabels); buildLabels(); };
+
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const Q = new URLSearchParams(location.search); setMode(MODES[Q.get('mode')] ? Q.get('mode') : 'open'); setView(VIEWS[Q.get('view')] ? Q.get('view') : 'overview', true);
+
+const clock = new THREE.Clock(), P = new THREE.Vector3();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), MD = MODES[mode];
+  if (camT < 1) { camT = Math.min(1, camT + dt * 1.4); const e = 1 - Math.pow(1 - camT, 3);
+    camera.position.lerpVectors(camFrom.p, camTo.p, e); controls.target.lerpVectors(camFrom.t, camTo.t, e); }
+  flapNow += (MD.flap - flapNow) * Math.min(1, dt * 4); flaps.forEach(f => f.rotation.x = -flapNow);
+  iceNow += (MD.ice - iceNow) * Math.min(1, dt * 1.5); M.slab.color.copy(WATER).lerp(ICE, iceNow);
+  if (MD.fan) cassettes.forEach(c => c.blades.rotation.z += dt * 18);
+  ctrlLed.material = (Math.floor(clock.elapsedTime * 1.2) % 4 === 0) ? M.ledOn : M.ledOff;
+  if (pts.visible) {
+    for (let i = 0; i < NP; i++) {
+      pT[i] = (pT[i] + dt * 0.06) % 1; const c = paths[Math.floor(i / N_PER)]; c.getPointAt(pT[i], P);
+      pPos[i * 3] = P.x; pPos[i * 3 + 1] = P.y; pPos[i * 3 + 2] = P.z;
+      const col = airColor(pT[i]); pCol[i * 3] = col.r; pCol[i * 3 + 1] = col.g; pCol[i * 3 + 2] = col.b;
+    }
+    pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
+  }
+  controls.update(); renderer.render(scene, camera); drawLabels();
+});
+</script>
+</body>
+</html>

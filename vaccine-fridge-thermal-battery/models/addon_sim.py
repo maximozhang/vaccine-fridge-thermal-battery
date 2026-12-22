@@ -31,7 +31,21 @@ CAS = dict(
 )
 CTRL = dict(set_hi=6.0, set_lo=4.0, air_min=2.5, fan_on=6.0, fan_off=4.5, outlet_min=2.0,
             min_on=120, min_off=300, restart=180, tau_vial=1800.0, batt_Wh=20.0, idle_W=0.15,
-            soc_recharge=0.92, precharge_h=6.0)
+            soc_recharge=0.92, precharge_h=6.0,
+            # Failure-injection and variant hooks (defaults reproduce the baseline design exactly).
+            probe_bias=0.0,      # K added to the vial reading the controller sees (P1 drift)
+            lockout=True,        # outlet freeze lockout active (False = P4 failed)
+            dead_ctrl=False,     # controller/firmware dead: no electrically commanded discharge
+            stuck_closed=False,  # discharge path cannot open (fan seized / flap frozen shut)
+            stuck_open=False,    # discharge path open all the time, mains or not (flap jammed open)
+            no_charge=False,     # charge path failed (charge fan / collar)
+            relay_on=False,      # compressor relay welded closed: compressor runs whenever mains is on
+            wax=False,           # passive wax actuator in parallel: opens above wax_open, closes below wax_close
+            wax_open=7.0, wax_close=5.0,
+            draft=False,         # natural draft: airflow scales as sqrt((Tc - Ts)/draft_dT)
+            draft_dT=5.0,
+            flow_mult=1.0,       # discharge airflow multiplier (blocked inlet, frosted fins, worn fan)
+            E0_frac=0.0)         # initial cassette state: 0 = frozen at 0 C, 1 = fully melted
 
 
 def sim(host_key="H1_domestic_upright", n_cas=2, scn="S1_daily_shedding", climate="hot_zone_43peak",
@@ -50,7 +64,7 @@ def sim(host_key="H1_domestic_upright", n_cas=2, scn="S1_daily_shedding", climat
     Lm = m * tm.L_ICE if has_cas else 1.0
 
     Tc, Tv = 4.5, 4.5
-    E = 0.0                       # cassette enthalpy above fully-frozen-at-0C (J); <0 = subcooled
+    E = k["E0_frac"] * Lm         # cassette enthalpy above fully-frozen-at-0C (J); <0 = subcooled
     comp, comp_t = False, 0.0     # compressor state and time in state
     fan, chg = False, False
     if "batt_Wh" not in (overrides or {}):
@@ -58,7 +72,9 @@ def sim(host_key="H1_domestic_upright", n_cas=2, scn="S1_daily_shedding", climat
     batt = k["batt_Wh"] * 3600.0
     last_grid, restart_until = True, 0.0
     st = dict(in_vial=0, in_air=0, min_air=99, min_vial=99, max_vial=-99, min_out=99, lock_min=0,
-              host_Wh=0.0, fan_Wh=0.0, soc_min=1.0, freeze_air_min=0, warm_min=0, soc_at_outage=[])
+              host_Wh=0.0, fan_Wh=0.0, soc_min=1.0, freeze_air_min=0, warm_min=0, soc_at_outage=[],
+              freeze_vial_min=0)
+    wax_open = False
     n = int(days * DAY / dt)
 
     def Tcas(E):
@@ -96,7 +112,8 @@ def sim(host_key="H1_domestic_upright", n_cas=2, scn="S1_daily_shedding", climat
         else:
             need_cool = Tv > k["set_hi"] or (comp and Tv > k["set_lo"])
             need_chg = has_cas and mode == "addon" and Ts > c["T_stop"] and \
-                (soc < k["soc_recharge"] or pre or chg) and Tv < k["set_hi"]   # cooling has priority
+                (soc < k["soc_recharge"] or pre or chg) and Tv < k["set_hi"] and \
+                not k["no_charge"]                                               # cooling has priority
             if mode == "plate":
                 need_chg = False            # plate variant charges whenever the compressor runs anyway
             want = (need_cool or need_chg) and Tc > k["air_min"]
@@ -106,6 +123,8 @@ def sim(host_key="H1_domestic_upright", n_cas=2, scn="S1_daily_shedding", climat
             if comp_t >= limit or not g or mode == "alone":
                 comp, comp_t = want, 0.0
         comp_t += dt
+        if k["relay_on"] and g and mode != "alone":
+            comp = True
         if not g:
             comp = False
         chg = chg and comp and mode == "addon"
@@ -122,26 +141,41 @@ def sim(host_key="H1_domestic_upright", n_cas=2, scn="S1_daily_shedding", climat
                 Q_plate_off = ua * (Tc - Ts)
         Q_comp_cab = Qcomp - Q_charge
 
-        # ---- discharge fan (battery powered during outages)
+        # ---- discharge path (battery powered fan, or flap, during outages)
         Q_dis, P_fan, Tout = 0.0, 0.0, None
-        if has_cas and not g and batt > 0:
-            if Tv > k["fan_on"]:
+        electric = has_cas and not g and batt > 0 and not k["dead_ctrl"] and not k["stuck_closed"] \
+            and not k["stuck_open"]
+        if electric:
+            if Tv + k["probe_bias"] > k["fan_on"]:
                 fan = True
-            elif Tv < k["fan_off"]:
+            elif Tv + k["probe_bias"] < k["fan_off"]:
                 fan = False
-            if fan:
-                mcp = c["mcp_dis"] * n_cas
+        else:
+            fan = False
+        if has_cas and k["wax"] and not k["stuck_closed"]:
+            if Tc > k["wax_open"]:
+                wax_open = True
+            elif Tc < k["wax_close"]:
+                wax_open = False
+        path_open = has_cas and (fan or k["stuck_open"] or (wax_open and k["wax"] and not k["stuck_closed"]))
+        if path_open:
+            mcp = c["mcp_dis"] * n_cas * k["flow_mult"]
+            if k["draft"]:
+                mcp *= math.sqrt(max(Tc - Ts, 0.0) / k["draft_dT"])
+            if mcp > 1e-9:
                 mhx = mcp * (1 - c["bypass"])
                 eps = 1 - math.exp(-c["UA_hx"] * n_cas / mhx)
                 Tout = (1 - c["bypass"]) * (Tc - eps * (Tc - Ts)) + c["bypass"] * Tc
-                if Tout < k["outlet_min"]:
-                    fan, Tout = False, None          # freeze lockout
+                if fan and k["lockout"] and Tout < k["outlet_min"]:
+                    fan, Tout = False, None          # freeze lockout (only the controller can do this)
                     st["lock_min"] += dt / 60
-                else:
+                    if not (k["stuck_open"] or (wax_open and k["wax"])):
+                        mcp = 0.0
+                if mcp > 1e-9 and (fan or k["stuck_open"] or (wax_open and k["wax"])):
+                    Tout = Tout if Tout is not None else \
+                        (1 - c["bypass"]) * (Tc - eps * (Tc - Ts)) + c["bypass"] * Tc
                     Q_dis = mcp * (Tc - Tout)
-                    P_fan = c["fan_W"] * n_cas
-        else:
-            fan = False
+                    P_fan = c["fan_W"] * n_cas if fan else 0.0
         P_chg_fan = c["fan_W"] * n_cas if chg else 0.0
 
         # ---- energy balances
@@ -167,6 +201,7 @@ def sim(host_key="H1_domestic_upright", n_cas=2, scn="S1_daily_shedding", climat
         st["max_vial"] = max(st["max_vial"], Tv)
         st["freeze_air_min"] += dt / 60 if Tc < 2 else 0
         st["warm_min"] += dt / 60 if Tv > 8 else 0
+        st["freeze_vial_min"] += dt / 60 if Tv < 2 else 0
         if Tout is not None:
             st["min_out"] = min(st["min_out"], Tout)
         st["soc_min"] = min(st["soc_min"], soc) if has_cas else 0
