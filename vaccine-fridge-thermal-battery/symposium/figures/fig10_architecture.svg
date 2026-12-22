@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>System architecture</title><desc>What connects to what, and which heat path each fan switches</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">System architecture</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">What connects to what, and which heat path each fan switches</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Design concept (addon-design.md). Power values are design targets; heat flows from addon_sim.py assumptions.</text>
+<rect x="80.0" y="210.0" width="300.0" height="170.0" rx="12" fill="#f6f5f1" fill-opacity="1.0" stroke="#b5b3ab" stroke-width="2.5"/>
+<text x="102.0" y="250.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">Wall socket</text>
+<text x="102.0" y="286.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">grid power, when present</text>
+<text x="102.0" y="311.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">brownouts and outages</text>
+<rect x="470.0" y="190.0" width="520.0" height="330.0" rx="12" fill="#ffffff" fill-opacity="1.0" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="492.0" y="230.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">Smart controller</text>
+<text x="492.0" y="266.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">ESP32 MCU · 16 A relay</text>
+<text x="492.0" y="291.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">mains-voltage sensing</text>
+<text x="492.0" y="316.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">2 Li-ion cells per cassette</text>
+<text x="492.0" y="341.6" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">display · buzzer · 60-day log</text>
+<text x="492.0" y="366.8" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">Bluetooth / Wi-Fi app</text>
+<text x="492.0" y="392.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">(future: grid / microgrid link)</text>
+<rect x="1080.0" y="210.0" width="360.0" height="170.0" rx="12" fill="#f6f5f1" fill-opacity="1.0" stroke="#b5b3ab" stroke-width="2.5"/>
+<text x="1102.0" y="250.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">Fridge compressor</text>
+<text x="1102.0" y="286.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">switched by the relay</text>
+<text x="1102.0" y="311.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">the fridge's own cooling</text>
+<rect x="1080.0" y="470.0" width="360.0" height="170.0" rx="12" fill="#f6f5f1" fill-opacity="1.0" stroke="#b5b3ab" stroke-width="2.5"/>
+<text x="1102.0" y="510.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">Cold plate (evaporator)</text>
+<text x="1102.0" y="546.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">about −12 °C while running</text>
+<text x="1102.0" y="571.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">existing part of the fridge</text>
+<rect x="1080.0" y="730.0" width="360.0" height="230.0" rx="12" fill="#eef7f2" fill-opacity="1.0" stroke="#1baf7a" stroke-width="2.5"/>
+<text x="1102.0" y="770.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">Cold cassette (×1–3)</text>
+<text x="1102.0" y="806.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">6 kg water, finned, insulated</text>
+<text x="1102.0" y="831.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">charge fan ↔ cold plate</text>
+<text x="1102.0" y="856.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">discharge fan → cabinet</text>
+<text x="1102.0" y="881.6" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">bypass + diffuser</text>
+<rect x="1530.0" y="600.0" width="330.0" height="230.0" rx="12" fill="#f6f5f1" fill-opacity="1.0" stroke="#b5b3ab" stroke-width="2.5"/>
+<text x="1552.0" y="640.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">Fridge cabinet</text>
+<text x="1552.0" y="676.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">vaccines +2 to +8 °C</text>
+<text x="1552.0" y="701.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">P1 vial probe (glycol)</text>
+<text x="1552.0" y="726.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">P2 air probe</text>
+<rect x="470.0" y="610.0" width="520.0" height="330.0" rx="12" fill="#f6f5f1" fill-opacity="1.0" stroke="#0b0b0b" stroke-width="2.5"/>
+<text x="492.0" y="650.0" font-size="23" fill="#0b0b0b" font-weight="750" text-anchor="start">Control logic</text>
+<text x="492.0" y="686.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">cool first: hold vial at 5 °C</text>
+<text x="492.0" y="711.2" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">charge only with spare capacity</text>
+<text x="492.0" y="736.4" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">stop charging at −2 °C ice</text>
+<text x="492.0" y="761.6" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">outage: pulse fan, lockout &lt; +2 °C</text>
+<text x="492.0" y="786.8" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">restart delay · voltage cut-off</text>
+<text x="492.0" y="812.0" font-size="18" fill="#52514e" font-weight="400" text-anchor="start">pre-charge before predicted cuts</text>
+<line x1="380.0" y1="295.0" x2="462.0" y2="295.0" stroke="#52514e" stroke-width="4" stroke-linecap="round"/>
+<path d="M462.0,295.0 L447.6,302.0 L447.6,288.0 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="990.0" y1="295.0" x2="1072.0" y2="295.0" stroke="#52514e" stroke-width="4" stroke-linecap="round"/>
+<path d="M1072.0,295.0 L1057.6,302.0 L1057.6,288.0 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1000.0" y="280.0" font-size="16" fill="#52514e" font-weight="400" text-anchor="start">on / off</text>
+<line x1="1260.0" y1="380.0" x2="1260.0" y2="462.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1260.0,462.0 L1253.9,449.4 L1266.1,449.4 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1230.0" y1="640.0" x2="1230.0" y2="722.0" stroke="#1baf7a" stroke-width="5" stroke-linecap="round"/>
+<path d="M1230.0,722.0 L1222.2,705.8 L1237.8,705.8 Z" stroke="none" stroke-width="2" fill="#1baf7a" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1240.0" y="690.0" font-size="17" fill="#137a55" font-weight="650" text-anchor="start">charge loop (fan on)</text>
+<line x1="1440.0" y1="845.0" x2="1522.0" y2="760.0" stroke="#2a78d6" stroke-width="5" stroke-linecap="round"/>
+<path d="M1522.0,760.0 L1516.4,777.1 L1505.1,766.2 Z" stroke="none" stroke-width="2" fill="#2a78d6" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1452.0" y="860.0" font-size="17" fill="#2a78d6" font-weight="650" text-anchor="start">cold air (fan on)</text>
+<line x1="730.0" y1="520.0" x2="730.0" y2="602.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M730.0,602.0 L723.9,589.4 L736.1,589.4 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="990.0" y1="820.0" x2="1072.0" y2="820.0" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="996.0" y="808.0" font-size="15" fill="#52514e" font-weight="400" text-anchor="start">P3 · P4</text>
+<text x="1140.0" y="990.0" font-size="19" fill="#52514e" font-weight="600" text-anchor="start">Fans off: the ice is insulated from everything (cassette UA ≈ 0.25 W/K).</text>
+</svg>

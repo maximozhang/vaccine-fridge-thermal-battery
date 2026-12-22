@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>Add-on design point</title><desc>Smart controller + fan-switched cold cassettes on an ordinary fridge</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">Add-on design point</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">Smart controller + fan-switched cold cassettes on an ordinary fridge</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Model results, design targets and cost estimates (addon-design.md, addon_sim.py). Not measured performance.</text>
+<rect x="80.0" y="210.0" width="560.0" height="330.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<rect x="80.0" y="210.0" width="8.0" height="330.0" rx="0" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="124.0" y="360.0" font-size="64" fill="#0b0b0b" font-weight="750" text-anchor="start">≈ $120</text>
+<text x="124.0" y="422.0" font-size="25" fill="#0b0b0b" font-weight="600" text-anchor="start">controller + 1 cassette</text>
+<text x="124.0" y="460.0" font-size="21" fill="#52514e" font-weight="400" text-anchor="start">≈ $180 with 2 cassettes (estimate)</text>
+<rect x="680.0" y="210.0" width="560.0" height="330.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<rect x="680.0" y="210.0" width="8.0" height="330.0" rx="0" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="724.0" y="360.0" font-size="64" fill="#0b0b0b" font-weight="750" text-anchor="start">0.47 kWh_th</text>
+<text x="724.0" y="422.0" font-size="25" fill="#0b0b0b" font-weight="600" text-anchor="start">per cassette: 6 kg of water</text>
+<text x="724.0" y="460.0" font-size="21" fill="#52514e" font-weight="400" text-anchor="start">frozen by the fridge's own compressor</text>
+<rect x="1280.0" y="210.0" width="560.0" height="330.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<rect x="1280.0" y="210.0" width="8.0" height="330.0" rx="0" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1324.0" y="360.0" font-size="64" fill="#0b0b0b" font-weight="750" text-anchor="start">37 h / 72 h+</text>
+<text x="1324.0" y="422.0" font-size="25" fill="#0b0b0b" font-weight="600" text-anchor="start">backup with 2 cassettes</text>
+<text x="1324.0" y="460.0" font-size="21" fill="#52514e" font-weight="400" text-anchor="start">domestic / chest fridge at 26–43 °C</text>
+<rect x="80.0" y="590.0" width="560.0" height="330.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<rect x="80.0" y="590.0" width="8.0" height="330.0" rx="0" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="124.0" y="740.0" font-size="64" fill="#0b0b0b" font-weight="750" text-anchor="start">0 min</text>
+<text x="124.0" y="802.0" font-size="25" fill="#0b0b0b" font-weight="600" text-anchor="start">below +2 °C in every run</text>
+<text x="124.0" y="840.0" font-size="21" fill="#52514e" font-weight="400" text-anchor="start">three-layer freeze protection, fail-warm</text>
+<rect x="680.0" y="590.0" width="560.0" height="330.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<rect x="680.0" y="590.0" width="8.0" height="330.0" rx="0" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="724.0" y="740.0" font-size="64" fill="#0b0b0b" font-weight="750" text-anchor="start">0.6 W</text>
+<text x="724.0" y="802.0" font-size="25" fill="#0b0b0b" font-weight="600" text-anchor="start">fan power to deliver cold</text>
+<text x="724.0" y="840.0" font-size="21" fill="#52514e" font-weight="400" text-anchor="start">battery: 2 cells per cassette</text>
+<rect x="1280.0" y="590.0" width="560.0" height="330.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<rect x="1280.0" y="590.0" width="8.0" height="330.0" rx="0" fill="#2a78d6" fill-opacity="1.0"/>
+<text x="1324.0" y="740.0" font-size="64" fill="#0b0b0b" font-weight="750" text-anchor="start">4 probes</text>
+<text x="1324.0" y="802.0" font-size="25" fill="#0b0b0b" font-weight="600" text-anchor="start">vial · air · ice · outlet</text>
+<text x="1324.0" y="840.0" font-size="21" fill="#52514e" font-weight="400" text-anchor="start">control, logging, alarms, app</text>
+</svg>

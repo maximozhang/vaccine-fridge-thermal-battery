@@ -1,0 +1,181 @@
+Battery-free outage mode: how much airflow and how much stored electrical energy does the add-on need?
+
+Reuses addon_sim.sim() unchanged, through its `overrides` hook.
+ALL parameters are ASSUMPTIONS; weather and outages are SYNTHETIC. Model results, not measurements. 
+
+Q1. Baseline design (0.6 W fan, 12 W/K per cassette, controller standby 0.15 W assumed)
+  case             scenario   vial in%  fan h worst outage Wh of which ctrl of which fan
+  Domestic, 2 cas  daily 12 h    100.0   44.7             9.7           1.8          7.9
+  Domestic, 2 cas  72 h           73.9   63.8            87.3          10.8         76.5
+  Domestic, 2 cas  random        100.0   42.7             9.7           1.4          8.3
+  Chest, 1 cas     daily 12 h    100.0   40.6             5.4           1.8          3.6
+  Chest, 1 cas     72 h           76.5   63.0            48.6          10.8         37.8
+  Chest, 1 cas     random        100.0   34.7             5.2           1.4          3.8
+  Chest, 3 cas     daily 12 h    100.0   13.9             6.0           1.8          4.2
+  Chest, 3 cas     72 h          100.0   15.3            38.3          10.8         27.5
+  Chest, 3 cas     random        100.0   12.5             6.2           1.4          4.8
+  Note: battery in the shipped design is 20 Wh per cassette. 'fan h' = fan-on hours in outages (7 days).
+
+Q2. Discharge airflow per cassette swept down from the baseline (fan power not yet applied)
+  case             W/K/cas   L/s scenario   vial in% min out lockout min  fan h switches
+  Domestic, 2 cas     12.0  10.0 daily 12 h    100.0     2.6           0   44.7       42
+  Domestic, 2 cas     12.0  10.0 72 h           73.9     2.6           0   63.8       11
+  Domestic, 2 cas     12.0  10.0 random        100.0     2.6           0   42.7       28
+  Domestic, 2 cas      8.0   6.7 daily 12 h    100.0     2.3           0   51.6       35
+  Domestic, 2 cas      8.0   6.7 72 h           73.8     2.3           0   66.4        7
+  Domestic, 2 cas      8.0   6.7 random        100.0     2.4           0   43.3       22
+  Domestic, 2 cas      6.0   5.0 daily 12 h    100.0     2.1           0   61.4       21
+  Domestic, 2 cas      6.0   5.0 72 h           74.0     2.2           0   67.9        5
+  Domestic, 2 cas      6.0   5.0 random        100.0     2.2           0   51.2       16
+  Domestic, 2 cas      4.0   3.3 daily 12 h    100.0     2.1           0   71.7        8
+  Domestic, 2 cas      4.0   3.3 72 h           74.2     2.1           0   70.8        1
+  Domestic, 2 cas      4.0   3.3 random        100.0     2.0           9   51.5       13
+  Domestic, 2 cas      3.0   2.5 daily 12 h    100.0     2.0          69   71.8        8
+  Domestic, 2 cas      3.0   2.5 72 h           65.3     2.3           0   70.8        1
+  Domestic, 2 cas      3.0   2.5 random         98.8     2.1           0   52.7       12
+  Domestic, 2 cas      2.0   1.7 daily 12 h     77.1     2.0         159   71.3        8
+  Domestic, 2 cas      2.0   1.7 72 h           56.3     2.5           0   70.8        1
+  Domestic, 2 cas      2.0   1.7 random         85.5     2.0           8   51.7       12
+  Domestic, 2 cas      1.0   0.8 daily 12 h     57.4     2.0         174   70.5        8
+  Domestic, 2 cas      1.0   0.8 72 h           54.6     2.4           0   70.8        1
+  Domestic, 2 cas      1.0   0.8 random         73.2     2.0           2   50.9       13
+
+  Chest, 1 cas        12.0  10.0 daily 12 h    100.0     2.7           0   40.6       28
+  Chest, 1 cas        12.0  10.0 72 h           76.5     2.7           0   63.0        9
+  Chest, 1 cas        12.0  10.0 random        100.0     2.7           0   34.7       20
+  Chest, 1 cas         8.0   6.7 daily 12 h    100.0     2.4           0   54.4       21
+  Chest, 1 cas         8.0   6.7 72 h           76.4     2.4           0   66.5        5
+  Chest, 1 cas         8.0   6.7 random        100.0     2.4           0   40.6       14
+  Chest, 1 cas         6.0   5.0 daily 12 h    100.0     2.2           0   56.0       20
+  Chest, 1 cas         6.0   5.0 72 h           76.4     2.2           0   68.5        3
+  Chest, 1 cas         6.0   5.0 random        100.0     2.3           0   43.5       11
+  Chest, 1 cas         4.0   3.3 daily 12 h    100.0     2.0           1   68.2        8
+  Chest, 1 cas         4.0   3.3 72 h           76.6     2.2           0   70.7        1
+  Chest, 1 cas         4.0   3.3 random        100.0     2.0          27   44.2       11
+  Chest, 1 cas         3.0   2.5 daily 12 h    100.0     2.0          97   66.9        8
+  Chest, 1 cas         3.0   2.5 72 h           70.0     2.4           0   70.7        1
+  Chest, 1 cas         3.0   2.5 random        100.0     2.1           0   44.2       11
+  Chest, 1 cas         2.0   1.7 daily 12 h     99.4     2.0         202   66.0        8
+  Chest, 1 cas         2.0   1.7 72 h           57.0     2.4           0   70.7        1
+  Chest, 1 cas         2.0   1.7 random         92.8     2.0          18   43.6       10
+  Chest, 1 cas         1.0   0.8 daily 12 h     66.3     2.0         241   64.8        8
+  Chest, 1 cas         1.0   0.8 72 h           56.8     2.3           0   70.7        1
+  Chest, 1 cas         1.0   0.8 random         84.3     2.2           0   45.3       10
+
+  Chest, 3 cas        12.0  10.0 daily 12 h    100.0     2.1           0   13.9       34
+  Chest, 3 cas        12.0  10.0 72 h          100.0     2.1           0   15.3       37
+  Chest, 3 cas        12.0  10.0 random        100.0     2.1           0   12.5       30
+  Chest, 3 cas         8.0   6.7 daily 12 h    100.0     2.0          20   15.7       40
+  Chest, 3 cas         8.0   6.7 72 h          100.0     2.0          20   17.2       40
+  Chest, 3 cas         8.0   6.7 random        100.0     2.0          14   12.8       31
+  Chest, 3 cas         6.0   5.0 daily 12 h    100.0     2.0          20   14.6       41
+  Chest, 3 cas         6.0   5.0 72 h          100.0     2.0          22   18.3       45
+  Chest, 3 cas         6.0   5.0 random        100.0     2.0          15   12.9       32
+  Chest, 3 cas         4.0   3.3 daily 12 h    100.0     2.0          28   17.0       56
+  Chest, 3 cas         4.0   3.3 72 h          100.0     2.0          30   21.7       60
+  Chest, 3 cas         4.0   3.3 random        100.0     2.0          17   14.1       39
+  Chest, 3 cas         3.0   2.5 daily 12 h    100.0     2.0          98   19.2       68
+  Chest, 3 cas         3.0   2.5 72 h          100.0     2.0          38   25.5       76
+  Chest, 3 cas         3.0   2.5 random        100.0     2.0          20   16.8       47
+  Chest, 3 cas         2.0   1.7 daily 12 h    100.0     2.0         224   26.4       87
+  Chest, 3 cas         2.0   1.7 72 h          100.0     2.0          45   36.1       90
+  Chest, 3 cas         2.0   1.7 random        100.0     2.0          22   22.4       49
+  Chest, 3 cas         1.0   0.8 daily 12 h    100.0     2.0         216   53.4       28
+  Chest, 3 cas         1.0   0.8 72 h          100.0     2.0           6   64.8       13
+  Chest, 3 cas         1.0   0.8 random        100.0     2.1           0   36.3       11
+
+Q2b. Low flow with more bypass (mixing) to keep outlet air above +2 C
+  Domestic, 2 cas   4.0 W/K bypass 0.35: 72 h vial in  74.2%, daily 100.0%, min outlet   2.1 C, lockout     0 min
+  Domestic, 2 cas   4.0 W/K bypass 0.50: 72 h vial in  66.9%, daily 100.0%, min outlet   3.1 C, lockout     0 min
+  Domestic, 2 cas   4.0 W/K bypass 0.65: 72 h vial in  58.2%, daily  94.9%, min outlet   4.6 C, lockout     0 min
+  Domestic, 2 cas   3.0 W/K bypass 0.35: 72 h vial in  65.3%, daily 100.0%, min outlet   2.3 C, lockout     0 min
+  Domestic, 2 cas   3.0 W/K bypass 0.50: 72 h vial in  59.5%, daily 100.0%, min outlet   3.6 C, lockout     0 min
+  Domestic, 2 cas   3.0 W/K bypass 0.65: 72 h vial in  54.2%, daily  63.7%, min outlet   4.5 C, lockout     0 min
+  Domestic, 2 cas   2.0 W/K bypass 0.35: 72 h vial in  56.3%, daily  77.1%, min outlet   2.5 C, lockout     0 min
+  Domestic, 2 cas   2.0 W/K bypass 0.50: 72 h vial in  54.2%, daily  64.4%, min outlet   3.5 C, lockout     0 min
+  Domestic, 2 cas   2.0 W/K bypass 0.65: 72 h vial in  54.5%, daily  58.9%, min outlet   4.5 C, lockout     0 min
+  Chest, 1 cas      4.0 W/K bypass 0.35: 72 h vial in  76.6%, daily 100.0%, min outlet   2.2 C, lockout     0 min
+  Chest, 1 cas      4.0 W/K bypass 0.50: 72 h vial in  72.5%, daily 100.0%, min outlet   3.2 C, lockout     0 min
+  Chest, 1 cas      4.0 W/K bypass 0.65: 72 h vial in  60.2%, daily 100.0%, min outlet   4.3 C, lockout     0 min
+  Chest, 1 cas      3.0 W/K bypass 0.35: 72 h vial in  70.0%, daily 100.0%, min outlet   2.4 C, lockout     0 min
+  Chest, 1 cas      3.0 W/K bypass 0.50: 72 h vial in  62.3%, daily 100.0%, min outlet   3.4 C, lockout     0 min
+  Chest, 1 cas      3.0 W/K bypass 0.65: 72 h vial in  56.8%, daily  74.8%, min outlet   4.3 C, lockout     0 min
+  Chest, 1 cas      2.0 W/K bypass 0.35: 72 h vial in  57.0%, daily  99.4%, min outlet   2.4 C, lockout     0 min
+  Chest, 1 cas      2.0 W/K bypass 0.50: 72 h vial in  56.8%, daily  74.7%, min outlet   3.3 C, lockout     0 min
+  Chest, 1 cas      2.0 W/K bypass 0.65: 72 h vial in  56.7%, daily  69.1%, min outlet   4.3 C, lockout     0 min
+  Chest, 3 cas      4.0 W/K bypass 0.35: 72 h vial in 100.0%, daily 100.0%, min outlet   2.0 C, lockout    30 min
+  Chest, 3 cas      4.0 W/K bypass 0.50: 72 h vial in 100.0%, daily 100.0%, min outlet   2.1 C, lockout     0 min
+  Chest, 3 cas      4.0 W/K bypass 0.65: 72 h vial in 100.0%, daily 100.0%, min outlet   2.7 C, lockout     0 min
+  Chest, 3 cas      3.0 W/K bypass 0.35: 72 h vial in 100.0%, daily 100.0%, min outlet   2.0 C, lockout    38 min
+  Chest, 3 cas      3.0 W/K bypass 0.50: 72 h vial in 100.0%, daily 100.0%, min outlet   2.1 C, lockout     0 min
+  Chest, 3 cas      3.0 W/K bypass 0.65: 72 h vial in 100.0%, daily 100.0%, min outlet   2.9 C, lockout     0 min
+  Chest, 3 cas      2.0 W/K bypass 0.35: 72 h vial in 100.0%, daily 100.0%, min outlet   2.0 C, lockout    45 min
+  Chest, 3 cas      2.0 W/K bypass 0.50: 72 h vial in 100.0%, daily 100.0%, min outlet   2.2 C, lockout     0 min
+  Chest, 3 cas      2.0 W/K bypass 0.65: 72 h vial in 100.0%, daily 100.0%, min outlet   3.3 C, lockout     0 min
+
+Q3. Worst single-outage FAN energy per architecture (72 h outage case; controller excluded)
+    Affinity law P = 0.6 W x f^3 per cassette; 'floor' = assumed minimum real motor power.
+  case             W/K/cas     f P ideal mW Wh ideal Wh floor 30 mW Wh floor 80 mW
+  Domestic, 2 cas     12.0  1.00      600.0    76.50          76.50          76.50
+  Domestic, 2 cas      8.0  0.67      177.8    23.61          23.61          23.61
+  Domestic, 2 cas      6.0  0.50       75.0    10.19          10.19          10.87
+  Domestic, 2 cas      4.0  0.33       22.2     3.15           4.25          11.33
+  Domestic, 2 cas      3.0  0.25        9.4     1.33           4.25          11.33
+  Domestic, 2 cas      2.0  0.17        2.8     0.39           4.25          11.33
+  Domestic, 2 cas      1.0  0.08        0.3     0.05           4.25          11.33
+
+  Chest, 1 cas        12.0  1.00      600.0    37.80          37.80          37.80
+  Chest, 1 cas         8.0  0.67      177.8    11.82          11.82          11.82
+  Chest, 1 cas         6.0  0.50       75.0     5.14           5.14           5.48
+  Chest, 1 cas         4.0  0.33       22.2     1.57           2.12           5.65
+  Chest, 1 cas         3.0  0.25        9.4     0.66           2.12           5.65
+  Chest, 1 cas         2.0  0.17        2.8     0.20           2.12           5.65
+  Chest, 1 cas         1.0  0.08        0.3     0.02           2.12           5.65
+
+  Chest, 3 cas        12.0  1.00      600.0    27.45          27.45          27.45
+  Chest, 3 cas         8.0  0.67      177.8     9.16           9.16           9.16
+  Chest, 3 cas         6.0  0.50       75.0     4.13           4.13           4.40
+  Chest, 3 cas         4.0  0.33       22.2     1.44           1.95           5.20
+  Chest, 3 cas         3.0  0.25        9.4     0.72           2.29           6.12
+  Chest, 3 cas         2.0  0.17        2.8     0.30           3.25           8.66
+  Chest, 3 cas         1.0  0.08        0.3     0.07           5.84          15.56
+
+Q4. Worst single-outage ELECTRICAL budget (controller + air mover), 72 h outage, hot climate
+  architecture                       case             72 h vial in% daily vial in% min out worst Wh
+  Today: 0.6 W fan, 150 mW ctrl      Domestic, 2 cas           73.9          100.0     2.6    87.30
+  Today: 0.6 W fan, 150 mW ctrl      Chest, 1 cas              76.5          100.0     2.7    48.60
+  Today: 0.6 W fan, 150 mW ctrl      Chest, 3 cas             100.0          100.0     2.1    38.25
+
+  Same fan, 5 mW low-power ctrl      Domestic, 2 cas           73.9          100.0     2.6    76.86
+  Same fan, 5 mW low-power ctrl      Chest, 1 cas              76.5          100.0     2.7    38.16
+  Same fan, 5 mW low-power ctrl      Chest, 3 cas             100.0          100.0     2.1    27.81
+
+  Half-speed fan, 5 mW ctrl          Domestic, 2 cas           75.1          100.0     2.1    10.51
+  Half-speed fan, 5 mW ctrl          Chest, 1 cas              77.3          100.0     2.2     5.50
+  Half-speed fan, 5 mW ctrl          Chest, 3 cas             100.0          100.0     2.0     4.32
+
+  Third-speed fan, 5 mW ctrl         Domestic, 2 cas           75.6          100.0     2.0     4.60
+  Third-speed fan, 5 mW ctrl         Chest, 1 cas              77.8          100.0     2.1     2.48
+  Third-speed fan, 5 mW ctrl         Chest, 3 cas             100.0          100.0     2.0     2.18
+
+  Natural draft + latching damper    Domestic, 2 cas           70.2          100.0     2.2     0.36
+  Natural draft + latching damper    Chest, 1 cas              78.2          100.0     2.3     0.36
+  Natural draft + latching damper    Chest, 3 cas             100.0          100.0     2.0     0.43
+
+  Natural draft, larger duct         Domestic, 2 cas           75.7          100.0     2.0     0.36
+  Natural draft, larger duct         Chest, 1 cas              77.8          100.0     2.1     0.36
+  Natural draft, larger duct         Chest, 3 cas             100.0          100.0     2.0     0.41
+
+Storage check (ASSUMED: EDLC ~5 Wh/kg cell-level, 89% usable to 0.9 V, 85% converter efficiency)
+  Today: 0.6 W fan, 150 mW ctrl      Domestic, 2 cas : needs  87.30 Wh delivered -> 115.40 Wh rated -> about  23080 g of EDLC cells
+  Today: 0.6 W fan, 150 mW ctrl      Chest, 1 cas    : needs  48.60 Wh delivered ->  64.24 Wh rated -> about  12849 g of EDLC cells
+  Same fan, 5 mW low-power ctrl      Domestic, 2 cas : needs  76.86 Wh delivered -> 101.60 Wh rated -> about  20320 g of EDLC cells
+  Same fan, 5 mW low-power ctrl      Chest, 1 cas    : needs  38.16 Wh delivered ->  50.44 Wh rated -> about  10089 g of EDLC cells
+  Half-speed fan, 5 mW ctrl          Domestic, 2 cas : needs  10.51 Wh delivered ->  13.89 Wh rated -> about   2779 g of EDLC cells
+  Half-speed fan, 5 mW ctrl          Chest, 1 cas    : needs   5.50 Wh delivered ->   7.27 Wh rated -> about   1453 g of EDLC cells
+  Third-speed fan, 5 mW ctrl         Domestic, 2 cas : needs   4.60 Wh delivered ->   6.07 Wh rated -> about   1215 g of EDLC cells
+  Third-speed fan, 5 mW ctrl         Chest, 1 cas    : needs   2.48 Wh delivered ->   3.28 Wh rated -> about    656 g of EDLC cells
+  Natural draft + latching damper    Domestic, 2 cas : needs   0.36 Wh delivered ->   0.48 Wh rated -> about     95 g of EDLC cells
+  Natural draft + latching damper    Chest, 1 cas    : needs   0.36 Wh delivered ->   0.48 Wh rated -> about     95 g of EDLC cells
+  Natural draft, larger duct         Domestic, 2 cas : needs   0.36 Wh delivered ->   0.48 Wh rated -> about     95 g of EDLC cells
+  Natural draft, larger duct         Chest, 1 cas    : needs   0.36 Wh delivered ->   0.48 Wh rated -> about     95 g of EDLC cells

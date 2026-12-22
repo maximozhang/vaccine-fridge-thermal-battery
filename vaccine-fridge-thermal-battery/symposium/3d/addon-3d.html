@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cold Cassette Add-on 3D</title>
+<style>
+  :root { --bg:#f3f4f1; --ink:#16202a; --panel:#ffffff; --line:#d3d8dc; --accent:#2a78d6; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#191a19; --ink:#eef0ee; --panel:#232523; --line:#3a3d3a; } }
+  :root[data-theme="dark"] { --bg:#191a19; --ink:#eef0ee; --panel:#232523; --line:#3a3d3a; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Inter, Arial, sans-serif; overflow:hidden; }
+  #vp { position:fixed; inset:0; }
+  #leaders { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
+  #tags { position:fixed; inset:0; pointer-events:none; z-index:3; }
+  .lbl { position:absolute; transform:translate(-50%,-50%); font-size:19px; font-weight:650; color:#16202a;
+    background:rgba(255,255,255,.96); border:1px solid #c4ccd3; border-radius:8px; padding:7px 12px; white-space:nowrap;
+    box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .lbl small { display:block; font-weight:450; color:#4f5a64; font-size:15.5px; margin-top:2px; }
+  .lbl.new { border-left:6px solid #2a78d6; } .lbl.old { border-left:6px solid #9aa3ad; }
+  .lbl.warm { border-left:6px solid #eb6834; } .lbl.cold { border-left:6px solid #2a78d6; } .lbl.ref { border-left:6px solid #1baf7a; }
+  #ui { position:fixed; top:12px; left:12px; right:12px; display:flex; flex-wrap:wrap; gap:6px; z-index:5; }
+  #ui button { font:inherit; font-size:14px; padding:7px 11px; border-radius:7px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; }
+  #ui button.on { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+  #legend { position:fixed; left:28px; bottom:24px; z-index:5; background:rgba(255,255,255,.96); border:1px solid #c4ccd3; border-radius:8px;
+    padding:11px 15px; font-size:16px; color:#16202a; display:grid; grid-template-columns:auto auto; gap:7px 24px; }
+  #legend span { display:inline-flex; align-items:center; gap:8px; }
+  #legend i { width:20px; height:11px; border-radius:3px; display:inline-block; border:1px solid rgba(0,0,0,.12); }
+  #cap { position:fixed; right:28px; bottom:24px; z-index:5; font-size:15px; color:#4f5a64; background:rgba(255,255,255,.92); padding:7px 11px; border-radius:6px; max-width:54ch; text-align:right; }
+  body.shot #ui { display:none; }
+  @media (max-width:640px) { .lbl { font-size:12px; padding:4px 7px; } .lbl small { font-size:10.5px; } #legend { font-size:11px; left:10px; bottom:10px; } #cap { display:none; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="vp"></div><svg id="leaders"></svg><div id="tags"></div><div id="ui"></div><div id="legend"></div><div id="cap"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// Concept geometry for the add-on: smart controller + fan-switched cold cassette. Units: metres, Y up.
+// Dimensions are design targets (addon-design.md); nothing here is a built prototype.
+const P = new URLSearchParams(location.search);
+const SHOT = P.has('shot');
+if (SHOT) { document.body.classList.add('shot'); document.documentElement.dataset.theme = 'light'; }
+const VIEWS = ['hero', 'cassette', 'charge', 'outage', 'controller', 'chest'];
+let view = VIEWS.includes(P.get('view')) ? P.get('view') : 'hero';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(SHOT ? 1 : Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+document.getElementById('vp').appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3f4f1);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.005, 80);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = !SHOT;
+const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(2.5, 6, 4.5); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -2.5, right: 2.5, top: 2.5, bottom: -2.5, near: 0.5, far: 15 });
+sun.shadow.bias = -0.0004; scene.add(sun); scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c0c6, 0.35));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.17 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const grid = new THREE.GridHelper(10, 40, 0xd6d9d5, 0xe5e7e3); grid.position.y = 0.001; scene.add(grid);
+const world = new THREE.Group(); scene.add(world);
+
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.5, ...o });
+const M = {
+  shell: std(0xf2f3f2, { roughness: 0.45 }), liner: std(0xd9dee2, { roughness: 0.6 }), dark: std(0x2c3238, { roughness: 0.55 }),
+  newShell: std(0xd7e5f6, { roughness: 0.4 }), band: std(0x2a78d6, { roughness: 0.45 }), rubber: std(0x23272b, { roughness: 0.8 }),
+  frost: std(0xe8eef3, { roughness: 0.35, metalness: 0.35 }), alu: std(0xb8bec4, { roughness: 0.35, metalness: 0.8 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xdfeaf0, roughness: 0.05, transparent: true, opacity: 0.35 }),
+  ice: new THREE.MeshPhysicalMaterial({ color: 0xcfe3f5, roughness: 0.25, clearcoat: 0.6 }),
+  water: new THREE.MeshPhysicalMaterial({ color: 0x4f8fd0, roughness: 0.15, clearcoat: 0.8 }),
+  fin: std(0xc9d3dc, { roughness: 0.3, metalness: 0.7 }), foam: std(0xe8d49b, { roughness: 0.95 }),
+  screen: std(0x10161c, { roughness: 0.2 }), copper: std(0xb87333, { roughness: 0.35, metalness: 0.9 }),
+  carton: [0xf7f7f5, 0xbcd6f2, 0xf3cdb4, 0xbfe6d3].map(c => std(c, { roughness: 0.7 })),
+  vial: std(0xfafafa, { roughness: 0.3 }), cap: std(0x2a78d6, { roughness: 0.4 }), wall: std(0xe9e7e1, { roughness: 0.9 }),
+  warm: std(0xeb6834, { emissive: 0xeb6834, emissiveIntensity: 0.35, roughness: 0.4 }),
+  cold: std(0x2a78d6, { emissive: 0x2a78d6, emissiveIntensity: 0.35, roughness: 0.4 }),
+  refrig: std(0x1baf7a, { emissive: 0x1baf7a, emissiveIntensity: 0.35, roughness: 0.4 }),
+  led: std(0x1baf7a, { emissive: 0x1baf7a, emissiveIntensity: 1.2 }),
+};
+
+function box(w, h, d, mat, x = 0, y = 0, z = 0, parent = world, r = 0) {
+  const g = r > 0 ? new RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d);
+  const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+}
+function cyl(r, h, mat, x, y, z, parent = world, axis = 'y', seg = 32) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), mat);
+  if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'z') m.rotation.x = Math.PI / 2;
+  m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m;
+}
+function tube(points, r, mat, parent = world) {
+  const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.2);
+  const m = new THREE.Mesh(new THREE.TubeGeometry(c, 90, r, 12, false), mat); m.castShadow = true; parent.add(m); return c;
+}
+function flow(points, mat, r = 0.008, parent = world) {
+  const c = tube(points, r, mat, parent); const end = c.getPointAt(1), tan = c.getTangentAt(1);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(r * 3, r * 7.5, 24), mat);
+  cone.position.copy(end).addScaledVector(tan, r * 3); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan); parent.add(cone);
+}
+function fanGrille(x, y, z, r, axis, parent = world) {
+  cyl(r, 0.006, M.dark, x, y, z, parent, axis, 40);
+  for (let i = 0; i < 3; i++) { const b = box(r * 1.8, 0.004, 0.006, M.alu, x, y, z, parent); if (axis === 'z') { b.rotation.z = i * Math.PI / 3; b.position.z += 0.004; } else { b.rotation.y = i * Math.PI / 3; b.position.y += 0.004; b.rotation.x = Math.PI / 2; } }
+}
+function screenTex(lines) {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const g = cv.getContext('2d');
+  g.fillStyle = '#0d1a26'; g.fillRect(0, 0, 512, 256);
+  g.fillStyle = '#e8f1fa'; g.font = '700 96px Segoe UI, Arial'; g.fillText(lines[0], 26, 110);
+  g.fillStyle = '#7fc8a9'; g.font = '600 40px Segoe UI, Arial'; g.fillText(lines[1], 28, 175);
+  g.fillStyle = '#9fb7cc'; g.font = '500 32px Segoe UI, Arial'; g.fillText(lines[2], 28, 225);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({ map: t });
+}
+
+// labels in screen space
+const tags = document.getElementById('tags'), leaders = document.getElementById('leaders'); let LABELS = [];
+function label(text, sub, anchor, sx, sy, cls = '') {
+  const el = document.createElement('div'); el.className = 'lbl ' + cls; el.innerHTML = text + (sub ? `<small>${sub}</small>` : '');
+  tags.appendChild(el); LABELS.push({ el, anchor: new THREE.Vector3(...anchor), sx, sy });
+}
+function drawLabels() {
+  const W = innerWidth, H = innerHeight; let svg = '';
+  for (const L of LABELS) {
+    L.el.style.left = (L.sx * W) + 'px'; L.el.style.top = (L.sy * H) + 'px';
+    const p = L.anchor.clone().project(camera); const ax = (p.x + 1) / 2 * W, ay = (1 - p.y) / 2 * H; const r = L.el.getBoundingClientRect();
+    const ex = Math.min(Math.max(ax, r.left), r.right), ey = Math.min(Math.max(ay, r.top), r.bottom);
+    svg += `<line x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}" stroke="#3d4952" stroke-width="1.6"/><circle cx="${ax}" cy="${ay}" r="4.5" fill="#fff" stroke="#3d4952" stroke-width="2"/>`;
+  }
+  leaders.innerHTML = svg;
+}
+function clearWorld() { while (world.children.length) world.remove(world.children[0]); LABELS = []; tags.innerHTML = ''; }
+function fit(dir, fill = 1.0, shift = [0, 0, 0], obj = world) {
+  const s = new THREE.Box3().setFromObject(obj).getBoundingSphere(new THREE.Sphere()); const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
+  const dist = s.radius / Math.sin(Math.min(fov, Math.atan(Math.tan(fov) * camera.aspect))) * fill; const t = s.center.clone().add(new THREE.Vector3(...shift));
+  camera.position.copy(t).addScaledVector(new THREE.Vector3(...dir).normalize(), dist); controls.target.copy(t); controls.update();
+}
+
+// ---------------------------------------------------------------- cassette (6 kg water, fan-switched)
+// Outside 0.20 W x 0.17 H x 0.30 D. Top: charge fan + rubber collar to the evaporator. Front: discharge fan, bypass slot, diffuser.
+const CW = 0.20, CH = 0.17, CD = 0.30;
+function cassette(x, y, z, { cut = false, frozen = 0.8, explode = 0, parent = world } = {}) {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  const e = explode;
+  // insulated shell (two halves when exploded)
+  const t = 0.02;
+  box(CW, t, CD, M.newShell, 0, t / 2 - e * 0.10, 0, g);                       // floor
+  box(t, CH, CD, M.newShell, -CW / 2 + t / 2 - e * 0.12, CH / 2, 0, g);           // left
+  box(CW, CH, t, M.newShell, 0, CH / 2, -CD / 2 + t / 2 - e * 0.10, g);           // back
+  if (!cut) {
+    box(t, CH, CD, M.newShell, CW / 2 - t / 2 + e * 0.12, CH / 2, 0, g);          // right
+    box(CW, t, CD, M.newShell, 0, CH - t / 2 + e * 0.30, 0, g);                   // top
+    box(CW, CH, t, M.newShell, 0, CH / 2, CD / 2 - t / 2 + e * 0.22, g);          // front
+  } else {
+    box(CW, t, CD * 0.45, M.newShell, 0, CH - t / 2, -CD * 0.275, g);
+    box(t - 0.004, CH - 0.04, 0.004, M.foam, -CW / 2 + t / 2, CH / 2, CD / 2 - 0.002, g);
+  }
+  { const by = 0.035 - e * 0.10, bt = 0.004;                                    // blue band (thin ring)
+    box(CW + 2 * bt, 0.012, bt, M.band, 0, by, -CD / 2 - bt / 2, g); box(bt, 0.012, CD, M.band, -CW / 2 - bt / 2, by, 0, g);
+    if (!cut) { box(bt, 0.012, CD, M.band, CW / 2 + bt / 2, by, 0, g); box(CW + 2 * bt, 0.012, bt, M.band, 0, by, CD / 2 + bt / 2, g); } }
+  // inner water container with fins
+  const wy = 0.025 + e * 0.20, wh = 0.085;
+  const wc = new THREE.Group(); g.add(wc); wc.position.y = wy;
+  box(CW - 0.05, wh, CD - 0.08, frozen > 0.5 ? M.ice : M.water, 0, wh / 2, -0.01, wc, 0.008);
+  for (let i = 0; i < 7; i++) box(0.003, 0.04, CD - 0.09, M.fin, -0.06 + i * 0.02, wh + 0.02, -0.01, wc);
+  // top: charge fan + collar to evaporator
+  const ty = CH + e * 0.30;
+  fanGrille(0.0, ty + 0.004, -0.06, 0.03, 'y', g);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.008, 12, 40), M.rubber); collar.rotation.x = Math.PI / 2; collar.position.set(0, ty + 0.01, -0.06); g.add(collar);
+  // front: discharge fan, bypass slot, diffuser louvres, LED, probe port
+  const fz = CD / 2 + 0.003 + e * 0.22;
+  if (cut) box(CW, CH, 0.004, M.glass, 0, CH / 2, CD / 2 - 0.002, g);
+  {
+    fanGrille(-0.04, 0.07, fz, 0.03, 'z', g);
+    box(0.05, 0.012, 0.004, M.dark, 0.055, 0.115, fz, g);                       // bypass slot
+    for (let i = 0; i < 4; i++) box(0.06, 0.004, 0.006, M.alu, 0.055, 0.045 + i * 0.012, fz + 0.002, g);  // diffuser
+    box(0.008, 0.008, 0.004, M.led, 0.08, 0.145, fz, g);
+    cyl(0.006, 0.01, M.rubber, -0.08, 0.145, fz, g, 'z');
+  }
+  return g;
+}
+
+// ---------------------------------------------------------------- smart controller
+function controller(x, y, z, ry = 0, parent = world, big = false) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g);
+  box(0.16, 0.10, 0.05, M.newShell, 0, 0.05, 0, g, 0.01);
+  box(0.162, 0.012, 0.052, M.band, 0, 0.012, 0, g);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.085, 0.043), screenTex(['5.0 °C', '31 h cold left', 'grid OK · 2 cassettes']));
+  scr.position.set(-0.025, 0.06, 0.0256); g.add(scr);
+  for (let i = 0; i < 2; i++) cyl(0.006, 0.006, M.dark, 0.045 + i * 0.022, 0.06, 0.027, g, 'z');
+  box(0.006, 0.006, 0.003, M.led, 0.06, 0.085, 0.026, g);
+  // socket face (side) and plug cord
+  box(0.004, 0.05, 0.035, M.dark, 0.081, 0.05, 0, g);
+  return g;
+}
+function vialBottle(x, y, z, parent = world) {
+  cyl(0.02, 0.06, M.vial, x, y + 0.03, z, parent); cyl(0.012, 0.012, M.cap, x, y + 0.066, z, parent);
+}
+function cartons(x0, y, z0, nx, nz, parent = world) {
+  let k = 0;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) box(0.085, 0.07, 0.10, M.carton[(k++) % 4], x0 + i * 0.095, y + 0.035, z0 + j * 0.11, parent, 0.005);
+}
+
+// ---------------------------------------------------------------- domestic single-door fridge
+const UW = 0.60, UH = 1.45, UD = 0.62, UT = 0.05;
+function domestic({ doorOpen = true, cut = false } = {}) {
+  const yb = 0.03;
+  box(UW, UT, UD, M.shell, 0, yb + UT / 2, 0);                                     // floor
+  box(UW, UT, UD, M.shell, 0, yb + UH - UT / 2, 0);                               // top
+  box(UW, UH, UT, M.shell, 0, yb + UH / 2, -UD / 2 + UT / 2);                    // back
+  box(UT, UH, UD, M.shell, -UW / 2 + UT / 2, yb + UH / 2, 0);                    // left
+  if (!cut) box(UT, UH, UD, M.shell, UW / 2 - UT / 2, yb + UH / 2, 0);           // right
+  box(UW - 2 * UT, UH - 2 * UT, 0.004, M.liner, 0, yb + UH / 2, -UD / 2 + UT + 0.002);
+  box(UW - 0.06, 0.03, 0.02, M.dark, 0, 0.018, UD / 2 - 0.02);
+  // door
+  const door = new THREE.Group(); door.position.set(UW / 2, yb, UD / 2); world.add(door);
+  box(UW, UH - 0.01, 0.05, M.shell, -UW / 2, UH / 2, 0.025, door, 0.01);
+  box(0.022, 0.30, 0.03, M.alu, -UW + 0.06, UH * 0.62, 0.065, door, 0.008);
+  for (let i = 0; i < 3; i++) box(UW - 0.12, 0.012, 0.08, M.liner, -UW / 2, 0.35 + i * 0.35, -0.04, door);
+  door.rotation.y = doorOpen ? -1.75 : 0;
+  // evaporator ice box (top), shelves
+  const ib = { w: 0.46, h: 0.12, d: 0.42, y: yb + UH - UT - 0.07 };
+  box(ib.w, ib.h, ib.d, M.frost, 0, ib.y, -0.04, world, 0.006);
+  box(ib.w - 0.02, ib.h - 0.03, 0.006, M.glass, 0, ib.y, -0.04 + ib.d / 2 + 0.004);
+  copperLines();
+  const shelves = [1.08, 0.74, 0.42];
+  for (const s of shelves) box(UW - 2 * UT - 0.01, 0.008, UD - UT - 0.06, M.glass, 0, yb + s, 0);
+  return { ib, shelves: shelves.map(s => yb + s + 0.004), yb };
+}
+function copperLines() {
+  tube([[0.18, 1.38, -0.30], [0.22, 1.2, -0.33], [0.22, 0.25, -0.33], [0.15, 0.12, -0.33]], 0.005, M.copper);
+  box(0.16, 0.14, 0.14, M.dark, 0.10, 0.12, -0.38, world, 0.02);   // host compressor (rear)
+}
+
+// ---------------------------------------------------------------- views
+function legend(items) { document.getElementById('legend').innerHTML = items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join(''); }
+const C = { blue: '#2a78d6', gray: '#b9c0c6', orange: '#eb6834', aqua: '#1baf7a', ice: '#cfe3f5', water: '#4f8fd0' };
+function build(v) {
+  clearWorld(); view = v; const cap = document.getElementById('cap');
+  if (v === 'hero') {
+    const f = domestic({ doorOpen: true });
+    const ytop = f.shelves[0];
+    const cA = cassette(-0.105, ytop, -0.04), cB = cassette(0.105, ytop, -0.04);
+    vialBottle(0.15, f.shelves[1], 0.12); cartons(-0.20, f.shelves[1], -0.12, 3, 2); cartons(-0.20, f.shelves[2], -0.12, 4, 2);
+    controller(-0.12, f.yb + UH, 0.16, 0);
+    // probe bundle over the door gasket, power cords
+    tube([[-0.06, f.yb + UH + 0.04, 0.18], [-0.02, f.yb + UH + 0.02, 0.33], [0.0, f.yb + UH - 0.12, 0.32], [0.0, ytop + 0.20, 0.16], [0.1, ytop + 0.12, 0.13]], 0.004, M.rubber);
+    tube([[0.0, ytop + 0.20, 0.16], [0.12, f.shelves[1] + 0.12, 0.14], [0.15, f.shelves[1] + 0.06, 0.12]], 0.003, M.rubber);
+    tube([[-0.04, f.yb + UH + 0.05, 0.16], [-0.05, f.yb + UH + 0.05, -0.20], [-0.05, f.yb + UH + 0.02, -0.34], [-0.10, 0.5, -0.40], [-0.20, 0.30, -0.55]], 0.005, M.rubber);
+    box(0.08, 0.12, 0.03, M.shell, -0.20, 0.30, -0.58, world, 0.008);  // wall socket
+    fit([0.55, 0.30, 1.25], 0.70, [0.02, 0.30, 0]);
+    label('Smart controller', 'fridge plugs into it; screen, alarm, battery, app', [-0.12, f.yb + UH + 0.08, 0.18], 0.22, 0.10, 'new');
+    label('Cold cassettes (×2)', '6 kg water each; frozen by the fridge itself', [0.105, ytop + 0.12, 0.11], 0.83, 0.30, 'new');
+    label('Fridge cold plate (ice box)', 'charges the cassettes through a sealed collar', [0.18, f.yb + UH - 0.12, 0.12], 0.80, 0.13, 'old');
+    label('Vial probe in glycol', 'controls on product temperature', [0.15, f.shelves[1] + 0.05, 0.13], 0.82, 0.52, 'new');
+    label('Ordinary domestic fridge', 'unchanged; compressor now run by the controller', [-0.25, 0.80, 0.30], 0.18, 0.80, 'old');
+    legend([[C.blue, 'New: add-on kit'], [C.gray, 'Existing fridge']]);
+    cap.textContent = 'Add-on fitted to an ordinary single-door fridge. Concept model, not a built prototype.';
+  }
+  if (v === 'cassette') {
+    const g = cassette(0, 0.12, 0, { explode: 1, frozen: 1 });
+    fit([0.9, 0.55, 1.25], 1.05, [0, 0.0, 0]);
+    label('Charge fan + sealed collar', 'pulls air from the fridge cold plate; fridge power only', [0, 0.12 + CH + 0.31, -0.06], 0.50, 0.10, 'ref');
+    label('Insulated shell, 20 mm', 'fans off = ice sealed from everything', [-CW / 2 - 0.12, 0.12 + CH / 2, 0], 0.15, 0.30, 'new');
+    label('6 kg water in a finned container', '0.47 kWh_th of cold (~24 h on a chest fridge at 43 °C)', [0.0, 0.12 + 0.17, -0.0], 0.17, 0.62, 'new');
+    label('Discharge fan + bypass + diffuser', 'battery-powered in outages; pulses at full speed', [-0.04, 0.12 + 0.07, CD / 2 + 0.22], 0.82, 0.70, 'cold');
+    label('Outlet probe port', 'freeze lockout below +2 °C', [-0.08, 0.12 + 0.145, CD / 2 + 0.22], 0.83, 0.45, 'cold');
+    legend([[C.blue, 'Add-on parts'], [C.ice, 'Ice'], [C.aqua, 'Charging path'], [C.blue, 'Discharge path']]);
+    cap.textContent = 'Exploded cold cassette. About 11 L outside, 6 L of water inside. Concept model.';
+  }
+  if (v === 'charge' || v === 'outage') {
+    const chg = v === 'charge';
+    box(0.62, 0.008, 0.56, M.glass, 0, -0.004, 0.06);                                // fridge shelf
+    box(0.62, 0.42, 0.006, M.liner, 0, 0.12, -0.24);                                  // fridge back liner
+    const iy = CH + 0.075;                                                           // fridge ice box (evaporator)
+    box(0.40, 0.07, 0.26, chg ? M.frost : M.liner, 0, iy - 0.015, -0.09, world, 0.006);
+    cassette(0, 0, 0, { cut: true, frozen: chg ? 0.3 : 1 });
+    cartons(-0.30, 0.0, 0.10, 1, 2);
+    if (chg) {
+      flow([[0.0, iy - 0.04, -0.07], [0.0, CH + 0.06, -0.065], [0.0, CH + 0.015, -0.06]], M.refrig, 0.008);
+      flow([[0.0, 0.135, -0.05], [0.01, 0.135, 0.04], [0.02, 0.135, 0.11]], M.refrig, 0.008);
+      flow([[0.04, 0.15, 0.12], [0.06, CH + 0.03, 0.10], [0.07, iy - 0.045, 0.06]], M.refrig, 0.008);
+      fit([0.85, 0.30, 1.2], 0.92, [0.0, -0.01, 0]);
+      label('Fridge compressor running', 'its own cold plate at about −12 °C', [0.15, iy + 0.03, 0.10], 0.24, 0.12, 'old');
+      label('Charge fan ON + sealed collar', 'air loops between the cold plate and the ice fins', [0.0, CH + 0.04, -0.065], 0.80, 0.16, 'ref');
+      label('Ice forming on the fins', 'controller stops at −2 °C: no deep subcooling', [0.02, 0.135, 0.06], 0.80, 0.52, 'ref');
+      label('Discharge fan OFF', 'no cold reaches the vaccines from the ice', [-0.04, 0.07, CD / 2], 0.22, 0.80, 'old');
+      label('Cooling the fridge always comes first', 'charging pauses if the vial probe passes +6 °C', [-0.30, 0.07, 0.12], 0.17, 0.58, 'new');
+      legend([[C.aqua, 'Charging air loop'], [C.ice, 'Frozen'], [C.water, 'Still liquid'], [C.gray, 'Existing fridge']]);
+      cap.textContent = 'Grid on: the fridge\'s own compressor refreezes the cassette. Side and front cut away. Concept model.';
+    } else {
+      flow([[0.30, 0.12, 0.02], [0.20, 0.12, 0.02], [0.08, 0.125, 0.02]], M.warm, 0.009);
+      flow([[0.055, 0.115, CD / 2 + 0.10], [0.055, 0.115, CD / 2 + 0.02]], M.warm, 0.006);
+      flow([[-0.04, 0.07, CD / 2 + 0.01], [-0.04, 0.06, CD / 2 + 0.10], [-0.03, 0.02, CD / 2 + 0.20]], M.cold, 0.010);
+      fit([0.85, 0.30, 1.2], 0.92, [0.0, -0.01, 0]);
+      label('Power cut: compressor off', 'controller runs on its battery', [0.15, iy + 0.03, 0.10], 0.24, 0.12, 'old');
+      label('Warm cabinet air in', '', [0.20, 0.12, 0.02], 0.82, 0.20, 'warm');
+      label('Bypass slot mixes cabinet air', 'outlet never below +2 °C (freeze lockout, P4)', [0.055, 0.115, CD / 2 + 0.06], 0.82, 0.46, 'warm');
+      label('Discharge fan pulses at full speed', 'on above +6 °C, off below +4.5 °C (vial probe)', [-0.04, 0.05, CD / 2 + 0.12], 0.24, 0.80, 'cold');
+      label('Charge fan OFF', 'cold plate warm, path sealed', [0.0, CH + 0.01, -0.06], 0.24, 0.36, 'old');
+      legend([[C.orange, 'Warm air in'], [C.blue, 'Cold air out'], [C.ice, 'Ice'], [C.gray, 'Existing fridge']]);
+      cap.textContent = 'Outage: the controller meters cold from the ice into the fridge. Side and front cut away. Concept model.';
+    }
+  }
+  if (v === 'controller') {
+    controller(0, 0.0, 0, -0.35, world, true);
+    // probe leads + glycol vial + plug
+    tube([[0.06, 0.02, 0.0], [0.15, 0.0, 0.05], [0.26, 0.0, 0.10]], 0.003, M.rubber);
+    tube([[0.06, 0.03, -0.01], [0.16, 0.0, -0.06], [0.28, 0.0, -0.08]], 0.003, M.rubber);
+    tube([[0.05, 0.04, -0.02], [0.12, 0.0, -0.14], [0.22, 0.0, -0.20]], 0.003, M.rubber);
+    tube([[0.04, 0.05, 0.0], [0.10, 0.0, 0.15], [0.18, 0.0, 0.24]], 0.003, M.rubber);
+    vialBottle(0.30, 0.0, 0.12);
+    for (const [px, pz] of [[0.28, -0.08], [0.22, -0.20], [0.18, 0.24]]) cyl(0.004, 0.04, M.alu, px + 0.02, 0.004, pz, world, 'x');
+    tube([[-0.08, 0.04, 0.0], [-0.16, 0.0, 0.02], [-0.30, 0.0, 0.0]], 0.005, M.rubber); box(0.04, 0.03, 0.025, M.dark, -0.32, 0.015, 0.0);
+    fit([0.35, 0.55, 1.0], 0.85, [0.0, 0.0, 0]);
+    label('Display', 'temperature, hours of cold left, alarms', [-0.03, 0.06, 0.03], 0.18, 0.16, 'new');
+    label('P1 vial probe (glycol)', 'controls on product temperature', [0.30, 0.05, 0.12], 0.84, 0.24, 'new');
+    label('P2 air · P3 ice core · P4 outlet', 'freeze lockout + charge control', [0.24, 0.0, -0.14], 0.84, 0.50, 'new');
+    label('Inside: ESP32 MCU, 16 A relay, battery', 'voltage protection, 60-day log, Bluetooth/Wi-Fi', [0.0, 0.05, -0.02], 0.20, 0.78, 'new');
+    label('Mains in / fridge out', '', [-0.30, 0.01, 0.0], 0.16, 0.48, 'old');
+    legend([[C.blue, 'Add-on parts'], [C.gray, 'Cables']]);
+    cap.textContent = 'Smart controller, about 16 × 10 × 5 cm. Concept model.';
+  }
+  if (v === 'chest') {
+    const W = 1.0, D = 0.72, T = 0.08, HB = 0.84;
+    box(W, 0.06, D - 0.04, M.dark, 0, 0.03, 0); box(W, T, D, M.shell, 0, 0.1, 0);
+    box(W, HB, T, M.shell, 0, 0.06 + HB / 2, -D / 2 + T / 2); box(T, HB, D, M.shell, -W / 2 + T / 2, 0.06 + HB / 2, 0);
+    box(T, HB, D, M.shell, W / 2 - T / 2, 0.06 + HB / 2, 0); box(W, 0.2, T, M.shell, 0, 0.16, D / 2 - T / 2);
+    const lid = new THREE.Group(); lid.position.set(0, 0.9, -D / 2); world.add(lid);
+    box(W, 0.07, D, M.shell, 0, 0.035, D / 2, lid); lid.rotation.x = -1.2;
+    box(W - 2 * T, 0.004, D - 2 * T, M.liner, 0, 0.14, 0);
+    cassette(-0.20, 0.55, -D / 2 + T + CD / 2 - 0.02); cassette(0.05, 0.55, -D / 2 + T + CD / 2 - 0.02);
+    cartons(-0.30, 0.14, 0.02, 5, 2);
+    controller(0.30, 0.9, D / 2 - 0.05, 0);
+    fit([0.45, 0.85, 1.15], 1.0, [0, 0, 0]);
+    label('Cassettes hang on the cold back wall', 'collar seals to the wall; same cassette', [-0.20, 0.70, -0.10], 0.22, 0.16, 'new');
+    label('Smart controller', '', [0.30, 0.95, D / 2 - 0.05], 0.82, 0.22, 'new');
+    label('Existing chest fridge', '', [0.4, 0.4, D / 2], 0.82, 0.80, 'old');
+    legend([[C.blue, 'New: add-on kit'], [C.gray, 'Existing fridge']]);
+    cap.textContent = 'Same kit on a chest fridge. Concept model.';
+  }
+  document.querySelectorAll('#ui button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+}
+const NAMES = { hero: 'On a domestic fridge', cassette: 'Cassette (exploded)', charge: 'Charging', outage: 'Outage', controller: 'Controller', chest: 'Chest fridge' };
+const ui = document.getElementById('ui');
+for (const v of VIEWS) { const b = document.createElement('button'); b.textContent = NAMES[v]; b.dataset.v = v; b.onclick = () => build(v); ui.appendChild(b); }
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 50 : 30; camera.updateProjectionMatrix(); }
+addEventListener('resize', () => { resize(); build(view); }); resize(); build(view);
+function frame() { controls.update(); renderer.render(scene, camera); drawLabels(); if (!SHOT) requestAnimationFrame(frame); }
+frame();
+if (SHOT) setTimeout(() => { renderer.render(scene, camera); drawLabels(); document.title = 'ready'; }, 300);
+</script>
+</body>
+</html>

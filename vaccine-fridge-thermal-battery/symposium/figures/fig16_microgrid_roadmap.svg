@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>Future: from one fridge to a renewable thermal microgrid</title><desc>The controller is built to join a network later. Every cassette is a small, schedulable thermal battery.</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">Future: from one fridge to a renewable thermal microgrid</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">The controller is built to join a network later. Every cassette is a small, schedulable thermal battery.</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Future concept, not part of the current design. Illustrative: 1 cassette ≈ 0.42 kWh_e of shiftable compressor energy (COP 1.3 assumed).</text>
+<rect x="80.0" y="200.0" width="410.0" height="360.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#2a78d6" stroke-width="2.5"/>
+<circle cx="124.0" cy="250.0" r="19" fill="#2a78d6"/>
+<text x="124.0" y="257.0" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="158.0" y="260.0" font-size="24" fill="#0b0b0b" font-weight="750" text-anchor="start">Stand-alone kit</text>
+<text x="110.0" y="310.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">now</text>
+<text x="110.0" y="360.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">controller + cassettes</text>
+<text x="110.0" y="390.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">on one fridge</text>
+<text x="110.0" y="420.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">local control, app logs</text>
+<line x1="494.0" y1="380.0" x2="526.0" y2="380.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M526.0,380.0 L515.2,385.2 L515.2,374.8 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="530.0" y="200.0" width="410.0" height="360.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#2a78d6" stroke-width="2.5"/>
+<circle cx="574.0" cy="250.0" r="19" fill="#2a78d6"/>
+<text x="574.0" y="257.0" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="608.0" y="260.0" font-size="24" fill="#0b0b0b" font-weight="750" text-anchor="start">Connected fleet</text>
+<text x="560.0" y="310.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">next</text>
+<text x="560.0" y="360.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">kits report temperature,</text>
+<text x="560.0" y="390.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">ice level, alarms to a</text>
+<text x="560.0" y="420.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">dashboard (GSM / LoRa / Wi-Fi)</text>
+<line x1="944.0" y1="380.0" x2="976.0" y2="380.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M976.0,380.0 L965.2,385.2 L965.2,374.8 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="980.0" y="200.0" width="410.0" height="360.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#1baf7a" stroke-width="2.5"/>
+<circle cx="1024.0" cy="250.0" r="19" fill="#1baf7a"/>
+<text x="1024.0" y="257.0" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="1058.0" y="260.0" font-size="24" fill="#0b0b0b" font-weight="750" text-anchor="start">Solar-aligned charging</text>
+<text x="1010.0" y="310.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">with mini-grids</text>
+<text x="1010.0" y="360.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">mini-grid signals 'charge now'</text>
+<text x="1010.0" y="390.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">at midday solar surplus;</text>
+<text x="1010.0" y="420.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">kits refreeze then, coast at night</text>
+<line x1="1394.0" y1="380.0" x2="1426.0" y2="380.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1426.0,380.0 L1415.2,385.2 L1415.2,374.8 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1430.0" y="200.0" width="410.0" height="360.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#1baf7a" stroke-width="2.5"/>
+<circle cx="1474.0" cy="250.0" r="19" fill="#1baf7a"/>
+<text x="1474.0" y="257.0" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<text x="1508.0" y="260.0" font-size="24" fill="#0b0b0b" font-weight="750" text-anchor="start">Community microgrid</text>
+<text x="1460.0" y="310.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">future project</text>
+<text x="1460.0" y="360.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">solar + shared ice hub</text>
+<text x="1460.0" y="390.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">charges swappable cassettes;</text>
+<text x="1460.0" y="420.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">fleet dispatched as one battery</text>
+<rect x="80.0" y="600.0" width="860.0" height="380.0" rx="12" fill="#f6f5f1" fill-opacity="1.0"/>
+<text x="110.0" y="645.0" font-size="22" fill="#0b0b0b" font-weight="750" text-anchor="start">Interface the controller already plans for</text>
+<text x="110.0" y="690.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">Reports: vial temp · ice level (kWh_th) · hours of cold left</text>
+<text x="110.0" y="720.4" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">              · flexible load now (W) · earliest/latest charge time</text>
+<text x="110.0" y="750.8" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">Accepts: 'charge now' / 'defer N min' / price or carbon signal</text>
+<text x="110.0" y="781.2" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">Rule: local safety always wins; a request can never</text>
+<text x="110.0" y="811.6" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">              push a vial outside +2 to +8 °C</text>
+<text x="110.0" y="842.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">Transport: MQTT over GSM, LoRaWAN or Wi-Fi (to be chosen)</text>
+<rect x="980.0" y="600.0" width="860.0" height="380.0" rx="12" fill="#eef7f2" fill-opacity="1.0"/>
+<text x="1010.0" y="645.0" font-size="22" fill="#0b0b0b" font-weight="750" text-anchor="start">Why it matters at scale (illustrative)</text>
+<text x="1010.0" y="690.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">1,000 kits × 2 cassettes ≈ 0.8 MWh_e/day of cooling</text>
+<text x="1010.0" y="720.4" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">energy that can move to solar hours</text>
+<text x="1010.0" y="750.8" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">1,000 compressors ≈ 50–90 kW of switchable load</text>
+<text x="1010.0" y="781.2" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">for a mini-grid operator</text>
+<text x="1010.0" y="811.6" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">Ice is cheaper per kWh than batteries for this job:</text>
+<text x="1010.0" y="842.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">$25–63 per extra day vs $238–617 (cost_model.py)</text>
+</svg>

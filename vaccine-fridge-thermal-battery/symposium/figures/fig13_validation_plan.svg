@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>Proof plan: how we will show it works</title><desc>Each stage has a pre-set pass rule. Failing a stage stops or reshapes the design.</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">Proof plan: how we will show it works</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">Each stage has a pre-set pass rule. Failing a stage stops or reshapes the design.</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Pass thresholds are proposed targets. Costs and durations are planning estimates.</text>
+<rect x="80.0" y="200.0" width="410.0" height="640.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#2a78d6" stroke-width="3"/>
+<circle cx="124.0" cy="250.0" r="19" fill="#2a78d6"/>
+<text x="124.0" y="257.0" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">0</text>
+<text x="158.0" y="260.0" font-size="27" fill="#0b0b0b" font-weight="750" text-anchor="start">Model</text>
+<text x="110.0" y="310.0" font-size="20" fill="#2a78d6" font-weight="650" text-anchor="start">done</text>
+<text x="110.0" y="370.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">What we do</text>
+<text x="110.0" y="405.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">fridge + controller + cassette</text>
+<text x="110.0" y="434.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">simulation; 3 scenarios,</text>
+<text x="110.0" y="463.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">2 fridge types, 2 climates</text>
+<text x="110.0" y="570.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">Decision rule</text>
+<text x="110.0" y="605.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">Is there a safe design</text>
+<text x="110.0" y="634.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">point worth building?</text>
+<text x="110.0" y="663.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">Yes: 2 cassettes, 0 min &lt; 2 °C</text>
+<line x1="494.0" y1="520.0" x2="526.0" y2="520.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M526.0,520.0 L515.2,525.2 L515.2,514.8 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="530.0" y="200.0" width="410.0" height="640.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<circle cx="574.0" cy="250.0" r="19" fill="#0b0b0b"/>
+<text x="574.0" y="257.0" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="608.0" y="260.0" font-size="27" fill="#0b0b0b" font-weight="750" text-anchor="start">Bench prototype</text>
+<text x="560.0" y="310.0" font-size="20" fill="#52514e" font-weight="650" text-anchor="start">2–3 weeks, ≈ $60 parts</text>
+<text x="560.0" y="370.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">What we do</text>
+<text x="560.0" y="405.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">ESP32 + relay + 4 probes;</text>
+<text x="560.0" y="434.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">cooler-box cassette, 2 fans;</text>
+<text x="560.0" y="463.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">an old domestic fridge</text>
+<text x="560.0" y="570.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">Decision rule</text>
+<text x="560.0" y="605.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">Pass: ice refreezes ≤ 14 h;</text>
+<text x="560.0" y="634.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">outlet never &lt; +2 °C;</text>
+<text x="560.0" y="663.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">24 h cut held at 2–8 °C</text>
+<line x1="944.0" y1="520.0" x2="976.0" y2="520.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M976.0,520.0 L965.2,525.2 L965.2,514.8 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="980.0" y="200.0" width="410.0" height="640.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<circle cx="1024.0" cy="250.0" r="19" fill="#0b0b0b"/>
+<text x="1024.0" y="257.0" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="1058.0" y="260.0" font-size="27" fill="#0b0b0b" font-weight="750" text-anchor="start">Climate tests</text>
+<text x="1010.0" y="310.0" font-size="20" fill="#52514e" font-weight="650" text-anchor="start">2–3 months</text>
+<text x="1010.0" y="370.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">What we do</text>
+<text x="1010.0" y="405.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">25, 32, 43 °C rooms; 24 h and</text>
+<text x="1010.0" y="434.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">72 h cuts; door openings;</text>
+<text x="1010.0" y="463.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">3 fridge models; n ≥ 3 runs</text>
+<text x="1010.0" y="570.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">Decision rule</text>
+<text x="1010.0" y="605.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">Pass: 100% in range (vial);</text>
+<text x="1010.0" y="634.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">no vial &lt; +2 °C;</text>
+<text x="1010.0" y="663.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">commissioning test agrees</text>
+<line x1="1394.0" y1="520.0" x2="1426.0" y2="520.0" stroke="#52514e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1426.0,520.0 L1415.2,525.2 L1415.2,514.8 Z" stroke="none" stroke-width="2" fill="#52514e" fill-opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1430.0" y="200.0" width="410.0" height="640.0" rx="14" fill="#ffffff" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<circle cx="1474.0" cy="250.0" r="19" fill="#0b0b0b"/>
+<text x="1474.0" y="257.0" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="1508.0" y="260.0" font-size="27" fill="#0b0b0b" font-weight="750" text-anchor="start">Field pilot</text>
+<text x="1460.0" y="310.0" font-size="20" fill="#52514e" font-weight="650" text-anchor="start">6 months, 5–10 clinics</text>
+<text x="1460.0" y="370.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">What we do</text>
+<text x="1460.0" y="405.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">paired: add-on vs control</text>
+<text x="1460.0" y="434.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">fridge; app logs; outage</text>
+<text x="1460.0" y="463.0" font-size="20" fill="#0b0b0b" font-weight="400" text-anchor="start">and staff-time records</text>
+<text x="1460.0" y="570.0" font-size="19" fill="#898781" font-weight="650" text-anchor="start">Decision rule</text>
+<text x="1460.0" y="605.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">Pass: excursion-minutes</text>
+<text x="1460.0" y="634.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">≥ 90% lower than control;</text>
+<text x="1460.0" y="663.0" font-size="20" fill="#0b0b0b" font-weight="600" text-anchor="start">zero freeze alarms</text>
+<rect x="80.0" y="875.0" width="1760.0" height="120.0" rx="12" fill="#f6f5f1" fill-opacity="1.0"/>
+<text x="110.0" y="918.0" font-size="22" fill="#0b0b0b" font-weight="750" text-anchor="start">Kill criteria</text>
+<text x="110.0" y="956.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">Stop if a real fridge can't refreeze one cassette within a day of normal grid hours, or if any vial</text>
+<text x="110.0" y="984.0" font-size="20" fill="#52514e" font-weight="400" text-anchor="start">reads below +2 °C with all three freeze-protection layers working.</text>
+</svg>

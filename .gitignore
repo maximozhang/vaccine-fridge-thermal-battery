@@ -2,3 +2,11 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Large media kept out of git (share via Drive instead)
+*.mp4
+*.m4a
+*.wav
+*.mov
+*.rfa
+vaccine-fridge-thermal-battery/symposium/video/_build/

@@ -1,0 +1,159 @@
+TBM model. All inputs ASSUMED; weather/outage/solar SYNTHETIC. Not measured performance.
+
+==============================================================================
+STEP 1  Heat-load budget of the host cabinet (cabinet held at 5 C)
+==============================================================================
+host                    T_amb  wall W  door W  total W  kWh_th/d host COP host kWh_e/d
+H1_domestic_upright        25    20.0    0.74     20.7      0.50     1.49         0.33
+H1_domestic_upright        32    27.0    0.74     27.7      0.67     1.31         0.51
+H1_domestic_upright        43    38.0    0.74     38.7      0.93     1.11         0.84
+H2_vaccine_chest           25    10.0    0.28     10.3      0.25     1.85         0.13
+H2_vaccine_chest           32    13.5    0.28     13.8      0.33     1.61         0.21
+H2_vaccine_chest           43    19.0    0.28     19.3      0.46     1.34         0.35
+Note: door load is small next to wall conduction for these assumptions; restocking warm product and gasket wear are not included.
+
+==============================================================================
+STEP 2  Storage required per holdover target (design ambient constant 43 C, conservative)
+==============================================================================
+host                   medium hours  load W  kWh_th     kg  litres 0.6 L packs
+H1_domestic_upright    ice        4    51.6    0.21    2.6     2.6           5
+H1_domestic_upright    ice       12    51.6    0.62    7.9     7.9          14
+H1_domestic_upright    ice       24    51.6    1.24   15.7    15.7          27
+H1_domestic_upright    ice       72    51.6    3.72   47.1    47.1          79
+H1_domestic_upright    ice      120    51.6    6.20   78.6    78.6         131
+H1_domestic_upright    pcm5       4    50.1    0.20    4.7     6.1          11
+H1_domestic_upright    pcm5      12    50.1    0.60   14.2    18.4          31
+H1_domestic_upright    pcm5      24    50.1    1.20   28.3    36.8          62
+H1_domestic_upright    pcm5      72    50.1    3.61   84.9   110.3         184
+H1_domestic_upright    pcm5     120    50.1    6.02  141.6   183.9         307
+H2_vaccine_chest       ice        4    32.2    0.13    1.6     1.6           3
+H2_vaccine_chest       ice       12    32.2    0.39    4.9     4.9           9
+H2_vaccine_chest       ice       24    32.2    0.77    9.8     9.8          17
+H2_vaccine_chest       ice       72    32.2    2.32   29.4    29.4          49
+H2_vaccine_chest       ice      120    32.2    3.86   49.0    49.0          82
+H2_vaccine_chest       pcm5       4    30.7    0.12    2.9     3.7           7
+H2_vaccine_chest       pcm5      12    30.7    0.37    8.7    11.2          19
+H2_vaccine_chest       pcm5      24    30.7    0.74   17.3    22.5          38
+H2_vaccine_chest       pcm5      72    30.7    2.21   52.0    67.5         113
+H2_vaccine_chest       pcm5     120    30.7    3.68   86.6   112.5         188
+Module shell loss (UA_shell x (T_amb - T_melt)) is included in 'load W'.
+
+==============================================================================
+STEP 3  Heat-transfer feasibility
+==============================================================================
+3a. Gravity (no-fan) damper loop: port area needed to carry peak load.
+host                   medium  peak W  dT K  A_port m2  equiv. square side mm
+H1_domestic_upright    ice       58.1   6.5     0.0584                    242
+H1_domestic_upright    pcm5      58.1   1.5     0.5272                    726
+H2_vaccine_chest       ice       28.9   6.5     0.0291                    171
+H2_vaccine_chest       pcm5      28.9   1.5     0.2623                    512
+   -> Ice (dT ~6.5 K) closes with practical ports. A +5 C PCM (dT ~1.5 K) needs very large ports, so the pcm5 variant uses a fan.
+
+3b. Fan loop for pcm5: peak heat the fan loop carries at cabinet 6.5 C vs 8.0 C
+   cabinet 6.5 C ->  12.6 W_th (fan 2.5 W_e, also adds that heat to the loop)
+   cabinet 8.0 C ->  25.2 W_th (fan 2.5 W_e, also adds that heat to the loop)
+
+3c. Charging squeeze for an in-band PCM charged THROUGH the cabinet air:
+   Charging needs cabinet air < T_melt - dT_charge; discharging needs
+   cabinet air > T_melt + dT_discharge; both must stay inside 2-8 C.
+   T_melt 3 C: charge driving dT <= 1 K, discharge driving dT <= 5 K
+   T_melt 4 C: charge driving dT <= 2 K, discharge driving dT <= 4 K
+   T_melt 5 C: charge driving dT <= 3 K, discharge driving dT <= 3 K
+   T_melt 6 C: charge driving dT <= 4 K, discharge driving dT <= 2 K
+   -> At most ~3 K each way, at the band edges. Charging through the vaccine compartment is rejected; the module needs its own evaporator.
+
+==============================================================================
+STEP 4  Module charging: COP, electric input, recharge time, PV size
+==============================================================================
+medium T_amb   COP  P_e W h to recharge 24h store  h for 72h store  kWh_e per 24h of holdover
+ice       25  1.96     51                     4.3             12.8                       0.22
+ice       32  1.71     59                     5.6             16.8                       0.33
+ice       43  1.42     71                     7.7             23.2                       0.55
+pcm5      25  2.36     42                     3.9             11.7                       0.17
+pcm5      32  2.01     50                     5.3             15.8                       0.26
+pcm5      43  1.63     61                     7.4             22.1                       0.45
+Host H2 shown. Recharge time ignores the slowdown as the ice front thickens (the simulation applies a crude derate).
+PV for solar-only daily recharge (H2, ice, 32 C), 3.5 peak-sun-h:   125 W_p (kWh_e/day 0.33, derate 0.75)
+PV for solar-only daily recharge (H2, ice, 32 C), 5.0 peak-sun-h:    88 W_p (kWh_e/day 0.33, derate 0.75)
+PV for solar-only daily recharge (H2, ice, 32 C), 6.0 peak-sun-h:    73 W_p (kWh_e/day 0.33, derate 0.75)
+
+==============================================================================
+STEP 5  Time-stepped simulation (1-min step, 7 days, SYNTHETIC weather and outages)
+==============================================================================
+Store sized for 72 h at constant 43 C. Climate: hot_zone_43peak (26-43 C daily swing).
+host                 scenario               config      %in2-8  min>8  min<2  Tmax  Tmin outMin SOCmin host kWh mod kWh
+H1_domestic_upright  S1_daily_shedding      none          44.7   5575      0  20.3   3.0    n/a    n/a     3.63    0.00
+H1_domestic_upright  S1_daily_shedding      ice          100.0      0      0   6.6   3.0    1.4   0.82     2.38    2.74
+H1_domestic_upright  S1_daily_shedding      pcm5          81.8   1839      0   8.3   3.0    4.4   0.82     2.84    2.15
+H1_domestic_upright  S2_72h_outage          none          52.5   4787      0  38.4   2.9    n/a    n/a     2.80    0.00
+H1_domestic_upright  S2_72h_outage          ice          100.0      0      0   7.4   2.9    1.4   0.18     2.49    2.35
+H1_domestic_upright  S2_72h_outage          pcm5          67.8   3242      0   9.4   2.9    5.0   0.22     2.57    2.15
+H1_domestic_upright  S3_random_weak_grid    none          56.7   4368      0  21.7   3.0    n/a    n/a     3.88    0.00
+H1_domestic_upright  S3_random_weak_grid    ice          100.0      0      0   7.4   2.9    1.4   0.85     2.73    2.17
+H1_domestic_upright  S3_random_weak_grid    pcm5          83.8   1636      0   9.3   2.9    4.2   0.84     3.15    1.71
+H1_domestic_upright  S4_no_grid_solar_only  none           1.2   9957      0  38.8   4.5    n/a    n/a     0.00    0.00
+H1_domestic_upright  S4_no_grid_solar_only  ice          100.0      0      0   7.4   4.5    1.7   0.48     0.00    3.37
+H1_domestic_upright  S4_no_grid_solar_only  pcm5          23.4   7719      0   9.4   4.5    5.5   0.52     0.00    3.32
+H2_vaccine_chest     S1_daily_shedding      none          55.8   4460      0  16.9   2.9    n/a    n/a     1.58    0.00
+H2_vaccine_chest     S1_daily_shedding      ice          100.0      0      0   6.5   2.9    1.4   0.83     1.03    1.81
+H2_vaccine_chest     S1_daily_shedding      pcm5         100.0      0      0   6.9   2.9    5.0   0.80     1.22    1.51
+H2_vaccine_chest     S2_72h_outage          none          54.8   4552      0  35.8   2.9    n/a    n/a     1.24    0.00
+H2_vaccine_chest     S2_72h_outage          ice          100.0      0      0   6.5   2.9    1.4   0.17     0.85    2.00
+H2_vaccine_chest     S2_72h_outage          pcm5         100.0      0      0   7.5   2.9    5.0   0.06     1.06    1.67
+H2_vaccine_chest     S3_random_weak_grid    none          72.8   2739      0  16.2   2.9    n/a    n/a     1.68    0.00
+H2_vaccine_chest     S3_random_weak_grid    ice          100.0      0      0   6.5   2.9    1.4   0.82     0.72    2.06
+H2_vaccine_chest     S3_random_weak_grid    pcm5         100.0      0      0   7.4   2.9    5.0   0.82     1.33    1.30
+H2_vaccine_chest     S4_no_grid_solar_only  none           2.0   9880      0  37.8   4.5    n/a    n/a     0.00    0.00
+H2_vaccine_chest     S4_no_grid_solar_only  ice          100.0      0      0   6.5   4.5    0.7   0.84     0.00    2.84
+H2_vaccine_chest     S4_no_grid_solar_only  pcm5         100.0      0      0   7.5   4.5    4.0   0.85     0.00    2.90
+
+Conservation check: max |integrated heat - stored-energy change| over all runs = 1.723e-08 J (bookkeeping consistency).
+outMin = coldest air returned to the cabinet while the damper was open (freeze-risk indicator; must stay > 0 C).
+S4: grid never available, host compressor never runs; module charges from 250 W_p PV only (one cloudy day at 35%).
+
+==============================================================================
+STEP 6  Capital cost to add X hours of holdover (host H2, design 43 C). Ranges = low/high ASSUMPTIONS.
+==============================================================================
+Host COP at 43 C = 1.34
+hours  kWh_th     TBM-ice $    TBM-pcm5 $ Li-ion kWh_nom  Li-ion+inv $ marg. ice $/day  marg. Li $/day
+    4    0.13    594-1291      604-1314     0.11-0.15      240-553         25-63          238-617    
+   12    0.39    602-1312      632-1383     0.34-0.44      319-758         25-63          238-617    
+   24    0.77    615-1343      675-1486     0.68-0.88      438-1067        25-63          238-617    
+   48    1.54    639-1407      759-1692     1.36-1.76      677-1683        25-63          238-617    
+   72    2.32    664-1470      844-1898     2.04-2.64      915-2300        25-63          238-617    
+  120    3.86    714-1597     1013-2311     3.40-4.40     1392-3533        25-63          238-617    
+  168    5.41    763-1723     1183-2723     4.77-6.17     1868-4767        25-63          238-617    
+Mid-range break-even: TBM-ice capex <= Li-ion+inverter capex from about 48 h of holdover upward (first tabulated point).
+New SDD refrigerator (replace instead of retrofit): $3000-6000 (ASSUMPTION, verify with UNICEF Supply Catalogue).
+
+Generator comparison, annual operating cost only (fuel), for given outage hours/yr:
+     500 outage h/yr -> fuel $    62-450   /yr (+ genset $250-700, + fuel logistics)
+    1500 outage h/yr -> fuel $   188-1350  /yr (+ genset $250-700, + fuel logistics)
+    4380 outage h/yr -> fuel $   548-3942  /yr (+ genset $250-700, + fuel logistics)
+Annualisation factor (8%, 10 y) = 0.149 per $ of capex.
+Not costed: Li-ion replacement in hot climates (calendar ageing), theft, and vaccine losses avoided. Those may dominate the real decision.
+
+==============================================================================
+STEP 7  Sensitivity: holdover hours (host H2, store sized for 72 h at constant 43 C, run in daily 26-43 C swing)
+==============================================================================
+Baseline ice: 96 h    Baseline pcm5: 85 h
+   cabinet UA x1.5 (worn gasket / poor host)     ->     74 h  (  -24%)
+   cabinet UA x2.0 (domestic-grade host)         ->     58 h  (  -39%)
+   door heat x3                                  ->     94 h  (   -2%)
+   usable latent 0.70 (not 0.85)                 ->     79 h  (  -18%)
+   module shell UA x2                            ->     69 h  (  -29%)
+   damper leak UA x3                             ->     96 h  (   +0%)
+   port area halved (0.015 m2)                   ->     96 h  (   +0%)
+   exchanger effectiveness 0.4                   ->     96 h  (   +0%)
+   store mass x0.5                               ->     49 h  (  -49%)
+   host alone, no module: H1_domestic_upright    ->    1.3 h
+   host alone, no module: H2_vaccine_chest       ->    2.1 h
+   H1 domestic host with ice module              ->     96 h
+   Port area and exchanger effectiveness barely matter here because the loop self-regulates: cabinet warms toward 8 C, dT rises, flow rises. Holdover is store-limited, not transfer-limited, for H2.
+
+Falsification checks (any one failing kills or reshapes the concept):
+  F1 Measured cabinet UA of real clinic fridges > ~2 W/K -> module too large to be 'clip-on'; replacement wins.
+  F2 Returned-air temperature < 0 C in a prototype, or local product temperature < +2 C near the inlet -> ice variant fails freeze safety; use pcm5+fan.
+  F3 Installed TBM cost >= Li-ion+inverter at the holdover the site needs (see Step 6), after counting battery replacement -> no economic case.
+  F4 Daily grid/solar window too short to recharge (S1/S3 SOC trends downward over days) -> capacity mismatch.
+  F5 Retrofit voids PQS prequalification or warranty and buyers (EPI programmes) will not accept it -> market limited to non-PQS fridges (pharmacy, insulin, lab).

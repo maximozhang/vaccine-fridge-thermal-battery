@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Inter, Arial, sans-serif" role="img"><title>Bench prototype: parts and sensors</title><desc>Stage 1 build on an old domestic fridge, about $60 of parts</desc>
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" rx="0" fill="#fcfcfb" fill-opacity="1.0"/>
+<text x="80.0" y="92.0" font-size="40" fill="#0b0b0b" font-weight="700" text-anchor="start">Bench prototype: parts and sensors</text>
+<text x="80.0" y="136.0" font-size="24" fill="#52514e" font-weight="400" text-anchor="start">Stage 1 build on an old domestic fridge, about $60 of parts</text>
+<text x="80.0" y="1046.0" font-size="17" fill="#898781" font-weight="400" text-anchor="start">Proposed test design. Extra thermocouples (T) check what the lumped model can't: cold spots near the outlet.</text>
+<rect x="80.0" y="190.0" width="1100.0" height="790.0" rx="16" fill="#f6f5f1" fill-opacity="1.0" stroke="#e1e0d9" stroke-width="1.5"/>
+<text x="110.0" y="232.0" font-size="22" fill="#52514e" font-weight="650" text-anchor="start">Heated room or climate chamber: 25 / 32 / 43 °C</text>
+<rect x="330.0" y="300.0" width="500.0" height="640.0" rx="10" fill="#ffffff" fill-opacity="1.0" stroke="#b5b3ab" stroke-width="4"/>
+<rect x="350.0" y="320.0" width="460.0" height="90.0" rx="6" fill="#e8eef3" fill-opacity="1.0" stroke="#c9d3dc" stroke-width="2"/>
+<text x="580.0" y="372.0" font-size="17" fill="#52514e" font-weight="600" text-anchor="middle">fridge cold plate (ice box)</text>
+<rect x="380.0" y="440.0" width="400.0" height="130.0" rx="10" fill="#eef7f2" fill-opacity="1.0" stroke="#1baf7a" stroke-width="3"/>
+<text x="580.0" y="500.0" font-size="18" fill="#0b0b0b" font-weight="650" text-anchor="middle">cooler-box cassette, 6 L water</text>
+<text x="580.0" y="528.0" font-size="15" fill="#52514e" font-weight="400" text-anchor="middle">charge fan (top) · discharge fan (front)</text>
+<rect x="345.0" y="425.0" width="470.0" height="6.0" rx="0" fill="#9aa3ad" fill-opacity="1.0"/>
+<rect x="345.0" y="620.0" width="470.0" height="6.0" rx="0" fill="#9aa3ad" fill-opacity="1.0"/>
+<rect x="345.0" y="780.0" width="470.0" height="6.0" rx="0" fill="#9aa3ad" fill-opacity="1.0"/>
+<rect x="380.0" y="650.0" width="100.0" height="110.0" rx="6" fill="#bcd6f2" fill-opacity="1.0"/>
+<rect x="510.0" y="650.0" width="100.0" height="110.0" rx="6" fill="#f3cdb4" fill-opacity="1.0"/>
+<rect x="640.0" y="650.0" width="100.0" height="110.0" rx="6" fill="#bcd6f2" fill-opacity="1.0"/>
+<rect x="940.0" y="360.0" width="200.0" height="150.0" rx="10" fill="#ffffff" fill-opacity="1.0" stroke="#2a78d6" stroke-width="3"/>
+<text x="1040.0" y="425.0" font-size="19" fill="#0b0b0b" font-weight="700" text-anchor="middle">controller</text>
+<text x="1040.0" y="452.0" font-size="15" fill="#52514e" font-weight="400" text-anchor="middle">ESP32 + relay</text>
+<text x="1040.0" y="474.0" font-size="15" fill="#52514e" font-weight="400" text-anchor="middle">+ battery bank</text>
+<line x1="940.0" y1="435.0" x2="830.0" y2="435.0" stroke="#0b0b0b" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="1040.0" y1="510.0" x2="1040.0" y2="600.0" stroke="#0b0b0b" stroke-width="2" stroke-linecap="round"/>
+<rect x="990.0" y="600.0" width="100.0" height="50.0" rx="6" fill="#2c3238" fill-opacity="1.0"/>
+<text x="1040.0" y="632.0" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">mains</text>
+<circle cx="760.0" cy="720.0" r="18" fill="#2a78d6" stroke="#ffffff" stroke-width="3"/>
+<text x="760.0" y="726.0" font-size="14" fill="#ffffff" font-weight="750" text-anchor="middle">P1</text>
+<circle cx="520.0" cy="600.0" r="18" fill="#2a78d6" stroke="#ffffff" stroke-width="3"/>
+<text x="520.0" y="606.0" font-size="14" fill="#ffffff" font-weight="750" text-anchor="middle">P2</text>
+<circle cx="560.0" cy="470.0" r="18" fill="#2a78d6" stroke="#ffffff" stroke-width="3"/>
+<text x="560.0" y="476.0" font-size="14" fill="#ffffff" font-weight="750" text-anchor="middle">P3</text>
+<circle cx="760.0" cy="560.0" r="18" fill="#2a78d6" stroke="#ffffff" stroke-width="3"/>
+<text x="760.0" y="566.0" font-size="14" fill="#ffffff" font-weight="750" text-anchor="middle">P4</text>
+<circle cx="180.0" cy="300.0" r="18" fill="#eb6834" stroke="#ffffff" stroke-width="3"/>
+<text x="180.0" y="306.0" font-size="14" fill="#ffffff" font-weight="750" text-anchor="middle">T1</text>
+<circle cx="700.0" cy="590.0" r="18" fill="#eb6834" stroke="#ffffff" stroke-width="3"/>
+<text x="700.0" y="596.0" font-size="14" fill="#ffffff" font-weight="750" text-anchor="middle">T2</text>
+<circle cx="420.0" cy="900.0" r="18" fill="#eb6834" stroke="#ffffff" stroke-width="3"/>
+<text x="420.0" y="906.0" font-size="14" fill="#ffffff" font-weight="750" text-anchor="middle">T3</text>
+<circle cx="600.0" cy="340.0" r="18" fill="#eb6834" stroke="#ffffff" stroke-width="3"/>
+<text x="600.0" y="346.0" font-size="14" fill="#ffffff" font-weight="750" text-anchor="middle">T4</text>
+<text x="1240.0" y="230.0" font-size="22" fill="#0b0b0b" font-weight="750" text-anchor="start">Controller probes</text>
+<circle cx="1258.0" cy="268.0" r="14" fill="#2a78d6"/>
+<text x="1258.0" y="273.0" font-size="11" fill="#ffffff" font-weight="750" text-anchor="middle">P1</text>
+<text x="1285.0" y="275.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">vial probe (glycol), controls</text>
+<circle cx="1258.0" cy="304.0" r="14" fill="#2a78d6"/>
+<text x="1258.0" y="309.0" font-size="11" fill="#ffffff" font-weight="750" text-anchor="middle">P2</text>
+<text x="1285.0" y="311.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">cabinet air</text>
+<circle cx="1258.0" cy="340.0" r="14" fill="#2a78d6"/>
+<text x="1258.0" y="345.0" font-size="11" fill="#ffffff" font-weight="750" text-anchor="middle">P3</text>
+<text x="1285.0" y="347.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">ice core</text>
+<circle cx="1258.0" cy="376.0" r="14" fill="#2a78d6"/>
+<text x="1258.0" y="381.0" font-size="11" fill="#ffffff" font-weight="750" text-anchor="middle">P4</text>
+<text x="1285.0" y="383.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">cassette outlet (lockout)</text>
+<text x="1240.0" y="445.0" font-size="22" fill="#0b0b0b" font-weight="750" text-anchor="start">Independent check thermocouples</text>
+<circle cx="1258.0" cy="483.0" r="14" fill="#eb6834"/>
+<text x="1258.0" y="488.0" font-size="11" fill="#ffffff" font-weight="750" text-anchor="middle">T1</text>
+<text x="1285.0" y="490.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">room ambient</text>
+<circle cx="1258.0" cy="519.0" r="14" fill="#eb6834"/>
+<text x="1258.0" y="524.0" font-size="11" fill="#ffffff" font-weight="750" text-anchor="middle">T2</text>
+<text x="1285.0" y="526.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">vial 5 cm from outlet</text>
+<circle cx="1258.0" cy="555.0" r="14" fill="#eb6834"/>
+<text x="1258.0" y="560.0" font-size="11" fill="#ffffff" font-weight="750" text-anchor="middle">T3</text>
+<text x="1285.0" y="562.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">vial on floor</text>
+<circle cx="1258.0" cy="591.0" r="14" fill="#eb6834"/>
+<text x="1258.0" y="596.0" font-size="11" fill="#ffffff" font-weight="750" text-anchor="middle">T4</text>
+<text x="1285.0" y="598.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">cold-plate surface</text>
+<text x="1240.0" y="680.0" font-size="22" fill="#0b0b0b" font-weight="750" text-anchor="start">Protocol</text>
+<text x="1240.0" y="720.0" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">1  Commissioning test: heat leak + compressor</text>
+<text x="1240.0" y="749.5" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">2  Freeze the cassette; log refreeze time</text>
+<text x="1240.0" y="778.9" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">3  Mains off on a timer: 12, 24, 72 h</text>
+<text x="1240.0" y="808.4" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">4  Door openings: 8 per day, 30 s</text>
+<text x="1240.0" y="837.8" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">5  Repeat at 25 / 32 / 43 °C, n ≥ 3</text>
+<text x="1240.0" y="867.2" font-size="19" fill="#52514e" font-weight="400" text-anchor="start">6  Compare to addon_sim.py</text>
+</svg>

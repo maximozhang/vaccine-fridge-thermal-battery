@@ -1,0 +1,57 @@
+Add-on simulation. ASSUMED parameters, SYNTHETIC weather/outages. Not measured performance.
+
+host      n scenario               climate          mode   vial%in air%in minAir minVial maxVial minOut warm min SOCmin host kWh fan Wh
+H1_domes  2 S1_daily_shedding      hot 26-43        alone     45.0   44.7    3.0     3.6    20.0    n/a     5547   0.00     3.63      0
+H1_domes  2 S1_daily_shedding      hot 26-43        addon    100.0  100.0    3.0     3.7     6.3    2.6        0   0.73     4.44    115
+H1_domes  2 S2_72h_outage          hot 26-43        alone     52.5   52.5    2.9     3.6    38.4    n/a     4788   0.00     2.80      0
+H1_domes  2 S2_72h_outage          hot 26-43        addon     74.5   74.5    2.5     3.1    28.5    2.6     2569   0.00     3.60     68
+H1_domes  2 S3_random_weak_grid    hot 26-43        alone     57.0   56.7    3.0     3.6    21.4    n/a     4339   0.00     3.88      0
+H1_domes  2 S3_random_weak_grid    hot 26-43        addon    100.0  100.0    2.5     3.4     6.4    2.6        0   0.58     4.29    107
+H2_vacci  1 S1_daily_shedding      hot 26-43        alone     56.1   55.8    2.9     3.7    16.6    n/a     4422   0.00     1.58      0
+H2_vacci  1 S1_daily_shedding      hot 26-43        addon    100.0  100.0    2.5     3.3     6.2    2.7        0   0.75     1.80     40
+H2_vacci  1 S2_72h_outage          hot 26-43        alone     54.8   54.8    2.9     3.7    35.8    n/a     4553   0.00     1.24      0
+H2_vacci  1 S2_72h_outage          hot 26-43        addon     75.8   75.8    2.4     2.5    25.1    2.7     2442   0.00     1.62     26
+H2_vacci  1 S3_random_weak_grid    hot 26-43        alone     73.4   72.8    2.9     3.7    15.9    n/a     2685   0.00     1.68      0
+H2_vacci  1 S3_random_weak_grid    hot 26-43        addon    100.0  100.0    2.4     3.0     6.3    2.7        0   0.73     1.81     36
+H2_vacci  3 S1_daily_shedding      hot 26-43        alone     56.1   55.8    2.9     3.7    16.6    n/a     4422   0.00     1.58      0
+H2_vacci  3 S1_daily_shedding      hot 26-43        addon    100.0  100.0    2.4     2.6     6.1    2.1        0   0.90     1.89     93
+H2_vacci  3 S2_72h_outage          hot 26-43        alone     54.8   54.8    2.9     3.7    35.8    n/a     4553   0.00     1.24      0
+H2_vacci  3 S2_72h_outage          hot 26-43        addon    100.0  100.0    2.4     2.5     6.1    2.1        0   0.30     1.92     98
+H2_vacci  3 S3_random_weak_grid    hot 26-43        alone     73.4   72.8    2.9     3.7    15.9    n/a     2685   0.00     1.68      0
+H2_vacci  3 S3_random_weak_grid    hot 26-43        addon    100.0  100.0    2.4     2.5     6.1    2.1        0   0.83     1.88     85
+
+Plate-contact vs fan-switched cassette (does an always-connected cassette overcool?):
+  H1_domes n=2 cool_mean18     S1_daily_shedding  plate : min air  +3.0 C, min vial  +3.1, air<2C    0 min, coldest ice  -7.5 C, vial in range 100.0%
+  H1_domes n=2 cool_mean18     S1_daily_shedding  addon : min air  +2.5 C, min vial  +2.8, air<2C    0 min, coldest ice  -2.1 C, vial in range 100.0%
+  H1_domes n=2 cool_mean18     S2_72h_outage      plate : min air  +3.0 C, min vial  +3.1, air<2C    0 min, coldest ice  -7.5 C, vial in range 100.0%
+  H1_domes n=2 cool_mean18     S2_72h_outage      addon : min air  +2.4 C, min vial  +2.5, air<2C    0 min, coldest ice  -2.0 C, vial in range 100.0%
+  H1_domes n=2 hot_zone_43peak S1_daily_shedding  plate : min air  +3.3 C, min vial  +3.7, air<2C    0 min, coldest ice -10.5 C, vial in range  77.3%
+  H1_domes n=2 hot_zone_43peak S1_daily_shedding  addon : min air  +3.0 C, min vial  +3.7, air<2C    0 min, coldest ice  -2.1 C, vial in range 100.0%
+  H1_domes n=2 hot_zone_43peak S2_72h_outage      plate : min air  +2.8 C, min vial  +3.0, air<2C    0 min, coldest ice -10.5 C, vial in range  55.3%
+  H1_domes n=2 hot_zone_43peak S2_72h_outage      addon : min air  +2.5 C, min vial  +3.1, air<2C    0 min, coldest ice  -2.0 C, vial in range  74.5%
+  H2_vacci n=1 cool_mean18     S1_daily_shedding  plate : min air  +2.8 C, min vial  +3.2, air<2C    0 min, coldest ice  +0.0 C, vial in range  98.6%
+  H2_vacci n=1 cool_mean18     S1_daily_shedding  addon : min air  +2.4 C, min vial  +2.8, air<2C    0 min, coldest ice  -2.2 C, vial in range 100.0%
+  H2_vacci n=1 cool_mean18     S2_72h_outage      plate : min air  +3.1 C, min vial  +3.5, air<2C    0 min, coldest ice  +0.0 C, vial in range  76.6%
+  H2_vacci n=1 cool_mean18     S2_72h_outage      addon : min air  +2.4 C, min vial  +2.4, air<2C    0 min, coldest ice  -2.2 C, vial in range 100.0%
+  H2_vacci n=1 hot_zone_43peak S1_daily_shedding  plate : min air  +2.9 C, min vial  +3.2, air<2C    0 min, coldest ice  -9.2 C, vial in range 100.0%
+  H2_vacci n=1 hot_zone_43peak S1_daily_shedding  addon : min air  +2.5 C, min vial  +3.3, air<2C    0 min, coldest ice  -2.2 C, vial in range 100.0%
+  H2_vacci n=1 hot_zone_43peak S2_72h_outage      plate : min air  +2.8 C, min vial  +3.0, air<2C    0 min, coldest ice  -9.2 C, vial in range  69.5%
+  H2_vacci n=1 hot_zone_43peak S2_72h_outage      addon : min air  +2.4 C, min vial  +2.5, air<2C    0 min, coldest ice  -2.1 C, vial in range  75.8%
+  H2_vacci n=3 cool_mean18     S1_daily_shedding  plate : min air  +2.3 C, min vial  +2.3, air<2C    0 min, coldest ice  +0.0 C, vial in range 100.0%
+  H2_vacci n=3 cool_mean18     S1_daily_shedding  addon : min air  +2.4 C, min vial  +2.5, air<2C    0 min, coldest ice  -2.1 C, vial in range 100.0%
+  H2_vacci n=3 cool_mean18     S2_72h_outage      plate : min air  +2.3 C, min vial  +2.3, air<2C    0 min, coldest ice  +0.0 C, vial in range 100.0%
+  H2_vacci n=3 cool_mean18     S2_72h_outage      addon : min air  +2.4 C, min vial  +2.4, air<2C    0 min, coldest ice  +0.0 C, vial in range 100.0%
+  H2_vacci n=3 hot_zone_43peak S1_daily_shedding  plate : min air  +4.5 C, min vial  +4.5, air<2C    0 min, coldest ice  +0.0 C, vial in range 100.0%
+  H2_vacci n=3 hot_zone_43peak S1_daily_shedding  addon : min air  +2.4 C, min vial  +2.6, air<2C    0 min, coldest ice  -2.0 C, vial in range 100.0%
+  H2_vacci n=3 hot_zone_43peak S2_72h_outage      plate : min air  +1.9 C, min vial  +2.0, air<2C   84 min, coldest ice  -9.1 C, vial in range  99.5%
+  H2_vacci n=3 hot_zone_43peak S2_72h_outage      addon : min air  +2.4 C, min vial  +2.5, air<2C    0 min, coldest ice  -2.0 C, vial in range 100.0%
+
+Hours of cold from a full store (72 h outage, daily 26-43 C):
+  H1_domestic_upright    1 cassette(s):     7 h
+  H1_domestic_upright    2 cassette(s):    37 h
+  H1_domestic_upright    3 cassette(s):    56 h
+  H2_vaccine_chest       1 cassette(s):    36 h
+  H2_vaccine_chest       2 cassette(s):   inf h
+  H2_vaccine_chest       3 cassette(s):   inf h
+
+Pre-charge (H1, 2 cassettes, daily shedding): mean store charge at outage start 100% with vs 97% without; minutes above +8 C 0 vs 0

@@ -1,0 +1,32 @@
+=== ITD=15
+ITD 15.0 K. Weather KNFL 2024: hourly coverage 93.8% (rest interpolated); max 41.7 C, mean 13.6 C, hours >35 C: 270
+Prices SP15 DAM 2024: coverage 99.9%; mean $32.7/MWh, p95 $65, max $614, min $-67
+Plant [A]: Q_in 150.0 MW_th, G_full 9.00 MW/K, fan max 2.70 MW_e, gross cap 20.89 MW_e
+  annual gross 166.3 GWh, net 156.5 GWh; Jan mean net 19.90 MW, Jul 14.50 MW; hot-hour slope -242 kW_e/K (1.2% of cap per K; NREL 48765: 198-254 kW/K)
+  baseline revenue: flat $11.73M, SP15 $5.13M; SP15 value factor of hours >30C: 1.51
+
+Supplement                           dMWh_e  capex  ann.$k  $/MWh  net$k/yr net$k/yr capt  MW@top  water
+                                     net/yr  M$     cost    LCOE   flat75  SP15    $/MWh 100p   km3/yr
+DELUGE eff=0.3 <=1000 h                  905   0.10     81     89     -13     -16    71  0.51     78  R=0.022, 86 L/kWh_e (NREL 48765: ~21-29)
+DELUGE eff=0.6 <=1000 h                 1838   0.10    121     66      17       9    71  1.01    159  R=0.022, 87 L/kWh_e (NREL 48765: ~21-29)
+DELUGE eff=0.6 <=2000 h                 2229   0.10    138     62      29       9    66  1.01    194  R=0.022, 87 L/kWh_e (NREL 48765: ~21-29)
+BAYS +2 MW/K on ACC                     4091   4.00    458    112    -151    -336    30  0.37      0  
+STORE (price) 25k m3 G_c2               1042   8.06    922    885    -844    -851    68  0.58      0  R=0.0235, discharged 98.1 GWh_th, 1746 h
+STORE (temp) 25k m3 G_c2                1211   8.06    922    761    -831    -873    40  0.27      0  R=0.0245, discharged 100.8 GWh_th, 1743 h
+STORE+shared 25k m3 G_c2                2057   8.06    922    448    -767    -840    40  0.58      0  R=0.0238, discharged 95.6 GWh_th, 1688 h
+=== ITD=25
+ITD 25.0 K. Weather KNFL 2024: hourly coverage 93.8% (rest interpolated); max 41.7 C, mean 13.6 C, hours >35 C: 270
+Prices SP15 DAM 2024: coverage 99.9%; mean $32.7/MWh, p95 $65, max $614, min $-67
+Plant [A]: Q_in 150.0 MW_th, G_full 5.49 MW/K, fan max 1.65 MW_e, gross cap 18.56 MW_e
+  annual gross 150.0 GWh, net 139.1 GWh; Jan mean net 17.69 MW, Jul 12.68 MW; hot-hour slope -246 kW_e/K (1.3% of cap per K; NREL 48765: 198-254 kW/K)
+  baseline revenue: flat $10.43M, SP15 $4.55M; SP15 value factor of hours >30C: 1.51
+
+Supplement                           dMWh_e  capex  ann.$k  $/MWh  net$k/yr net$k/yr capt  MW@top  water
+                                     net/yr  M$     cost    LCOE   flat75  SP15    $/MWh 100p   km3/yr
+DELUGE eff=0.3 <=1000 h                 1146   0.10     71     62      15       2    64  0.50     59  R=0.037, 52 L/kWh_e (NREL 48765: ~21-29)
+DELUGE eff=0.6 <=1000 h                 2314   0.10    102     44      72      45    63  0.98    120  R=0.037, 52 L/kWh_e (NREL 48765: ~21-29)
+DELUGE eff=0.6 <=2000 h                 3846   0.10    142     37     146      63    53  1.00    201  R=0.037, 52 L/kWh_e (NREL 48765: ~21-29)
+BAYS +2 MW/K on ACC                     7009   4.00    458     65      68    -249    30  0.63      0  
+STORE (price) 25k m3 G_c2               1929   8.06    922    478    -777    -799    64  0.94      0  R=0.0260, discharged 123.4 GWh_th, 1770 h
+STORE (temp) 25k m3 G_c2                2197   8.06    922    419    -757    -833    40  0.43      0  R=0.0276, discharged 125.8 GWh_th, 1770 h
+STORE+shared 25k m3 G_c2                4234   8.06    922    218    -604    -771    35  0.94      0  R=0.0272, discharged 116.4 GWh_th, 1674 h
